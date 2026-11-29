@@ -639,7 +639,13 @@ def audit_html(rel, html, specs=None, facts=None):
             rec = tmodels.get(aid)
             if not isinstance(rec, dict):
                 continue
-            rel = rec.get("released") or ""
+            # 2026-11-29 修正（課題229）:
+            #   ここは `rel = rec.get("released")` と書かれていて、**関数の引数
+            #   rel（ページ相対パス）をリリース日で上書き**していた。その結果
+            #   年表ページでは以降の `pages.get(rel)` が `pages.get("2026-09-03")`
+            #   になり、R5（キービジュアルの日付）が丸ごと効かず、R5b が
+            #   「og_specs に無い」と誤報し続けていた。名前を分ける。
+            released = rec.get("released") or ""
             src = rec.get("released_source") or ""
             if src in ("page-published", "unknown"):
                 out.append(("ERROR", "R14",
@@ -647,11 +653,11 @@ def audit_html(rel, html, specs=None, facts=None):
                             "公式発表の日付を確認するまで年表に出さない"
                             % (atitle[:30], src)))
                 continue
-            if rel and rel != adate and not ANNOUNCE_WORDS.search(atitle):
+            if released and released != adate and not ANNOUNCE_WORDS.search(atitle):
                 out.append(("ERROR", "R13",
                             "年表の「%s」が %s になっているが、台帳の released は %s。"
                             "ページの公開日をリリース日として使っていないか"
-                            % (atitle[:30], adate, rel)))
+                            % (atitle[:30], adate, released)))
                 break
 
     # R5 キービジュアルの日付
@@ -659,7 +665,10 @@ def audit_html(rel, html, specs=None, facts=None):
     pages = specs.get("pages") or {}
     spec = pages.get(rel)
     if spec and ref:
-        gen = _d(spec.get("generated", ""))
+        # 2026-11-29: 画像に焼かれているのは「本文の最終更新日（as_of）」で、
+        # generated は「描き直した日」。描き直すだけで as_of が動くのは嘘なので、
+        # 比較は as_of を優先し、無ければ従来どおり generated を見る（課題230）。
+        gen = _d(spec.get("as_of") or spec.get("generated", ""))
         if gen and gen < ref:
             out.append(("ERROR", "R5",
                         "キービジュアル(%s)が %s のまま。本文の最終更新 %s より古い"

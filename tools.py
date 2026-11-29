@@ -1135,6 +1135,11 @@ def site_upload(local_path: str, site_prefix: str = "") -> dict:
             if not gate_hits and new_html and old_html:
                 # 構造の後退（セクション増・カード減）も同じ場所で止める
                 gate_hits = _structure_gate_errors(rel, new_html, old_html)
+            # 2026-11-29: プレースホルダは全ページ、orphan は新規ページだけ。
+            if new_html:
+                gate_hits = list(gate_hits) + _placeholder_gate_errors(new_html)
+                if is_new:
+                    gate_hits += _orphan_gate_errors(base_dir, rel)
             if gate_hits:
                 rejected.append({"key": key, "errors": gate_hits})
                 continue
@@ -2473,6 +2478,88 @@ def list_workspace_files(rel_path: str = "") -> dict:
 # 公開と検証を1呼び出しにまとめる（2026-11-21 追加）
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
+# 公開ゲートの追加分（2026-11-29）
+#
+# ① 内部プレースホルダの露出
+#     11-29 のランは `/gemini-3-5-flash-lite/` のキービジュアルに
+#     `?v=__QA__`（自分で置いた「あとで直す」の印）を**そのまま公開**した。
+#     既存のゲートは単価・日付・構造しか見ていないので、こういう「作業用の
+#     目印」は素通りする。目印は禁止する（後で直す前提の公開を許さない）。
+# ② 新規ページの orphan（どこからもリンクされていない）
+#     同じランで新2ページを公開したが、本文の内部リンクが0本だった。
+#     `self_check` の site_integrity は ERROR 2 を出していたが、**公開の
+#     ゲートには入っていなかった**ので、そのまま世に出た。新規ページだけ
+#     公開前に止める（既存ページの借金は止めない）。
+PLACEHOLDER_PATTERNS = (
+    (r"__QA__", "内部プレースホルダ __QA__"),
+    (r"\?v=__", "?v= に未確定の版（__）"),
+    (r"\{\{[^}]{0,40}\}\}", "テンプレートの未展開 {{…}}"),
+    (r"\{\{[^<]{0,40}$", "テンプレートの未展開 {{"),
+    (r"\bTODO:", "TODO: の残置"),
+    (r"\bFIXME\b", "FIXME の残置"),
+    (r"lorem ipsum", "ダミー文（lorem ipsum）"),
+)
+
+
+def _placeholder_gate_errors(new_html: str) -> list:
+    """公開HTMLに「作業用の目印」が残っていないか。"""
+    hits = []
+    for pat, label in PLACEHOLDER_PATTERNS:
+        if re.search(pat, new_html, re.I if "lorem" in pat else 0):
+            hits.append("PLACEHOLDER: %s が残っている。公開する前に確定値へ直す" % label)
+    return hits
+
+
+def _slug_of(rel: str) -> str:
+    """`foo/index.html` → `foo`、`index.html` → ""。"""
+    return rel[:-len("/index.html")] if rel.endswith("/index.html") else ""
+
+
+def _orphan_gate_errors(base_dir: str, rel: str) -> list:
+    """新規ページが他のページからリンクされているか（公開前に見る）。
+
+    導線の作り方（ツールが走査する形）は check_site_integrity.py と同じ:
+    `<a href>` の値から `?` `#` を落とし、`/x/` → `x/index.html` に正規化して
+    比較する。sitemap.xml / llms.txt / OG は**導線に数えない**（読者は辿れない）。
+    """
+    slug = _slug_of(rel)
+    if not slug:
+        return []          # トップ自身は対象外
+    base = os.path.abspath(base_dir)
+    href_re = re.compile(r'href="([^"]+)"')
+    for root, _dirs, files in os.walk(base):
+        if "index.html" not in files:
+            continue
+        page = os.path.join(root, "index.html")
+        page_rel = os.path.relpath(page, base).replace(os.sep, "/")
+        if page_rel == rel:
+            continue
+        try:
+            with open(page, encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
+        except OSError:
+            continue
+        for href in href_re.findall(text):
+            if href.startswith(("http", "#", "mailto:", "tel:", "javascript:")):
+                continue
+            path = href.split("#")[0].split("?")[0]
+            if not path:
+                continue
+            if path.startswith("/"):
+                key = path.lstrip("/")
+            else:
+                parent = os.path.dirname(page_rel)
+                key = os.path.normpath(os.path.join(parent, path)).replace(os.sep, "/")
+            if not key.endswith("/"):
+                key += "/"
+            if key == slug + "/":
+                return []
+    return ["ORPHAN: /%s/ へ他のページからリンクが1本も無い。料金表や一覧の"
+            "該当行から導線を張ってから公開する（sitemap/OG/llms.txt は導線に"
+            "数えない）" % slug]
+
+
+# ---------------------------------------------------------------------------
 # 公開対象の決定（HTML と それ以外）
 # 2026-11-21: publish_and_verify が **HTML しか上げていなかった** ため、
 # render が data/models.json を更新しても計算機だけ古いままだった
@@ -2611,6 +2698,10 @@ def publish_and_verify(paths: str = "", live: bool = True) -> dict:
         hits = _audit_gate_errors(base_dir, rel, new_html, old_html)
         if not hits and old_html:
             hits = _structure_gate_errors(rel, new_html, old_html)
+        # 2026-11-29: プレースホルダは全ページ、orphan は新規ページだけ。
+        hits = list(hits) + _placeholder_gate_errors(new_html)
+        if is_new:
+            hits += _orphan_gate_errors(base_dir, rel)
         if hits:
             result["rejected"].append({"key": rel, "errors": hits})
             continue

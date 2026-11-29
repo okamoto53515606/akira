@@ -117,7 +117,11 @@ def test_audit_jst_date() -> None:
         page_audit.PRIORITY_PATH = os.path.join(tmp, "page_priority.json")
         try:
             # 11-28 の実際の状態を再現: assignments はJST、last_run はUTC（前日）
-            utc_today = datetime.now(timezone.utc).date().isoformat()
+            # 2026-11-29 修正: `datetime.now(utc).date()` をそのまま使うと、
+            # **JST 00:00〜09:00 は UTC も同じ日付**になり「壊れた状態」に
+            # ならない。時刻で結果が変わるテストは、夜間に静かに赤くなる。
+            # 「前日」を明示的に作る（UTCの何時でも同じ結果になる）。
+            utc_today = (datetime.now(JST) - timedelta(days=1)).date().isoformat()
             page_audit._save(page_audit.STATE_PATH, {
                 "assignments": {TODAY: [rel]},
                 "last_run": [{"page": rel, "date": utc_today, "codes": []}],

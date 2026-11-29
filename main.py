@@ -134,6 +134,25 @@ def _deadline_exceeded() -> bool:
     return _deadline_remaining_seconds() <= 0
 
 
+# 打ち切ったあとに「日報を書いて公開する」ための取り分（秒）。
+# 2026-11-29: エンジニアへの1回の呼び出しが 05:35→06:33 の **57分** 黙り、
+#   壁時計の上限（05:11+60分）を 26分超過した。原因は read タイムアウトが
+#   DEEPSEEK_READ_TIMEOUT=3600（＝ラン全体の予算と同じ）で、1回の呼び出しが
+#   固まると、打ち切りに必要な残り時間まで食い潰すこと。残りからこの分を引き、
+#   呼び出し側のタイムアウトを必ず上限より内側に収める。
+DEADLINE_RESERVE_SECONDS = 300
+# 短すぎるタイムアウトは正常な長めの生成を切るので、下限を置く。
+MIN_LLM_READ_TIMEOUT = 120
+
+
+def _llm_read_timeout(default: float) -> float:
+    """1回のモデル呼び出しの read タイムアウトを、残り時間の内側に収める。"""
+    if _run_deadline_monotonic is None:
+        return float(default)
+    remain = _deadline_remaining_seconds() - DEADLINE_RESERVE_SECONDS
+    return float(max(MIN_LLM_READ_TIMEOUT, min(float(default), remain)))
+
+
 class _RunDeadlineExceeded(Exception):
     """壁時計上限に達した。"""
 
@@ -169,7 +188,9 @@ def _create_deepseek_model():
             "base_url": DEEPSEEK_ANTHROPIC_BASE_URL,
             # floatを渡すとconnect含む全フェーズに適用されるため、read/write/poolのみ
             # 上限に伸ばし connect は短く保つ（接続先ダウンを素早く検知する）
-            "timeout": httpx.Timeout(DEEPSEEK_READ_TIMEOUT, connect=10.0),
+            # 2026-11-29: 上限は**ランの残り時間の内側**に収める（固まった1回で
+            # 打ち切り用の時間まで使い切らないため）。
+            "timeout": httpx.Timeout(_llm_read_timeout(DEEPSEEK_READ_TIMEOUT), connect=10.0),
         },
         model_id=DEEPSEEK_MODEL_ID,
         max_tokens=DEEPSEEK_MAX_TOKENS,
@@ -351,6 +372,7 @@ def _record_delegation_usage(agent, model_id: str, name: str, result=None) -> fl
 # モデル / エージェント生成
 # =====================================================================
 def _create_models():
+    import httpx
     from strands.models.anthropic import AnthropicModel
     from strands.models.gemini import GeminiModel
     from strands.models.openai_responses import OpenAIResponsesModel
@@ -370,7 +392,11 @@ def _create_models():
     return {
         "akira": akira_model,
         "claude": AnthropicModel(
-            client_args={"api_key": os.getenv("CLAUDE_API_KEY")},
+            client_args={"api_key": os.getenv("CLAUDE_API_KEY"),
+                         # 固まった呼び出しがランの残り時間を食い潰さないように
+                         # 上限を内側に収める（2026-11-29）
+                         "timeout": httpx.Timeout(_llm_read_timeout(1800),
+                                                  connect=10.0)},
             model_id=CLAUDE_MODEL_ID,
             max_tokens=16384,
         ),

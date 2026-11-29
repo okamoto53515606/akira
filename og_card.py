@@ -161,7 +161,10 @@ def render(spec: dict, out_path: str) -> str:
 
     d.text((80, H - 64), spec.get("url", "llm.okamomedia.tokyo"),
            font=get(24), fill=FOOT)
-    date = spec.get("generated", "")
+    # 2026-11-29（課題230）: 画像に焼く日付は「本文の最終更新日（as_of）」で、
+    # generated は「描き直した日」。混ぜると、描き直しただけで中身が古いまま
+    # 緑になる（逆に、本文を直して描き忘れると R5 が正しく鳴るべき）。
+    date = spec.get("as_of") or spec.get("generated", "")
     f_date = get(24)
     d.text((W - 80 - d.textlength(date, font=f_date), H - 64), date, font=f_date, fill=FOOT)
 
