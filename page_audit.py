@@ -315,6 +315,82 @@ _TL_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9.\-]{2,}")
 # 「発表 / 予告」の項目はリリース日と違って当然（GA と発表で日付が違う）
 ANNOUNCE_WORDS = re.compile(r"発表|予告|提供開始へ|announce|preview|teaser", re.I)
 
+# ---------------------------------------------------------------- R15 用
+# 2026-11-29 追加。
+#   okamoの指摘: /pricing/ の「Gemini 3.5 Flash-Lite」が**旧版**と表示されていた。
+#   3.8 Flash が最新なので、系列（Flash）の版数だけを見て Flash-Lite まで旧版に
+#   したのが原因。台帳では `gemini-3-5-flash` と `gemini-3-5-flash-lite` は
+#   **別レコード**なのに、料金表の状態セルは HTML に手書きされていて、台帳と
+#   突き合わせる相手がいなかった。
+#   → 料金表の状態は台帳の `pricing_state` を唯一の真実にし、HTML と食い違ったら
+#     公開を止める。名前は**正規化して完全一致**で照合するので、「Flash」と
+#     「Flash-Lite」を取り違えない。
+PRICING_PAGES = ("pricing/index.html", "en/pricing/index.html")
+PRICING_STATE_CLASS = {"st-cur": "cur", "st-old": "old",
+                       "st-lim": "limited", "st-pre": "preview"}
+PRICING_STATE_LABEL = {"cur": "現行/Current", "old": "旧版/Legacy",
+                       "limited": "限定提供/Limited", "preview": "プレビュー/Preview"}
+_STATE_CELL = re.compile(r'<td class="st-cell (st-[a-z]+)"[^>]*>(.*?)</td>', re.S)
+_ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
+_FIRST_CELL = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
+
+
+def _name_key(text: str) -> str:
+    """モデル名の照合キー。空白を落として小文字化（Flash と Flash-Lite は別物）。"""
+    t = _strip_tags(text or "").lower()
+    t = re.sub(r"[^a-z0-9.\-]", "", t)
+    return t
+
+
+def pricing_state_rows(html: str):
+    """料金表の (モデル名, 状態トークン, 表示ラベル) を返す（状態セルのある行だけ）。"""
+    out = []
+    for m in _ROW.finditer(html):
+        row = m.group(1)
+        st = _STATE_CELL.search(row)
+        if not st:
+            continue
+        first = _FIRST_CELL.search(row)
+        if not first:
+            continue
+        name = _strip_tags(re.sub(r"<small[^>]*>.*?</small>", " ",
+                                  first.group(1), flags=re.S))
+        out.append((name.strip(), PRICING_STATE_CLASS.get(st.group(1), ""),
+                    _strip_tags(st.group(2)).strip()))
+    return out
+
+
+def _pricing_state_errors(rel: str, html: str, facts) -> list:
+    """R15: 料金表の状態セルが台帳の pricing_state と違う。"""
+    if rel not in PRICING_PAGES:
+        return []
+    data = _facts(facts)
+    tmodels = data.get("models") or {}
+    by_name: dict = {}
+    for mid, rec in tmodels.items():
+        if not isinstance(rec, dict):
+            continue
+        for lang in ("ja", "en"):
+            key = _name_key((rec.get("names") or {}).get(lang) or "")
+            if key:
+                by_name.setdefault(key, mid)
+    out = []
+    for name, token, label in pricing_state_rows(html):
+        mid = by_name.get(_name_key(name))
+        if not mid:
+            continue                      # 台帳に無い行は判定しない（既存の借金）
+        want = (tmodels[mid] or {}).get("pricing_state")
+        if not want or not token:
+            continue
+        if token != want:
+            out.append("R15: 料金表の「%s」が %s になっているが、台帳(%s)の "
+                       "pricing_state は %s。状態は台帳から HTML へ流す（系列が"
+                       "同じでも別モデル。Flash と Flash-Lite を混同していないか）"
+                       % (name, label or PRICING_STATE_LABEL.get(token, token),
+                          mid, PRICING_STATE_LABEL.get(want, want)))
+    return out
+
+
 
 def _body_without_log(html: str) -> str:
     """更新履歴のセクションを除いた本文（R11用）。"""
@@ -660,6 +736,12 @@ def audit_html(rel, html, specs=None, facts=None):
                             % (atitle[:30], adate, released)))
                 break
 
+    # R15 料金表の状態セルが台帳の pricing_state と違う（2026-11-29 追加）
+    #     「Flash の最新は 3.8 だから 3.5 Flash-Lite も旧版」という系列の混同を
+    #     機械で止める。状態は台帳が持ち、HTML はそれに従う。
+    for msg in _pricing_state_errors(rel, html, facts):
+        out.append(("ERROR", "R15", msg))
+
     # R5 キービジュアルの日付
     specs = specs or {}
     pages = specs.get("pages") or {}
@@ -697,7 +779,7 @@ def audit_html(rel, html, specs=None, facts=None):
 # 公開を止めるルール（2026-11-19）。「同じ失敗を公開しない」ための最小集合。
 # R5b（仕様が無い）は移行途中なので WARN のまま。R7（取得日が古い）も WARN。
 BLOCK_CODES = ("R1", "R2", "R3", "R4", "R5", "R6", "R8", "R9", "R10", "R11",
-               "R12", "R13", "R14")
+               "R12", "R13", "R14", "R15")
 
 
 def blocking_errors(rel, html, specs=None, facts=None):

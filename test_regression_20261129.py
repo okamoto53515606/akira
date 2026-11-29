@@ -288,12 +288,107 @@ def test_wiring() -> None:
           "_placeholder_gate_errors" in up and "_orphan_gate_errors" in up)
 
 
+# ------------------------------------------------------------------ ⑧ R15
+def _price_row(name: str, token: str, label: str, extra: str = "") -> str:
+    return ('<tr><td class="model-name">%s</td><td class="price">$1.00</td>'
+            '<td class="price">—</td><td class="price">$2.00</td><td>%s</td>'
+            '<td class="st-cell %s">%s</td></tr>' % (name, extra, token, label))
+
+
+def test_pricing_state_gate() -> None:
+    print("\n[⑧ 料金表の「旧版/現行」を台帳と突き合わせる（R15・課題233）]")
+    facts = {"models": {
+        "gemini-3-5-flash-lite": {"id": "gemini-3-5-flash-lite",
+                                  "names": {"ja": "Gemini 3.5 Flash-Lite",
+                                            "en": "Gemini 3.5 Flash-Lite"},
+                                  "pricing_state": "cur"},
+        "gemini-3-5-flash": {"id": "gemini-3-5-flash",
+                             "names": {"ja": "Gemini 3.5 Flash",
+                                       "en": "Gemini 3.5 Flash"},
+                             "pricing_state": "old"},
+    }}
+
+    ok = ("<table>" + _price_row("Gemini 3.5 Flash-Lite", "st-cur", "現行")
+          + _price_row("Gemini 3.5 Flash", "st-old", "旧版") + "</table>")
+    check("台帳どおりなら指摘なし",
+          page_audit._pricing_state_errors("pricing/index.html", ok, facts) == [],
+          repr(page_audit._pricing_state_errors("pricing/index.html", ok, facts)))
+
+    # 11-29 の実事故: 3.8 Flash が最新だから 3.5 Flash-Lite も旧版
+    bad = ("<table>" + _price_row("Gemini 3.5 Flash-Lite", "st-old", "旧版")
+           + _price_row("Gemini 3.5 Flash", "st-old", "旧版") + "</table>")
+    hits = page_audit._pricing_state_errors("pricing/index.html", bad, facts)
+    check("Flash-Lite を旧版にすると止まる", len(hits) == 1, repr(hits))
+    check("メッセージがモデル名を名指しする",
+          hits and "Gemini 3.5 Flash-Lite" in hits[0], repr(hits[:1]))
+    check("系列の混同を名指しで警告する",
+          hits and "Flash" in hits[0] and "混同" in hits[0], repr(hits[:1]))
+
+    # 名前の照合が「Flash」と「Flash-Lite」を混ぜないこと（今回の根本）
+    check("正規化しても Flash と Flash-Lite は別キー",
+          page_audit._name_key("Gemini 3.5 Flash")
+          != page_audit._name_key("Gemini 3.5 Flash-Lite"))
+
+    # 台帳に無い行・状態セルの無い行では鳴らさない（既存の借金を止めない）
+    unknown = "<table>" + _price_row("Some Unknown Model", "st-old", "旧版") + "</table>"
+    check("台帳に無い行は対象外",
+          page_audit._pricing_state_errors("pricing/index.html", unknown, facts) == [])
+    no_state = ('<table><tr><td class="model-name">Gemini 3.5 Flash-Lite</td>'
+                '<td class="price">$1</td></tr></table>')
+    check("状態セルが無い行は対象外",
+          page_audit._pricing_state_errors("pricing/index.html", no_state, facts) == [])
+
+    # 料金ページ以外では鳴らさない
+    check("料金ページ以外は対象外",
+          page_audit._pricing_state_errors("gpt-6/index.html", bad, facts) == [])
+    check("R15 は公開を止めるコードに入っている", "R15" in page_audit.BLOCK_CODES)
+
+
+# ------------------------------------------------------------------ ⑨ 2系統
+def test_platform_lifecycle() -> None:
+    print("\n[⑨ Gemini の2系統を台帳に持たせ、混同を機械で防ぐ（課題233）]")
+    path = os.path.join(
+        os.environ.get("WORKSPACE_DIR", "/workspace"), "data", "facts.json")
+    if not os.path.exists(path):
+        print("  SKIP facts.json が見つからない（%s）" % path)
+        # 台帳が無くてもプロンプト側の規約だけは検証する
+        check("規約に platform_lifecycle が書かれている",
+              "platform_lifecycle" in __import__("prompts").SITE_RULES)
+        return
+    facts = json.load(open(path, encoding="utf-8"))
+    plats = facts.get("platforms") or {}
+    check("platforms に2系統がある",
+          "gemini-api" in plats and "gemini-enterprise" in plats, repr(list(plats)))
+    rows = (facts.get("platform_lifecycle") or {}).get("rows") or []
+    pairs = {(r.get("platform"), r.get("model_id")) for r in rows}
+    check("同じ gemini-2.5-flash を2系統ぶん持っている",
+          ("gemini-api", "gemini-2-5-flash") in pairs
+          and ("gemini-enterprise", "gemini-2-5-flash") in pairs, repr(pairs))
+    shutdown = {r["platform"]: r.get("shutdown") for r in rows
+                if r.get("model_id") == "gemini-2-5-flash"}
+    check("2系統で廃止日が違う（12-01 と 10-20）",
+          shutdown.get("gemini-api") == "2026-12-01"
+          and shutdown.get("gemini-enterprise") == "2026-10-20", repr(shutdown))
+    check("全行に一次情報URLと取得日がある",
+          all(str(r.get("source") or "").startswith("http")
+              and len(str(r.get("fetched_at") or "")) == 10 for r in rows))
+    check("2.5 Flash-Lite は API では廃止告知なし・Enterprise では廃止済み",
+          {(r["platform"], r.get("shutdown")) for r in rows
+           if r.get("model_id") == "gemini-2-5-flash-lite"}
+          == {("gemini-api", None), ("gemini-enterprise", "2026-10-20")})
+    check("規約に2系統の注意が書かれている",
+          "Gemini API" in __import__("prompts").SITE_RULES
+          and "2系統" in __import__("prompts").SITE_RULES)
+
+
 def main_() -> None:
     test_deadline_guard()
     test_orphan_gate()
     test_placeholder_gate()
     test_r13_does_not_clobber_rel()
     test_r5_uses_as_of()
+    test_pricing_state_gate()
+    test_platform_lifecycle()
     test_og_wiring_no_false_positive()
     test_self_check_warn_breakdown()
     test_wiring()

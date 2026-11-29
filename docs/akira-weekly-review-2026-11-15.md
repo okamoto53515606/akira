@@ -443,3 +443,72 @@ digest `sha256:30877a0f…`（タスク定義 `akira-daily:23` は `:latest` 参
   11-29 に上げた。すると**新しい R5 が正しく発火**して OG の描き直しを要求してきた（＝課題230 の
   修正が実機で効いている）。OG を `as_of=2026-11-29` で描き直して公開し、最終状態は
   **公開可（ERROR 0）**。
+
+## 13. 2026-11-29 追記（Gemini は配布元が2系統ある／状態をHTMLに手書きしていた）
+
+同日3回目の指摘。okamo「Gemini は2系統あって Akira 達 LLM が勘違いしそう。LLM も
+公開サイトを見た利用者も混乱しないように」→ **3点を実装 → デプロイ → Fargate を手動起動
+して Akira 自身に①②を書かせる**、まで実施。
+
+### 何が混乱の元だったか
+
+- **同じ `gemini-2.5-flash` でも廃止日が違う**: Gemini API（ai.google.dev）は 2026-12-01 に
+  提供終了して `gemini-3.5-flash-lite` へ自動ルーティング。Gemini Enterprise Agent Platform
+  （docs.cloud.google.com）は **2026-10-20 に廃止済み**。系統名を書かずに日付を書くと必ず誤る。
+- **料金表の「状態」が HTML の手書きだった**: 台帳と突き合わせる相手がいないので、
+  「3.8 Flash が最新 → 3.5 Flash-Lite も旧版」という**系列の混同**がそのまま公開された。
+
+### 実装した3点
+
+| # | 仕組み | 何を止めるか |
+|---|---|---|
+| 1 | `models.<id>.pricing_state` を台帳の唯一の真実に（55行を実HTMLから初期化、Gemini 主要行は一次情報で確定） | 状態の二重管理 |
+| 2 | **R15**（`page_audit`）: 料金表の状態セル ≠ 台帳 → **公開を止める**。モデル名と台帳IDを名指しし「Flash と Flash-Lite を混同していないか」と出す | 系列の混同 |
+| 3 | `facts.platforms` / `facts.platform_lifecycle`（7行）＋ `check_facts_consistency` の 2c で形式検証 | 系統を取り違えた日付・出典なしの行 |
+
+加えて規約側（`prompts.py`）に「Gemini は配布元が2系統ある」「日付には必ず系統名を添える」
+「1つの文に2系統を混ぜない」「**系列の版数で状態を決めない**（Flash / Flash-Lite / Pro は
+別モデル）」「okamo明示指示 > 企画候補」を入れた。読者側は `/gemini-3-5-flash-lite/` ja/en の
+系統別の表と「12/1 は Gemini API の話です」、`/calculator/` ja/en の「単価は Gemini API の
+従量課金」注記、`data/models.json` の行注記。
+
+### テストとデプロイ
+
+- `test_regression_20261129.py` に ⑧（R15）⑨（2系統）を追加。**52 passed / 0 failed**。
+  既存の 11-19 / 11-21(96) / 11-22(20) / 11-24(8) / 11-27(35) / 11-28(38) も全緑。
+- R15 は実ページで検証: 現行HTML → 指摘0。3.5 Flash-Lite を `st-old` に戻すと
+  `R15: 料金表の「Gemini 3.5 Flash-Lite」が 旧版 になっているが、台帳(gemini-3-5-flash-lite)の
+  pricing_state は 現行/Current。…Flash と Flash-Lite を混同していないか` で止まる。
+- イメージ `sha256:a5b797ba…8739` を ECR `:latest` へ push（`:latest` 参照なのでタスク定義の
+  更新は不要）。S3 ワークスペースへ `data/facts.json`・`tools/check_facts_consistency.py` を反映。
+
+### 自律再実行（Fargate・11:27〜11:50／22分38秒／exit 0）
+
+依頼文は書かず site_plan だけ更新して `run-task`。**4/4 DONE**。
+
+- **GEMINI-2PLAT**: `/gemini-3-5-flash-lite/` ja/en に「配布元ごとの違い」表（列＝配布元／
+  2.5 Flash／2.5 Flash-Lite／3.5 Flash-Lite）。「読み方: 12/1 は Gemini API の話です」を明記。
+- **CALC-PLATFORM**: 計算機 ja/en の注記＋`data/models.json` の行注記（2.5 Flash は 12-01 から
+  自動ルーティング／2.5 Flash-Lite は Enterprise で 10-20 廃止）。単価は変えていない。
+- **GEMINI-2PLAT-REST**: 系統名なしの 12/1 記述が残っていた `/gemini-3-1-flash-lite/` と
+  `/jpy-pricing/` の ja/en で6セル修正（指示していないが自分で範囲を広げた）。
+- **DATE-1129**: 8ページの日付4点（可視バー・`dateModified`・`og:updated_time`・sitemap
+  lastmod）を 11-29 に統一。R5 で2ページ止まり、OG を同日で描き直して解消。
+- **台帳に1行追加**: `gemini-enterprise / gemini-3-5-flash-lite` の廃止は「2027 年 7 月 21 日
+  以降」。逐語つきで足してきたので**こちらで公式ページを再取得し逐語一致を確認**
+  （`2026 年 7 月 21 日 | 2027 年 7 月 21 日以降`）。
+- 実URL検証: 2系統表 ja/en・計算機の注記・`/pricing/` の Enterprise 注記・**R15 指摘0**。
+  `self_check` ERROR 0、公開契約違反 0。本日累計 約2,520円。
+
+### 残っている WARN（公開は止まらない）
+
+- R5b: `/calculator/`（`ja-calculator.png`）と `/jpy-pricing/`（`ja-jpy-pricing.png`）が
+  `og_specs.json` 未登録 → R5（本文より画像が古い）が効かない。仕様を台帳へ。
+- EN `og:title` と `<title>` の語句差 52ページ。
+
+### 次回の1件目
+
+**PRICE-1201**（12/1 発効: Gemini 4 Argon/Carbon の $2/$10 → $4/$20、2.5 Flash の自動
+ルーティング開始、GPT-6 Flex 終了、GPT-5.6 Sol のプロモ終了）。`GEMINI-2PLAT` 系は完了。
+
+詳細: [`docs/incident-2026-11-29-deadline-orphan-and-framing.md`](./incident-2026-11-29-deadline-orphan-and-framing.md) §8

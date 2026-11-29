@@ -161,7 +161,66 @@ OG画像もこの値で描き直した（`as_of=2026-11-29`）。
 2.5 Flash の自動ルーティング開始、GPT-6 Flex 終了、GPT-5.6 Sol のプロモ終了）。
 pricing・計算機・OG を現在形に直す。
 
-## 8. 原則（§4 の核に足す）
+## 8. Gemini の2系統（課題233・okamo指摘）
+
+### 何が起きていたか
+
+`/pricing/` の料金表で「Gemini 3.5 Flash-Lite」が **旧版** と表示されていた。Akira は
+3.8 Flash が最新だから系列（Flash）の版数で状態を決めてしまい、**Flash-Lite という別モデル**を
+巻き込んでいた。だが直す先はそこではなかった。
+
+調べると Gemini は**配布元が2系統**あり、同じ `gemini-2.5-flash` でも廃止日が違う。
+
+| 配布元 | 2.5 Flash | 2.5 Flash-Lite | 3.5 Flash-Lite |
+|---|---|---|---|
+| Gemini API（ai.google.dev / AI Studio） | 2026-12-01 に提供終了 → `gemini-3.5-flash-lite` へ自動ルーティング | 廃止告知なし | 廃止告知なし |
+| Gemini Enterprise Agent Platform（docs.cloud.google.com） | **2026-10-20 に廃止済み** | **2026-10-20 に廃止済み** | 提供中（廃止は「2027-07-21 以降」） |
+
+つまり「2.5 Flash は 12/1 まで使える」も「2.5 Flash-Lite はもう終わった」も、**系統名を
+書かない限り必ずどこかで嘘になる**。料金表の状態セルは HTML に手書きされていて、
+台帳と突き合わせる相手がいなかった。
+
+### 打ち手（機械で止める・LLMに判断させない）
+
+1. **`models.<id>.pricing_state` を台帳の真実にする**（`cur`/`old`/`limited`/`preview`）。
+   全55行を公開中の実HTMLから初期化し、Gemini の主要行は一次情報で明示的に確定した。
+2. **R15（`page_audit`）**: 料金表の状態セルを台帳と突き合わせ、食い違えば**公開を止める**。
+   メッセージでモデル名と台帳IDを名指しし「Flash と Flash-Lite を混同していないか」と書く。
+   `_name_key()` で HTML の表記（`Gemini 3.5 Flash-Lite ⬅` など）を台帳IDに正規化するが、
+   `flash` と `flash-lite` は別キーのまま（混同を正規化で吸収しない）。
+3. **`facts.platforms` / `facts.platform_lifecycle`**: 系統 × モデルの廃止日・後継・逐語・
+   一次情報URL・取得日を持つ。`check_facts_consistency` の **2c** が形式を検証
+   （platform の存在・`source` が http で始まる・`fetched_at` が `YYYY-MM-DD`・重複なし）。
+4. **規約（`prompts.py`）**: 「Gemini は配布元が2系統ある」「日付・提供状況には必ず系統名を
+   添える」「1つの表・1つの文に2系統を混ぜない」「台帳を引く、推測で書かない」。
+   「系列の版数で状態を決めない（Flash / Flash-Lite / Pro は別モデル）」も明記。
+5. **読者側**: `/gemini-3-5-flash-lite/` ja/en に系統別の表、「読み方: 12/1 は Gemini API の
+   話です」の一文。`/calculator/` ja/en に「Gemini の単価は Gemini API の従量課金」の注記、
+   `data/models.json` の行注記に自動ルーティングと Enterprise の廃止を書いた
+   （計算機の行注記は `models.json` が描画元で、`render_site` は作らない）。
+
+### 自律実行で確かめた（依頼文なし・site_plan だけ）
+
+- タスク `task/akira/7aa678c2275e47d6a39920f12f51e58a`・11:27:35〜11:50:13 JST（**22分38秒**）・**exit 0**
+- **4/4 DONE**: `GEMINI-2PLAT`（2系統の表・ja/en）・`CALC-PLATFORM`（計算機＋pricing の注記）・
+  `GEMINI-2PLAT-REST`（系統名なしの 12/1 記述を6セル修正）・`DATE-1129`（8ページの日付4点を統一）
+- **Akira が台帳に1行足した**: `gemini-enterprise / gemini-3-5-flash-lite` = 「2027 年 7 月 21 日
+  以降」。逐語引用つき。**こちらで公式ページを再取得して逐語一致を確認済み**
+  （`2026 年 7 月 21 日 | 2027 年 7 月 21 日以降`）。2.5 Flash の `2025 年 6 月 17 日 | 2026 年
+  10 月 20 日 | gemini-3.8-flash または gemini-3.5-flash-lite` も一致。
+- 公開後の実URLで確認: ja/en の2系統表、計算機の注記、`/pricing/` の Enterprise 注記、
+  **R15 は実ページで指摘0**。`self_check` ERROR 0・公開契約違反0。
+- 単価は1つも変えていない（12/1 発効分は `PRICE-1201` として次回へ）。
+
+### 原則に足す
+
+- **同じ名前のモデルが2つの配布元にあるなら、日付は「モデルの属性」ではなく
+  「系統 × モデルの属性」**。片方だけ読むと必ず誤る。
+- **HTML に手書きされた「状態」は必ず腐る**。状態は台帳に1か所だけ置き、
+  公開ゲートが HTML との食い違いを止める。
+- **系列（Flash）の最新版で、系列内の別モデル（Flash-Lite）の状態を推測しない**。
+
+## 9. 原則（§4 の核に足す）
 
 - **1回の外部呼び出しに「ラン全体の予算」と同じタイムアウトを渡さない**。固まった1回が
   打ち切り用の時間まで消す。
