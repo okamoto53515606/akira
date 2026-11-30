@@ -50,6 +50,9 @@ GATES = [
 ]
 SUM_RE = re.compile(r"ERROR:\s*(\d+)(?:\s*/\s*WARN:\s*(\d+))?")
 ERR_LINE_RE = re.compile(r"\[ERROR\](.*)")
+# 2026-11-29 追加（課題219）: WARN ��内訳を出さず件数だけだったため、
+# 「site_pages WARN が 3→7 に増えた」と書いても何が増えたか分からなかった。
+WARN_LINE_RE = re.compile(r"\[WARN\](.*)")
 
 
 def _run_gate(script: str, args: list) -> tuple:
@@ -77,7 +80,30 @@ def _parse(out: str) -> tuple:
     else:
         e = len(ERR_LINE_RE.findall(out))
     errs = [x.strip() for x in ERR_LINE_RE.findall(out)]
-    return e, w, errs
+    warns = [x.strip() for x in WARN_LINE_RE.findall(out)]
+    return e, w, errs, warns
+
+
+def _warn_breakdown(warns: list) -> list:
+    """WARN を**種類別**に数え、珍しい種類から返す（2026-12-01 追加）。
+
+    なぜ:
+        12-01 のランは `self_check ERROR 0（WARN 287）` とだけ出して、中身を
+        「既存の long-text・og:title 語句差」と要約して流した。実際は 285 件が
+        page_shape の long-text / no-figure で、**残りの3件（shared-text・
+        sot-drift・og:title 語句差）が埋もれていた**。件数だけを見せると、
+        多い種類が少ない種類を隠す。珍しい種類を先に出す。
+
+    戻り値: [(種類, 件数, 先頭の1行), ...]（件数の少ない順）
+    """
+    cats: dict = {}
+    for w in warns:
+        if w.startswith("…") or re.match(r"^他\s*\d+", w):
+            continue                      # ゲートが付ける「…他 N件」の要約行
+        m = re.match(r"([A-Za-z0-9_\-]+)", w)
+        cats.setdefault(m.group(1) if m else "other", []).append(w)
+    return sorted(((k, len(v), v[0]) for k, v in cats.items()),
+                  key=lambda x: (x[1], x[0]))
 
 
 # ------------------------------------------------------------------ 決定事項の照合
@@ -172,12 +198,19 @@ def self_check(site_dir: str = "", workspace_dir: str = "") -> str:
 
     lines = ["## self_check（公開前の必須確認）"]
     total_e = total_w = 0
+    unrunnable: list = []
     for name, script, extra in GATES:
         args = [str(site)] + [str(ws) if a == "__WS__" else a for a in extra]
         rc, out = _run_gate(script, args)
-        e, w, errs = _parse(out)
-        if rc == 127:
-            lines.append("- %-18s 実行できず（%s）" % (name, script))
+        e, w, errs, warns = _parse(out)
+        # 実行できない＝「異常なし」ではない（2026-12-01）。
+        # ここを数えずに continue していたため、ゲートが1本も動かない状態
+        # （ワークスペースの復元失敗など）でも「判定: 公開可（ERROR 0）」と出た。
+        # 実際に手元でツールを欠いた状態を走らせて再現した。
+        if rc in (127, 124) or (rc not in (0, 1) and e == 0) or (rc == 1 and e == 0):
+            unrunnable.append("%s（%s: rc=%d）" % (name, script, rc))
+            lines.append("- %-18s **判定不能**（ゲートを実行できない: %s rc=%d）"
+                         % (name, script, rc))
             continue
         total_e += e
         total_w += w
@@ -186,6 +219,15 @@ def self_check(site_dir: str = "", workspace_dir: str = "") -> str:
             lines.append("    · " + x[:160])
         if len(errs) > 3:
             lines.append("    · …他 %d件" % (len(errs) - 3))
+        # WARN は**種類別**に出す（2026-12-01）。先頭2件だけ見せると、285件の
+        # long-text が shared-text / sot-drift を隠す。
+        if warns:
+            cats = _warn_breakdown(warns)
+            lines.append("    · WARN 内訳（表示分）: " + ", ".join(
+                "%s %d" % (k, n) for k, n, _x in
+                sorted(cats, key=lambda x: -x[1]))[:280])
+            for k, n, sample in cats[:3]:      # 珍しい種類から（埋もれ防止）
+                lines.append("    · WARN[%s] %s" % (k, sample[:140]))
 
     dec = _decision_errors(site)
     lines.append("- %-18s ERROR %d" % ("決定事項", len(dec)))
@@ -200,12 +242,20 @@ def self_check(site_dir: str = "", workspace_dir: str = "") -> str:
         lines.append("    · ↑これらのファイルは**手で編集されている**。次の描画で"
                      "台帳の内容に戻る。台帳（facts.json）を直すこと。")
 
-    ok = (total_e == 0 and not dec)
+    ok = (total_e == 0 and not dec and not unrunnable)
     lines.append("")
-    lines.append("判定: " + ("**公開可**（ERROR 0）" if ok else
-                             "**公開不可**（ERROR %d件を先に直す）" % (total_e + len(dec))))
+    if unrunnable:
+        lines.append("判定: **判定不能**（ゲート %d 本が実行できない。"
+                     "「異常なし」ではないので**公開しない**）" % len(unrunnable))
+        lines.append("    · 実行できなかったゲート: " + ", ".join(unrunnable)[:300])
+        lines.append("    · 原因の例: /workspace/tools の復元失敗・イメージとの食い違い。"
+                     "tools/ を確認してから再実行する。")
+    else:
+        lines.append("判定: " + ("**公開可**（ERROR 0）" if ok else
+                                 "**公開不可**（ERROR %d件を先に直す）" % (total_e + len(dec))))
     if total_w:
-        lines.append("※ WARN %d件は公開を止めない。うち直せるものを直す。" % total_w)
+        lines.append("※ WARN %d件は公開を止めない。内訳を見て、"
+                     "**珍しい種類から**直せるものを直す。" % total_w)
     return "\n".join(lines)
 
 

@@ -1073,7 +1073,11 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
     # 正しい記述を削る事故が起きた（stale cache の再生）。証拠は当日取得分だけを
     # _evidence_block() で前置きして渡す。探索させなければ古い結論は出てこない。
     gpt_tools = [akira_tools.get_site_file, akira_tools.list_site_files,
-                 akira_tools.list_local_files, file_read,
+                 akira_tools.list_local_files,
+                 # 2026-12-01: file_read は cwd 基準なので、依頼文の
+                 # `/tmp/site/a.html・/tmp/site/b.html` を1パスとして渡すと読めない。
+                 # レビューが「確認できませんでした」で終わるのを塞ぐ。
+                 akira_tools.read_site_file, file_read,
                  brave, screenshot_tool, fetch_image, image_reader]
 
     def _new_gpt_agent() -> "Agent":
@@ -1094,6 +1098,7 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
         akira_tools.list_site_files,
         akira_tools.list_local_files,
         akira_tools.list_workspace_files,
+        akira_tools.read_site_file,
         file_read,
         brave,
         screenshot_tool,
@@ -1240,7 +1245,8 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
     try:
         from strands_tools import shell, editor, file_read, file_write
         _harden_shell_encoding(shell)
-        claude_tools.extend([shell, editor, file_read, file_write])
+        claude_tools.extend([shell, editor, file_read, file_write,
+                             akira_tools.read_site_file])
         logger.info("Claudeエンジニアに shell/editor/file_* ツールを追加しました")
     except ImportError:
         logger.warning("strands_tools が利用できないため shell/editor/file_* は追加しません")
@@ -2165,6 +2171,7 @@ def run_daily(dry_run: bool = False, no_publish: bool = False) -> None:
         akira_tools.get_site_file,
         akira_tools.list_site_files,
         akira_tools.list_local_files,
+        akira_tools.read_site_file,
         # 公開サイトの健全性チェック（読取のみ）
         akira_tools.verify_published_contracts,
         # ページ監査（今日の対象はコードが優先度順に選んでいる）

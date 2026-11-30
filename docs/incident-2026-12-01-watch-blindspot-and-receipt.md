@@ -294,3 +294,22 @@ Gemini の指摘は「読めなかった候補」として扱う。ここは Aki
 | カードに日付を焼かない | 焼くとSNSのキャッシュに古い日付が残る（12-01 に一度焼く実装にして撤回した）。「月だけ」も同じ理由で焼かない |
 | 古さの検出は R5（`og_specs` の `as_of`/`generated` × dateModified） | `og_specs` を更新し忘れると R5 が緑のまま画像が古い。**描いたら spec も直す**（`facts` を変えたら `generated` も） |
 | Gemini の視認は「補助」 | 判定の正はピクセル検査と台帳。Gemini の「画像に無い」は**誤読を含む**（12-01 に実在する `-1017` を「無い」と言った）。それを根拠に描き直させない |
+
+## 11. 追記（同日 08:31〜08:53 の追いラン3）
+
+okamo 指摘「トークン計算機の Gemini Carbon と Gemini Argon がプロモ価格（11/30まで）のまま。
+pricing の方は変更できてるが、calculator のほうは更新漏れ」を受けて、**別の4件**を修正・デプロイし、
+Fargate を手動起動して Akira に直させた。詳細は
+`docs/incident-2026-12-01-calculator-price-and-false-green.md`。
+
+- **計算機は台帳に追随していなかった**: `render_models_json` は新規行の追加だけで、既存行の
+  `input/output` を一度も更新していなかった。Argon/Carbon が `2.0/10.0`（台帳 4.0/20.0）、
+  **GPT-5.6 Sol が `4.0/20.0`**（台帳 5.0/30.0）。`data/models.json` の `updated` は 11-29 のまま。
+- `self_check` は**ゲートが1本も動かなくても「公開可（ERROR 0）」**と言っていた（`rc=127` を
+  数えていなかった）。→ 判定不能にした。
+- WARN 287 の内訳が出ていなかった（285 が page_shape で、shared-text / og:title / sot-drift が埋没）。
+  → 種類別に集計し、**珍しい種類から**見せる。追いランの日報は種類を列挙した。
+- GPT税理士のレビューが**空振り**（依頼文のパスが `・` 区切りで、レビュー側は1パスとして読もうとした）。
+  → `read_site_file`（SITE_LOCAL_DIR 基準・`・` 区切り対応・`NOT FOUND` を明示）を全員に配布。
+- 追いランの成果: CALC-PRICE-SYNC ✅ / QWEN38-FRESH ✅（監査 ERROR 1→0、誤情報の訂正）/
+  SOL-PROMO-END ✅、副産物で **Qwen4-Max のコンテキスト仕様の誤り（台帳20箇所）**。最終 ERROR 0。

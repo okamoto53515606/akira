@@ -109,6 +109,70 @@ def _models_json_names(site: Path):
     return {_norm(m.get("name", "")) for m in d.get("models", []) if isinstance(m, dict)}
 
 
+def _calc_price_drift(site: Path, facts: dict) -> list:
+    """計算機データの単価が台帳より古くないか（2026-12-01 追加・ERROR）。
+
+    なぜ:
+        11-30 で終わった導入価格（Gemini 4 Argon/Carbon $2/$10、GPT-5.6 Sol $4/$20）が
+        12-01 のランでも計算機に残っていた。料金表は台帳から描き直されて $4/$20 に
+        なったのに `data/models.json` は**新規の追加しか**しておらず、既存行は
+        11-30 のまま固定されていた。既存の検査（ga-not-in-calculator ほか）は
+        **名前の有無しか見ていない**ので、値が違っても全部緑だった。
+
+    規則は render_site.calc_price_targets と同じ。次は判定しない（誤検知より
+    「決めない」を選ぶ）:
+      ・計算機に同じ名前の行が2本以上ある（DeepSeek のオフピーク/ピーク行）
+      ・台帳に同じ名前で違う単価が2つ以上ある（どちらが正か決められない）
+      ・台帳の shown_on に calculator が無い（計算機に出さない決定）
+    """
+    path = site / "data" / "models.json"
+    if not path.exists():
+        return []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    rows = [m for m in (payload.get("models") or []) if isinstance(m, dict)]
+    by_name: dict = {}
+    for mid, r in sorted((facts.get("models") or {}).items()):
+        if not isinstance(r, dict):
+            continue
+        p = r.get("price")
+        if not p or p.get("input") is None or p.get("output") is None:
+            continue
+        if "shown_on" in r and "calculator" not in (r.get("shown_on") or []):
+            continue
+        name = p.get("name") or ((r.get("names") or {}).get("ja") or "")
+        key = _norm(name)
+        if key:
+            by_name.setdefault(key, []).append((mid, p))
+    rows_by_name: dict = {}
+    for i, row in enumerate(rows):
+        rows_by_name.setdefault(_norm(row.get("name") or ""), []).append(i)
+    out = []
+    for key, cands in by_name.items():
+        idx = rows_by_name.get(key) or []
+        if len(idx) != 1:
+            continue
+        vals = {(float(p["input"]), float(p["output"])) for _mid, p in cands}
+        if len(vals) != 1:
+            continue
+        row = rows[idx[0]]
+        want = vals.pop()
+        try:
+            got = (float(row.get("input")), float(row.get("output")))
+        except (TypeError, ValueError):
+            out.append("calc-price-drift: %s の単価が数値でない（%r/%r）"
+                       % (row.get("name"), row.get("input"), row.get("output")))
+            continue
+        if got != want:
+            out.append("calc-price-drift: %s の計算機単価 $%s/$%s が台帳 $%s/$%s と違う"
+                       "（料金改定・導入価格の終了が計算機に届いていない）"
+                       " → render_site で data/models.json を描き直す"
+                       % (row.get("name"), got[0], got[1], want[0], want[1]))
+    return out
+
+
 def _short_name(title: str) -> str:
     """「Gemini 4 Hydrogen 発表 — …」から「Gemini 4 Hydrogen」を取り出す（表示用）。"""
     return _name_candidates(title)[0] if _name_candidates(title) else ""
@@ -223,6 +287,43 @@ def report(site_dir: str) -> str:
                 errors.append("ga-not-in-pricing: %s が /pricing/ に無い" % mid)
             if not any(_norm(c) in tl_norm for c in cands):
                 errors.append("ga-not-in-timeline: %s が /timeline/ に無い" % mid)
+
+        # 2b-2. 名前はあるが**値が古い**（2026-12-01 追加）
+        errors += _calc_price_drift(site, facts)
+
+    # --- 2c. platform_lifecycle（2026-11-29 追加・ERROR）---
+    # Gemini は配布元（Gemini API / Enterprise Agent Platform）で廃止日が違う。
+    # 11-29 に「同じ 2.5 Flash なのに 10-20 と 12-01 の2つの日付がある」ことで
+    # okamo が混乱した。台帳に platform × model で持たせたので、**根拠の無い行は
+    # 書けない**ようにする（推測で日付を埋めるのが一番危ない）。
+    if facts:
+        pl = facts.get("platform_lifecycle") or {}
+        known_platforms = {k for k in (facts.get("platforms") or {}) if k != "schema_note"}
+        seen_pairs = set()
+        for i, row in enumerate(pl.get("rows") or []):
+            if not isinstance(row, dict):
+                errors.append("platform-lifecycle: rows[%d] がオブジェクトでない" % i)
+                continue
+            pf = row.get("platform") or ""
+            mid = row.get("model_id") or ""
+            tag = "platform-lifecycle: %s/%s" % (pf or "?", mid or "?")
+            if pf not in known_platforms:
+                errors.append("%s: platform が platforms に無い（%r）" % (tag, pf))
+            if not mid:
+                errors.append("%s: model_id が空" % tag)
+            src = str(row.get("source") or "")
+            if not src.startswith("http"):
+                errors.append("%s: 一次情報の URL が無い（推測で書かない）" % tag)
+            fa = str(row.get("fetched_at") or "")
+            if not re.match(r"^20\d{2}-\d{2}-\d{2}$", fa):
+                errors.append("%s: fetched_at が YYYY-MM-DD でない（%r）" % (tag, fa))
+            sd = row.get("shutdown")
+            if sd is not None and not re.match(r"^20\d{2}-\d{2}-\d{2}$", str(sd)):
+                errors.append("%s: shutdown が YYYY-MM-DD か null でない（%r）" % (tag, sd))
+            pair = (pf, mid)
+            if pair in seen_pairs:
+                errors.append("%s: (platform, model_id) が重複している" % tag)
+            seen_pairs.add(pair)
 
     # --- 3. SOT の鮮度 ---
     sot_path = Path(WORKSPACE_DIR) / SOT_REL

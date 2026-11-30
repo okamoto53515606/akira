@@ -8,7 +8,8 @@
 
 生成するもの:
     1. /timeline/ と /en/timeline/ のエントリ順（released 降順。ja/en で同一順）
-    2. /data/models.json（計算機用。既存の並びを保ち、台帳にあって無いものを先頭に追加）
+    2. /data/models.json（計算機用。既存の並びを保ち、台帳の値へ追随させ、
+       台帳にあって無いものを先頭に追加）
     3. /data/changelog.json と /changelog/ ・ /en/changelog/
     4. sitemap.xml の lastmod / llms.txt の Updated
 
@@ -210,6 +211,39 @@ def _pricing_table_spans(html: str) -> dict:
     return spans
 
 
+ALLOWED_STATE = {
+    "現行": "cur", "旧版": "old", "終了": "retired",
+    "限定提供": "limited", "プレビュー": "preview",
+    "Current": "cur", "Legacy": "old", "Retired": "retired",
+    "Limited access": "limited", "Preview": "preview",
+}
+
+
+def _stcell_violations(tables) -> list:
+    """状態列が5値（cur/old/retired/limited/preview）だけか検査する（2026-11-21）。
+
+    提供中・最新・GA・提供終了予定のような語を状態列に戻すと、ここで止まる。
+    表示と台帳の state フィールドが食い違う場合も止める。
+    """
+    out = []
+    for t in tables:
+        a = t.get("anchor") or "?"
+        for i, r in enumerate(t.get("rows") or []):
+            for lang in ("ja", "en"):
+                h = r.get(lang) or ""
+                m = re.search(r'<td class="st-cell[^"]*">(.*?)</td>', h, re.S)
+                if not m:
+                    out.append("%s row%d %s: 状態セルが無い" % (a, i, lang))
+                    continue
+                v = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(1))).strip()
+                if v not in ALLOWED_STATE:
+                    out.append("%s row%d %s: 状態列の語が5値以外（%r）" % (a, i, lang, v))
+                elif r.get("state") and r["state"] != ALLOWED_STATE[v]:
+                    out.append("%s row%d %s: state と表示が不一致（%r / %r）"
+                               % (a, i, lang, r["state"], v))
+    return out
+
+
 def render_pricing(site: Path, rel: str, lang: str, facts: dict) -> int:
     """`/pricing/` の各表の <tbody> を台帳から書き戻す（R6）。
 
@@ -231,6 +265,10 @@ def render_pricing(site: Path, rel: str, lang: str, facts: dict) -> int:
     PRICING_ERRORS.clear()
     PRICING_REPAIRED.clear()
     if not tables:
+        return 0
+    _bad_states = _stcell_violations(tables)
+    if _bad_states:
+        PRICING_ERRORS.extend(_bad_states)
         return 0
     path = site / rel
     if not path.exists():
@@ -345,17 +383,156 @@ def provider_slug(value) -> str:
     return low if low in PROVIDER_SLUGS else v
 
 
+def _calculator_gate(facts: dict) -> dict:
+    """台帳の shown_on から「計算機に出してよいモデル名」の可否表を作る（2026-11-28）。
+
+    決定事項: 業種別構成（for Healthcare / for Law 等）は台帳に独立IDで持つが、
+    計算機には**入れない**。可否は shown_on が唯一の正で、"calculator" が無ければ
+    models.json に入れない（追加も、既存行の残留も同じ規則で落とす）。
+
+    shown_on を書いていない記録だけは従来どおり許可する（新しい台帳項目を足した
+    初回の描画で、計算機に入らないまま固定される事故を避ける）。ただし警告を出す。
+    """
+    gate = {}
+    for r in (facts.get("models") or {}).values():
+        if not isinstance(r, dict) or not r.get("price"):
+            continue
+        if "shown_on" in r:
+            allow = "calculator" in (r.get("shown_on") or [])
+        else:
+            allow = True
+            print("  !! %s: shown_on 未設定のため計算機に入れる（意図的なら台帳に書く）"
+                  % (r.get("id") or "?"))
+        cands = [(r.get("price") or {}).get("name") or ""]
+        for k in ("ja", "en"):
+            cands.append(str((r.get("names") or {}).get(k) or ""))
+        for c in cands:
+            for nm in [c] + str(c).split("/"):
+                nm = nm.strip()
+                if nm:
+                    gate[_norm_name(nm)] = allow
+    return gate
+
+
+def calc_price_targets(rows: list, facts: dict) -> dict:
+    """既存の計算機行のうち「台帳の値に追随させてよい行」を選ぶ（2026-12-01）。
+
+    なぜ「選ぶ」のか:
+        計算機の行は名前で一意ではない。DeepSeek は同じ「DeepSeek V4 Pro」で
+        オフピーク($0.66/$1.98)とピーク($1.32/$3.96)の2行を持つ。台帳にも
+        `deepseek-v4-pro`（オフピーク）と `deepseek-v4-pro-calc`（ピーク）がある。
+        名前だけで突き合わせると、片方の値を他方へ上書きして**料金の基準が変わる**。
+        だから次のどちらかに当たる名前は**触らない**（描画も検査もしない）:
+          ・計算機に同じ名前の行が2本以上ある（基準が複数ある）
+          ・台帳に同じ名前で違う単価が2つ以上ある（どちらが正か決められない）
+
+    戻り値: {rows の index: 台帳の price}。空なら同期する行は無い。
+    """
+    by_name: dict = {}
+    for mid, r in sorted((facts.get("models") or {}).items()):
+        if not isinstance(r, dict):
+            continue
+        p = r.get("price")
+        if not p or p.get("input") is None or p.get("output") is None:
+            continue
+        if "shown_on" in r and "calculator" not in (r.get("shown_on") or []):
+            continue                      # 計算機に出さない決定（11-28）
+        name = p.get("name") or ((r.get("names") or {}).get("ja") or "")
+        key = _norm_name(name)
+        if not key:
+            continue
+        by_name.setdefault(key, []).append((str(mid), p))
+
+    rows_by_name: dict = {}
+    for i, row in enumerate(rows):
+        rows_by_name.setdefault(_norm_name(row.get("name") or ""), []).append(i)
+
+    out = {}
+    for key, cands in by_name.items():
+        idx = rows_by_name.get(key) or []
+        if len(idx) != 1:
+            continue                      # 同名の行が0本 or 2本以上＝基準が曖昧
+        vals = {(float(p["input"]), float(p["output"])) for _mid, p in cands}
+        if len(vals) != 1:
+            continue                      # 台帳側で単価が割れている＝決めない
+        # 同じ単価なら、注記は ga → shown_on → id の順で1本に決める（順序を固定）
+        cands.sort(key=lambda x: (0 if str(x[1].get("label") or "") else 1, x[0]))
+        out[idx[0]] = cands[0][1]
+    return out
+
+
+def _sync_calc_row(row: dict, p: dict) -> bool:
+    """既存行の単価・注記・ラベルを台帳へ追随させる（2026-12-01）。
+
+    なぜ:
+        11-30 で終わった導入価格（Gemini 4 Argon/Carbon $2/$10、GPT-5.6 Sol $4/$20）が
+        12-01 のランでも計算機に残っていた。料金表は台帳から描き直されて $4/$20 に
+        なったのに、`data/models.json` は**新規モデルの追加しか**していなかったため、
+        既存行の値は永遠に 11-30 のままだった。日報もゲートも「名前があるか」しか
+        見ていなかったので全部緑。
+    """
+    changed = False
+    for k in ("input", "output"):
+        v = p.get(k)
+        if v is None:
+            continue
+        try:
+            v = float(v)
+        except (TypeError, ValueError):
+            continue
+        if row.get(k) != v:
+            row[k] = v
+            changed = True
+    label = p.get("label")
+    if label and row.get("label") != label:
+        row["label"] = label
+        changed = True
+    slug = provider_slug(p.get("provider"))
+    if slug and row.get("provider") != slug:
+        row["provider"] = slug
+        changed = True
+    # 注記は台帳に書いてあるときだけ上書きする（台帳が空欄の行の手書き注記を消さない）
+    for src, dst in (("note_ja", "note"), ("note_en", "note_en")):
+        v = p.get(src)
+        if v and row.get(dst) != v:
+            row[dst] = v
+            changed = True
+    return changed
+
+
 def render_models_json(site: Path, facts: dict) -> bool:
     path = site / "data" / "models.json"
     cur = json.loads(path.read_text(encoding="utf-8"))
     rows = cur.get("models", [])
-    have = {r["name"] for r in rows}
     changed = False
     for r in rows:                      # 既存行の provider 表記を揃える
         slug = provider_slug(r.get("provider"))
         if r.get("provider") != slug:
             r["provider"] = slug
             changed = True
+    # 既存行のうち、台帳の shown_on に calculator が無いものを落とす（2026-11-28 / 課題199）。
+    # 11-26 の shown_on 記載ミスで Healthcare 構成2件が選択肢に混ざり、手で消しても
+    # 次の描画で戻っていた。台帳を正にして描画側で落とす。
+    gate = _calculator_gate(facts)
+    kept = []
+    for row in rows:
+        if gate.get(_norm_name(row.get("name") or "")) is False:
+            print("  models.json 除外: %s（台帳の shown_on に calculator が無い）"
+                  % row.get("name"))
+            changed = True
+            continue
+        kept.append(row)
+    rows = kept
+    # 既存行を台帳の値へ追随させる（2026-12-01）。追加だけしていると、料金改定や
+    # 導入価格の終了があった行は「料金表は新しい・計算機は古い」で固定される。
+    for i, p in sorted(calc_price_targets(rows, facts).items()):
+        row = rows[i]
+        before = (row.get("input"), row.get("output"))
+        if _sync_calc_row(row, p):
+            changed = True
+            print("  models.json 更新: %s %s/%s → %s/%s（台帳に追随）"
+                  % (row.get("name"), before[0], before[1], p["input"], p["output"]))
+    have = {r["name"] for r in rows}
     add = []
     for r in ordered_records(facts):
         p = r.get("price")
@@ -363,6 +540,10 @@ def render_models_json(site: Path, facts: dict) -> bool:
             continue
         name = p.get("name") or r["names"]["ja"]
         if name in have:
+            continue
+        if gate.get(_norm_name(name)) is False:
+            print("  models.json 追加見送り: %s（台帳の shown_on に calculator が無い）"
+                  % name)
             continue
         add.append({
             "name": name,
@@ -383,8 +564,10 @@ def render_models_json(site: Path, facts: dict) -> bool:
         changed = True
     if not add and not changed:
         return False
-    if add:
-        cur["models"] = add + rows
+    # rows は kept で作り直しているので、必ず cur に書き戻す（2026-11-28）。
+    # `if add:` の下だけで代入すると、除外だけが起きた回に古い行が書き戻り、
+    # 「落としたのに61件のまま」になる（この日1回実際に踏んだ）。
+    cur["models"] = (add + rows) if add else rows
     cur["updated"] = TODAY
     path.write_text(json.dumps(cur, ensure_ascii=False, indent=1), encoding="utf-8")
     return True

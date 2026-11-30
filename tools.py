@@ -1246,6 +1246,112 @@ def list_local_files(rel_path: str = "") -> dict:
     return {"status": "ok", "path": rel_path or "/", "count": len(files), "files": files}
 
 
+@tool
+def read_site_file(path: str, mode: str = "view", pattern: str = "",
+                   start_line: int = 0, end_line: int = 0,
+                   max_chars: int = 6000) -> str:
+    """ローカルのサイト作業コピー（SITE_LOCAL_DIR）から本文を読む（2026-12-01 追加）。
+
+    なぜ:
+        `file_read` は cwd（/app）基準で動くため、`list_local_files` が返す
+        相対パス（pricing/index.html）をそのまま渡すと読めない。さらに 2026-12-01、
+        Akira が依頼文に `/tmp/site/pricing/index.html・/tmp/site/en/pricing/index.html`
+        と**「・」で2本並べて**書き、GPT税理士がその文字列を1つのパスとして
+        `file_read` に渡して失敗し、「対象ファイルを確認できませんでした」のまま
+        レビューを終えた（＝レビューが空振りした）。パスの解釈をここで1本化する。
+
+    受け付ける形:
+        ・SITE_LOCAL_DIR からの相対パス（例: pricing/index.html）
+        ・SITE_LOCAL_DIR 配下の絶対パス（例: /tmp/site/pricing/index.html）
+        ・複数（カンマ・読点「、」・中黒「・」・セミコロン・改行で区切る）
+
+    Args:
+        path: 読むファイル（複数可）
+        mode: view=全文（max_chars で切る） / search=pattern に一致する行 /
+              lines=start_line〜end_line（1始まり・最大200行）
+        pattern: search のときの正規表現（大文字小文字は区別しない）
+        start_line: lines の開始行（1始まり）
+        end_line: lines の終了行（0 なら start_line+80）
+        max_chars: view の上限文字数
+
+    Returns:
+        プレーンテキスト（見つからないファイルは `NOT FOUND: <解決した絶対パス>` と理由）。
+    """
+    try:
+        paths = _split_site_paths(path)
+    except ValueError as e:
+        return str(e)
+    if not paths:
+        return "path が空です（例: pricing/index.html）"
+    mode = (mode or "view").strip().lower()
+    if mode not in ("view", "search", "lines"):
+        return "mode は view / search / lines のどれかです（%r）" % mode
+    if mode == "search" and not pattern:
+        return "mode=search には pattern が必要です"
+
+    out = []
+    for rel in paths:
+        try:
+            full = _resolve_local_path(rel)
+        except ValueError as e:
+            out.append("NOT FOUND: %s（%s）" % (rel, e))
+            continue
+        if not os.path.isfile(full):
+            out.append("NOT FOUND: %s（SITE_LOCAL_DIR=%s 配下に無い）"
+                       % (full, os.path.abspath(SITE_LOCAL_DIR)))
+            continue
+        try:
+            with open(full, encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
+        except OSError as e:
+            out.append("READ ERROR: %s（%s）" % (full, e))
+            continue
+        lines = text.splitlines()
+        head = "=== %s（%d行 / %d文字）===" % (rel, len(lines), len(text))
+        if mode == "view":
+            body = text[:max_chars]
+            if len(text) > max_chars:
+                body += ("\n…（残り %d 文字は省略。mode=lines か mode=search で"
+                         "必要な範囲だけ読む）" % (len(text) - max_chars))
+        elif mode == "lines":
+            s = max(1, int(start_line or 1))
+            e = int(end_line or 0) or (s + 80)
+            e = min(e, s + 200, len(lines))
+            body = "\n".join("%5d: %s" % (i, lines[i - 1]) for i in range(s, e + 1))
+            body = body[:max_chars]
+        else:
+            try:
+                rx = re.compile(pattern, re.I)
+            except re.error as ex:
+                out.append("正規表現が不正です（%s）: %s" % (pattern, ex))
+                continue
+            hit = ["%5d: %s" % (i, ln) for i, ln in enumerate(lines, 1) if rx.search(ln)]
+            if not hit:
+                body = "（一致なし: %s / %d行を走査）" % (pattern, len(lines))
+            else:
+                body = "\n".join(hit[:80])[:max_chars]
+                if len(hit) > 80:
+                    body += "\n…（他 %d 行が一致）" % (len(hit) - 80)
+        out.append(head + "\n" + body)
+    return "\n\n".join(out)
+
+
+def _split_site_paths(path: str) -> list:
+    """パス文字列を1本ずつに分ける（カンマ・読点・中黒・セミコロン・改行）。
+
+    「・」を区切りに入れているのは実測（2026-12-01 の依頼文）による。パスに
+    含まれ得ない文字だけを区切りにする（`-` やスペースはパスに現れるので使わない）。
+    """
+    raw = str(path or "")
+    parts = re.split(r"[,;\u3001\u30fb\uff0c\uff1b\n\r]+", raw)
+    out = []
+    for p in parts:
+        p = p.strip().strip("`\"'「」（）()").strip()
+        if p:
+            out.append(p)
+    return out
+
+
 def flush_invalidations() -> None:
     """溜めたパスをまとめてCloudFront invalidationする（Runtime側から呼ぶ）。"""
     if not _invalidation_paths:
@@ -1599,6 +1705,11 @@ def check_published_contracts() -> dict:
     #     既存ゲートでは捕まらないので、**公開中の現物**を台帳と突き合わせる。
     violations += _published_calculator_gaps()
 
+    # C8. 公開中の計算機データの**値**が台帳と合っているか（2026-12-01 追加）
+    #     C5 は名前の有無しか見ない。11-30 で終わった導入価格が 12-01 の公開
+    #     計算機に残っていて、日報は「違反 0 件」と言っていた。
+    violations += _published_calculator_price_drift()
+
     # C7. ローカルの描画結果と公開中の計算機データがずれていないか（2026-11-27 追加）
     #     11-26 の課題199: /tmp/site の models.json が61件・公開は59件。C1/C5 は
     #     「公開中の現物」しか見ないので、**描いて公開し忘れた**状態は緑のままだった。
@@ -1669,6 +1780,78 @@ def _published_calculator_gaps() -> list:
                     "（render で models.json が変わったのに公開されていない疑い）"
                     " → publish_and_verify で描画し直して公開する" % mid)
     return gaps[:10]
+
+
+def _published_calculator_price_drift() -> list:
+    """公開中の計算機データの**単価**が台帳より古くないか（2026-12-01 追加）。
+
+    なぜ:
+        11-30 で終わった導入価格（Gemini 4 Argon/Carbon $2/$10、GPT-5.6 Sol $4/$20）が
+        12-01 のランでも /data/models.json に残っていた。料金表（HTML）は台帳から
+        描き直されて $4/$20 になっていたのに、計算機のデータは「無いモデルを足す」
+        だけの実装だったため既存行が 11-30 のまま固定されていた。
+        C1（スキーマ）も C5（台帳の GA が公開中にあるか）も**名前の有無**しか
+        見ていないので、値が違っても全部緑だった。
+
+    規則は `render_site.calc_price_targets` と同じ。次は判定しない:
+      ・計算機に同じ名前の行が2本以上ある（DeepSeek のオフピーク/ピーク行）
+      ・台帳に同じ名前で違う単価が2つ以上ある（どちらが正か決められない）
+      ・台帳の shown_on に calculator が無い（計算機に出さない決定）
+    """
+    import unicodedata
+
+    def _n(text) -> str:
+        return unicodedata.normalize("NFKC", str(text)).lower().replace(" ", "")
+
+    try:
+        with open(os.path.join(WORKSPACE_LOCAL_DIR, "data", "facts.json"),
+                  encoding="utf-8") as fh:
+            facts = json.load(fh)
+    except Exception:  # noqa: BLE001
+        return []
+    status, body, _err = _http_get(f"{LLM_SITE_URL}/{DATA_MODELS_KEY}")
+    if status != 200:
+        return []                     # 取得失敗は C1 が報告する
+    try:
+        payload = json.loads(body.decode("utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    rows = [m for m in (payload.get("models") or []) if isinstance(m, dict)]
+    by_name: dict = {}
+    for mid, r in sorted((facts.get("models") or {}).items()):
+        if not isinstance(r, dict):
+            continue
+        p = r.get("price") or {}
+        if p.get("input") is None or p.get("output") is None:
+            continue
+        if "shown_on" in r and "calculator" not in (r.get("shown_on") or []):
+            continue
+        name = p.get("name") or ((r.get("names") or {}).get("ja") or "")
+        if _n(name):
+            by_name.setdefault(_n(name), []).append(p)
+    rows_by_name: dict = {}
+    for i, row in enumerate(rows):
+        rows_by_name.setdefault(_n(row.get("name") or ""), []).append(i)
+    out = []
+    for key, cands in by_name.items():
+        idx = rows_by_name.get(key) or []
+        if len(idx) != 1:
+            continue
+        vals = {(float(p["input"]), float(p["output"])) for p in cands}
+        if len(vals) != 1:
+            continue
+        row = rows[idx[0]]
+        want = vals.pop()
+        try:
+            got = (float(row.get("input")), float(row.get("output")))
+        except (TypeError, ValueError):
+            continue
+        if got != want:
+            out.append("%s: %s の単価 $%s/$%s が台帳 $%s/$%s と違う"
+                       "（料金改定・導入価格の終了が計算機に届いていない）"
+                       " → publish_and_verify で data/models.json を描き直して公開する"
+                       % (DATA_MODELS_KEY, row.get("name"), got[0], got[1], want[0], want[1]))
+    return out[:10]
 
 
 def _local_vs_published_models_gap() -> list:
