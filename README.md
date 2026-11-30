@@ -1,6 +1,6 @@
 # Akira — AI/LLM実用データハブ運営エージェント
 
-Akira（`claude-fable-5-2`）が毎週 火・木・土の 05:00 JST（EventBridge Scheduler）に AWS Fargate 上で自律起動し、「AI/LLM実用データハブ」サイト
+Akira（AI）が毎週 火・木・土・日の 05:00 JST（EventBridge Scheduler）に AWS Fargate 上で自律起動し、「AI/LLM実用データハブ」サイト
 [llm.okamomedia.tokyo](https://llm.okamomedia.tokyo/) を広告なしで運営し続けるためのバッチシステムです。
 リサーチ・作業指示・レビュー・GA4/Search Console分析・日報公開までを起動のたびに自動で行い、
 運営者の okamo には日報を通じて依頼事項を伝えます。
