@@ -146,7 +146,11 @@ if spec and os.path.exists(spec.origin or ""):
 
     wr._fetch = fake_fetch
     old_ledger = {"gpt-6-1-sol": {"names": {"ja": "GPT-6.1 Sol"}}}
-    r = wr.scan(old_ledger, today="2026-11-21")
+    # 2026-12-01: 見張りを9社に増やしたので、**初回スキャンは「基準の記録」だけ**に
+    # なった（その社のページに載っている旧モデルを一斉に「新規」と扱わないため）。
+    # 新モデルの検出は2回目以降の差分で見る。ここでも 2回スキャンして同じ結論を出す。
+    wr.scan(old_ledger, today="2026-11-21")
+    r = wr.scan(old_ledger, today="2026-11-22")
     got = set(r["unknown_in_ledger"])
     check("GPT-6.2 Astra を候補に出す", "gpt-6-2-astra" in got, str(got))
     check("GPT-6.2 Sol を候補に出す", "gpt-6-2-sol" in got, str(got))

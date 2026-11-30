@@ -118,6 +118,101 @@ def _resume_request(name: str, exc: Exception, request: str, tool_calls: int) ->
     )
 
 
+def _delegation_brief(item_id: str, accept: str) -> str:
+    """委任先の **system プロンプト** に貼る「依頼の要旨」（2026-12-01 追加）。
+
+    なぜ:
+        エンジニア（DeepSeek）は `SlidingWindowConversationManager(window_size=40)` で
+        動いている。1回の依頼でツールを139回叩くと履歴は数百メッセージになり、
+        **依頼文そのもの（item_id・合格条件）が窓から落ちる**。
+        2026-12-01 の実機では、2回の委任のうち**2回とも**エンジニアが
+        「item_id が分からない」と独白した。1回目は site_plan から推測して偶然
+        PRICE-1201 を当てたが、2回目は `DONE: og-prompt-cache-pricing-2026-12`
+        という**存在しない id** を返した（受領書が意味を失う）。
+        依頼文の先頭と末尾に id を置く対策（2026-11-26/27）は
+        「窓に入っている間」しか効かない。system プロンプトは毎ターン送られるので、
+        ここに置けば落ちない。
+    """
+    if not item_id:
+        return ""
+    return (
+        "## この依頼の要旨（会話履歴から依頼文が落ちても、これは毎ターン届く）\n"
+        "- item_id: **%s**（応答の最終行でこの文字列をそのまま復唱する。通称・別名は不可）\n"
+        "- 合格条件(accept): %s\n"
+        "- 最終行は `DONE: %s` か `NOT_DONE: %s（理由を1行）` のどちらか。\n"
+        "- 合格条件は**自分で実物を読んで**確かめる。報告だけを根拠に DONE と書くな。\n"
+        % (item_id, accept or "(未指定)", item_id, item_id)
+    )
+
+
+def _attach_brief(agent, item_id: str, accept: str) -> bool:
+    """委任先 Agent の system プロンプトに依頼の要旨を足す（足せたら True）。"""
+    brief = _delegation_brief(item_id, accept)
+    if not brief:
+        return False
+    try:
+        agent.system_prompt = ((getattr(agent, "system_prompt", "") or "") + "\n\n" + brief)
+        return True
+    except Exception:  # noqa: BLE001
+        logger.warning("委任先の system プロンプトに依頼の要旨を足せませんでした")
+        return False
+
+
+def _harden_shell_encoding(shell_mod) -> None:
+    """`strands_tools.shell` の出力デコードを UTF-8 の文字境界で直す（2026-12-01 追加）。
+
+    なぜ:
+        `read_output()` は `os.read(fd, 1024)` の**チャンクごとに** utf-8 デコードし、
+        失敗すると latin-1 に落とす。日本語（3バイト）がチャンク境界に掛かると
+        そこから先が丸ごと化ける。2026-12-01 のログには、エンジニアが facts.json を
+        読んだ結果が `"ja": "Gemini 4 Argon å¬éï¼GAï¼â 1M…"` として残っている
+        （page_audit.py のコメントも同じ理由で全文化けていた）。
+        化けた台帳を読んだエージェントは、事実ではなく文字化けを写す。
+        境界の途中は次チャンクへ持ち越せば直る。
+    """
+    if getattr(shell_mod, "_akira_utf8_patched", False):
+        return
+
+    def _incomplete_tail(buf: bytes) -> int:
+        """末尾にある「まだ途中の UTF-8 文字」のバイト数を返す。"""
+        for back in range(1, min(4, len(buf)) + 1):
+            b = buf[-back]
+            if 0x80 <= b < 0xC0:      # 継続バイト → さらに前を見る
+                continue
+            if b < 0x80:              # ASCII で完結している
+                return 0
+            need = 4 if b >= 0xF0 else 3 if b >= 0xE0 else 2 if b >= 0xC0 else 1
+            return back if back < need else 0
+        return 0
+
+    pending: dict = {}
+
+    def read_output(fd: int) -> str:
+        try:
+            data = os.read(fd, 1024)
+        except OSError:
+            return ""
+        buf = pending.pop(fd, b"") + data
+        if not buf:
+            return ""
+        if not data:                  # EOF: 残りは必ず吐き切る（持ち越さない）
+            return buf.decode("utf-8", "replace")
+        cut = _incomplete_tail(buf)
+        head, tail = buf[: len(buf) - cut], buf[len(buf) - cut:]
+        if tail:
+            pending[fd] = tail
+        if not head:
+            return ""
+        try:
+            return head.decode("utf-8")
+        except UnicodeDecodeError:
+            # 本当に UTF-8 でない出力（latin-1 のバイナリ等）は従来どおり読める形で返す
+            return head.decode("latin-1")
+
+    shell_mod.read_output = read_output
+    shell_mod._akira_utf8_patched = True
+
+
 def _start_run_deadline() -> None:
     """日次タスクの壁時計上限をセットする（RUN_DEADLINE_SECONDS、既定60分）。"""
     global _run_deadline_monotonic
@@ -846,6 +941,10 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
                             f"と書いて終了せよ。"
                         )
             tools_before = _tool_call_count(agent)
+            # 2026-12-01: 依頼の要旨（item_id・合格条件）を **system プロンプト**にも置く。
+            # 履歴の窓（window_size=40）から依頼文が落ちても、これだけは毎ターン届く。
+            # 下の「先頭と末尾に id を足す」処理は、窓に入っている間の保険として残す。
+            _attach_brief(agent, item_id, accept)
             # item_id を依頼文の**先頭と末尾の両方**に機械で足す（Akira が書き忘れても効く）。
             # 2026-11-21 の実機では、エンジニアが `NOT_DONE: 公開（…` と id 無しで
             # 書いたため未確認になっていた。2026-11-26 は**末尾だけ**に置いたため、
@@ -1140,6 +1239,7 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
     # shell / editor / file_read / file_write（Claudeエンジニアのみ。BYPASS_TOOL_CONSENT=true 要）
     try:
         from strands_tools import shell, editor, file_read, file_write
+        _harden_shell_encoding(shell)
         claude_tools.extend([shell, editor, file_read, file_write])
         logger.info("Claudeエンジニアに shell/editor/file_* ツールを追加しました")
     except ImportError:
