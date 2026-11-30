@@ -199,13 +199,13 @@ Geminiママにも同じように効く。窓サイズ（40）は履歴肥大の
   タスク定義は `:latest` 参照なので更新不要
 - `s3://akira-workspace/tools/watch_releases.py`（21,6xxB）と
   `make_og_cards.py`（9,699B）を差し替え
-- `akira-config/site_plan` に QWEN-BLOCK を差し込み、同日に **3回** `run-task`
+- `akira-config/site_plan` に QWEN-BLOCK を差し込み、同日に **2回** `run-task`（追いラン）
   1. 06:52〜07:07（15分33秒・18.6円）… 見張り9社が実機で動いた（`見張り 9/12社`）。
      ただし QWEN-BLOCK をやらずに ✅ を付けた（§6）
   2. 07:11〜07:26（14分47秒・32.1円）… site_plan を1項目に絞ったら**自分で直した**。
      `/pricing/` ja/en の Qwen ブロックが現在形になり、grep 検算つきで記録
-  3. 実機で見つけた新しい誤検知: xAI の見出しアンカー
-     `grok-47-fast-pricing-cursor-and-grok-build-only` が「新モデル1件」として日報に出た
+- 追いランのログで見つけた新しい誤検知: xAI の見出しアンカー
+  `grok-47-fast-pricing-cursor-and-grok-build-only` が「新モデル1件」として日報に出た
      → `NOISE_SEGMENTS` で除去（本物の `grok-4.20` / `grok-4.7-latest` は残ることをテストで固定）
 - 本日の LLM 費用: 朝の定時ラン 135円 ＋ 追いラン 18.6／32.1円 = **約186円**（月予算 9,300円）
 - 回帰: `20261201: 67/67`、`1119 / 1121(96) / 1122 / 1124 / 1127 / 1128 / 1129(43)` は ALL PASS
