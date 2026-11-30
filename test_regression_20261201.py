@@ -330,8 +330,8 @@ def test_site_rules_and_no_false_done() -> None:
     check("✅ に grep の結果を添えさせている", "grep` で確かめた実物の結果" in rules)
 
 
-def test_og_card_burns_as_of_and_s10_is_scoped() -> None:
-    print("\n[⑥ キービジュアルに as_of を焼く／S10 は焼かれていない日付を不一致にしない]")
+def test_og_card_has_no_date_and_s10_is_scoped() -> None:
+    print("\n[⑥ キービジュアルに日付を焼かない（キャッシュ対策）／S10 の判定範囲]")
     moc = _load("tools/make_og_cards.py", "moc_date_%d" % os.getpid())
 
     class FakeDraw:
@@ -361,25 +361,30 @@ def test_og_card_burns_as_of_and_s10_is_scoped() -> None:
             "as_of": "2026-11-28", "generated": "2026-12-01", "image": "x.png"}
     moc._render(spec, "/tmp/unused.png")
     drawn = [t for _, t in d.texts]
-    check("画像に as_of を焼く", "2026-11-28" in drawn, str(drawn[-3:]))
-    check("generated（描き直した日）は焼かない", "2026-12-01" not in drawn, str(drawn[-3:]))
-    check("右下に置く", any(x[0] > moc.W / 2 and s == "2026-11-28" for x, s in d.texts))
+    check("as_of を焼かない", "2026-11-28" not in drawn, str(drawn[-3:]))
+    check("generated も焼かない", "2026-12-01" not in drawn, str(drawn[-3:]))
+    check("年月表記も焼かない",
+          not any(("年" in t and "月" in t) or t.endswith("版") for t in drawn), str(drawn[-3:]))
+    check("事実（タイトル・箇条書き・URL）は焼く",
+          "T" in drawn and any("f" in t for t in drawn)
+          and any("llm.okamomedia.tokyo" in t for t in drawn), str(drawn[-4:]))
 
-    d2 = FakeDraw()
-    moc._bg = lambda: (FakeImg(), d2)
-    spec2 = dict(spec)
-    spec2.pop("as_of")
-    moc._render(spec2, "/tmp/unused.png")
-    check("as_of が無ければ generated にフォールバック",
-          "2026-12-01" in [t for _, t in d2.texts])
+    # og_card.py（リポジトリ側）も同じ方針
+    src = open(os.path.join(ROOT, "og_card.py"), encoding="utf-8").read()
+    body = src.split("def render_page", 1)[0]
+    check("og_card.py も日付を描かない",
+          "d.text((W - 80 - d.textlength(date" not in body)
 
     import prompts
     g = prompts.GEMINI_MOTHER_PROMPT
-    check("S10 が『焼かれていない日付を不一致にするな』と書いている",
-          "焼かれていない日付を「不一致」と言うな" in g)
-    check("画像1枚の依頼では S10 だけ見ると書いている",
-          "画像1枚だけを見る依頼では S1〜S9" in g)
+    check("S10 が『カードには日付を焼かない方針』と書いている", "カードには日付を焼かない方針" in g)
+    check("S10 が『日付が無いことは不一致ではない』と書いている", "日付が無いことは不一致ではない" in g)
+    check("画像1枚の依頼では S10 だけ見ると書いている", "画像1枚だけを見る依頼では S1〜S9" in g)
     check("読めない文字を『無い』と断定するなと書いている", "読めなかった" in g)
+    check("SITE_RULES に『カードに日付は焼かない』がある",
+          "カードに日付は焼かない" in prompts.SITE_RULES)
+    check("SITE_RULES に月だけの表記も焼かないと書いてある",
+          "月だけの表記も同じ理由で焼かない" in prompts.SITE_RULES)
 
 
 def main_() -> None:
@@ -388,7 +393,7 @@ def main_() -> None:
     test_make_og_cards_match_and_wire()
     test_shell_utf8_boundary()
     test_site_rules_and_no_false_done()
-    test_og_card_burns_as_of_and_s10_is_scoped()
+    test_og_card_has_no_date_and_s10_is_scoped()
     print("\nRESULT: %d passed / %d failed" % (len(PASS), len(FAIL)))
     if FAIL:
         for f in FAIL:

@@ -12,8 +12,9 @@ R5（キービジュアルが本文最終更新より古い）で止まったと
      エージェントが ad-hoc の sed で繋いだ。→ `og_card.py --wire` 相当を内蔵した。
   3. **ページの日付を焼いていなかった**（2026-12-01）。同じ日、`/deepseek-v4-1-flash/` の
      カードを Gemini に見せたら「日付は一切焼き込まれていない」→ S10 不一致と判定された。
-     実際に焼いていなかったので、**本文が新しくなっても画像を見て古いと分からない**。
-     焼くのは `as_of`（本文の最終更新日）で、`generated`（描き直した日）ではない（課題230）。
+     → 焼かないことを**方針**にした（焼くとSNSのキャッシュに古い日付が残り、読者に
+     古い日付を見せる）。鮮度はHTML側で表明し、古さの検出は R5 が担う。
+     したがって「日付が無い」は不一致ではない（S10 もそう書いてある）。
 
 CLI: python3 make_og_cards.py pricing          # /pricing/ と /en/pricing/（完全一致）
      python3 make_og_cards.py --all
@@ -118,16 +119,11 @@ def _render(spec, out_path):
             y += f_lh
         y += 8
     d.text((70, H - 70), spec.get('url', 'llm.okamomedia.tokyo'), font=_font('reg', 28), fill=(110, 146, 152))
-    # 2026-12-01: ページの日付を**焼く**。焼いていなかったため、本文が新しくなっても
-    # 画像を見ただけでは古いかどうか分からず、S10（キービジュアルの日付）は
-    # 永久に「本文の日付が画像に無い＝不一致」になるしかなかった（12-01 に実際に出た）。
-    # 焼くのは **as_of（本文の最終更新日）** で、generated（描き直した日）ではない
-    # （課題230）。as_of が無い古い仕様だけ generated にフォールバックする。
-    date = str(spec.get('as_of') or spec.get('generated') or '')
-    if date:
-        f_date = _font('reg', 28)
-        d.text((W - 70 - d.textlength(date, font=f_date), H - 70), date,
-               font=f_date, fill=(110, 146, 152))
+    # 2026-12-01: カードに「いつ時点か」（as_of / generated）は**焼かない**。
+    # 理由: 画像は SNS 側のキャッシュにURL単位で数日〜数週間残る。日付を焼くと、
+    # 取り直されなかったときに**古い日付が読者に見える**（サイトが古く見える）。
+    # 鮮度の表明はHTML側（updated-bar / JSON-LD / sitemap・max-age=300）に一本化する。
+    # 「画像が本文より古い」の検出は R5（og_specs の as_of/generated と dateModified）が担う。
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     img.save(out_path, 'PNG', optimize=True)
     return tsize, fsize, y
@@ -238,7 +234,7 @@ def _make_og_cards_impl(paths: str = "", all_pages: bool = False,
 def make_og_cards(paths: str = "", all_pages: bool = False) -> str:
     """og_specs.json の仕様からキービジュアルを描き直し、`?v=` まで配線し、generated を今日（JST）に更新する。
 
-    画像の右下には `as_of`（本文の最終更新日。無ければ generated）を焼く。
+    画像に**日付は焼かない**（SNSのキャッシュに古い日付が残るため。鮮度はHTMLで表明する）。
 
     Args:
         paths: カンマ区切りの**ページパス**（例 "pricing,en/pricing"）。

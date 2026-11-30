@@ -161,13 +161,16 @@ def render(spec: dict, out_path: str) -> str:
 
     d.text((80, H - 64), spec.get("url", "llm.okamomedia.tokyo"),
            font=get(24), fill=FOOT)
-    # 2026-11-29（課題230）: 画像に焼く日付は「本文の最終更新日（as_of）」で、
-    # generated は「描き直した日」。混ぜると、描き直しただけで中身が古いまま
-    # 緑になる（逆に、本文を直して描き忘れると R5 が正しく鳴るべき）。
-    date = spec.get("as_of") or spec.get("generated", "")
-    f_date = get(24)
-    d.text((W - 80 - d.textlength(date, font=f_date), H - 64), date, font=f_date, fill=FOOT)
-
+    # 2026-12-01: カードに「いつ時点か」は**焼かない**。
+    #   - 画像URLは `?v=<generated>` で内容が変われば変わるが、SNS側のキャッシュは
+    #     URL単位で数日〜数週間残る。日付を焼くと、取り直されなかったときに
+    #     **古い日付が読者に見える**（サイトが古く見える）。焼かなければ、カードの
+    #     中身が事実（モデル名・単価）である限り、古く見えない。
+    #   - 鮮度の表明は HTML 側（updated-bar / JSON-LD / sitemap・max-age=300）に一本化。
+    #   - 「画像が本文より古い」の検出は R5（og_specs の as_of/generated と dateModified）が
+    #     担うので、ピクセルに日付を焼く必要はない（課題230 の意図はそちらで満たす）。
+    # 11-29 に as_of を焼いたのはこの逆を行っていた。理由（焼いた日付で緑にしない）は
+    # R5 の比較対象を as_of にすることで満たしている。
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     im.save(out_path, "PNG", optimize=True)
     return out_path

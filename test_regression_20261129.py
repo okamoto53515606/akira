@@ -240,8 +240,14 @@ def test_r5_uses_as_of() -> None:
           repr(sorted({c for _s, c, _m in found2})))
 
     src = open(os.path.join(ROOT, "og_card.py"), encoding="utf-8").read()
-    check("og_card が as_of を優先して焼く",
-          'spec.get("as_of") or spec.get("generated"' in src)
+    # 2026-12-01 に方針変更: カードに日付は焼かない（SNSのキャッシュに古い日付が
+    # 残るため）。課題230 の意図（描き直しただけで緑にしない）は R5 の比較対象を
+    # as_of にすることで満たしているので、焼かないことを固定する。
+    check("og_card は画像に日付を焼かない（2026-12-01 方針）",
+          "d.text((W - 80 - d.textlength(date" not in src)
+    check("R5 は as_of を見る（描き直しで緑にしない）",
+          'spec.get("as_of")' in open(
+              os.path.join(ROOT, "page_audit.py"), encoding="utf-8").read())
 
 
 # ------------------------------------------------------------------ ⑥ 誤報
