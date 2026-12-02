@@ -16,6 +16,10 @@
 # 再レンダリングして焼き込む。件数が少ない前提で日付ウィンドウは設けず全件レンダリングする
 # （ウィンドウで区切ると、書き込みタイミング次第で二度と焼き込まれない古い日報が発生しうるため）。
 #
+# キャッシュ: HTMLは max-age=300。日報ディストリビューションは MinTTL=1 の
+# Managed-CachingOptimized なので origin の max-age がそのまま効き、期限切れ後は 304 再検証
+# で最新が返る。よって**既定では invalidation しない**（2026-12-02。全件無効化で月$11.7）。
+#
 # okamoの直近コメントをAkira自身が読む処理（get_recent_comments）は予算超過で停止した日は
 # 呼ばれない。そのため固定日数ではなく「前回実際にAkiraが確認した日」をconfig_storeに
 # マーカー保存し、そこからの差分を必ず取得する（main.py run_daily参照）。
@@ -540,8 +544,8 @@ def _publish_assets(s3) -> list[str]:
     return published
 
 
-def publish_reports() -> list[str]:
-    """全日報ページ＋一覧＋アセットをS3へ公開し、invalidationする。
+def publish_reports(invalidate: bool = False) -> list[str]:
+    """全日報ページ＋一覧＋アセットをS3へ公開する（既定では invalidation しない）。
 
     予算超過で停止した日も含めて毎回（スケジュール実行のたび）呼ばれる。日付ウィンドウで
     区切ると「一定期間を過ぎたら二度と焼き込まれない日報」が発生しうる（okamoのコメントは
@@ -550,6 +554,17 @@ def publish_reports() -> list[str]:
 
     テンプレート・CSS・favicon を変えた場合も、この関数を1回走らせれば過去分の日報まで
     まとめて新しい見た目になる（scripts/republish_reports.py）。
+
+    **invalidation を既定で打たない理由（2026-12-02）**
+    CloudFront の無効化パスは月1,000までしか無料でなく、超過は $0.005/パス。日報は毎ラン
+    全件（70本前後）を上げ直すので、その全パスを消していたため 11/15 に無料枠を使い切り、
+    11月は $11.73 を払っていた（9月951パス・10月703パスで枠内だったのが、日報の増加と
+    手動再実行で 3,345 パスになった）。
+    一方 HTML は `max-age=300, must-revalidate` で、日報のディストリビューションは
+    Managed-CachingOptimized（MinTTL=1）なので origin の max-age がそのまま効く。
+    実測でも期限切れ後は `x-cache: RefreshHit`（304 再検証）で最新が返る。つまり
+    **遅くとも5分で全エッジが追随する**ため、全件 invalidation は必要ない。
+    即時反映が要る場面（誤情報の取り下げ等）だけ `invalidate=True` で `/*` を1パス打つ。
     """
     items = list_reports()
     s3 = _s3()
@@ -615,19 +630,28 @@ def publish_reports() -> list[str]:
     )
     published.append("/robots.txt")
 
+    if invalidate:
+        _invalidate_reports_all()
+    return published
+
+
+def _invalidate_reports_all() -> None:
+    """日報ディストリビューションを `/*`（1パス）で丸ごと無効化する。
+
+    パスを並べると1本1本が課金対象（無料枠は月1,000パス）だが、ワイルドカードは
+    何件消しても**1パス**。日報のように「全件上げ直す」サイトでは常にこちらの方が安い。
+    既定では呼ばない（HTMLの max-age=300 で5分以内に追随するため）。
+    """
     if not REPORTS_DIST_ID:
         log.warning("REPORTS_DIST_ID が未設定のため invalidation をスキップした")
-        return published
+        return
 
     cloudfront = boto3.client("cloudfront", region_name=AWS_REGION)
-    # 1リクエストあたり最大1000パス。日報は数十件なので通常は1回で収まる。
-    for n, start in enumerate(range(0, len(published), 1000)):
-        chunk = published[start:start + 1000]
-        cloudfront.create_invalidation(
-            DistributionId=REPORTS_DIST_ID,
-            InvalidationBatch={
-                "Paths": {"Quantity": len(chunk), "Items": chunk},
-                "CallerReference": f"akira-reports-{int(time.time())}-{n}",
-            },
-        )
-    return published
+    cloudfront.create_invalidation(
+        DistributionId=REPORTS_DIST_ID,
+        InvalidationBatch={
+            "Paths": {"Quantity": 1, "Items": ["/*"]},
+            "CallerReference": f"akira-reports-all-{int(time.time())}",
+        },
+    )
+    log.info("日報のCDNキャッシュを /* で無効化した（1パス）")
