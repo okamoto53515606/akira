@@ -427,7 +427,7 @@ check("全滅なら最後の例外を投げる", "500" in _raised, _raised)
 print("== invalidation が失敗しても公開結果は失わない")
 _src_tools = open(os.path.join(ROOT, "tools.py"), encoding="utf-8").read()
 check("flush_invalidations を try で囲んでいる",
-      "flush_invalidations()\n            result[\"invalidation\"] = \"ok\"" in _src_tools)
+      "try:\n            result[\"invalidation\"] = flush_invalidations(" in _src_tools)
 check("失敗を result に載せる",
       'result["invalidation"] = "%s: %s"' in _src_tools)
 

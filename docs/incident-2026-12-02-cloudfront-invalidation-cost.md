@@ -11,6 +11,7 @@
 | B | 「11/15 から」始まった理由 | 無料枠は**月 1,000 パス**（アカウント全体）。9月 951・10月 703 で枠内だったのが、11月は 3,334。11/14 までの累計 625 に 11/15 の 530 が乗って **1,155** になり、その日から超過分が日割りで計上された。設定が変わったわけではない | — |
 | C | パスを吐いていたのは日報サイト | 11月の内訳は **E1PETXZ81SSGJS（akira.okamomedia.tokyo）2,400（72%）**、E1V1Y3U21T20G（llm）682、その他 252。日報側は 35 回の呼び出しで平均 **68.6 パス**（llm 側は 152 回で平均 4.5） | `report.publish_reports()` を修正 |
 | D | そもそも無効化は要らなかった | HTML は `max-age=300, must-revalidate`。日報ディストリビューションは Managed-CachingOptimized（**MinTTL=1**）なので origin の max-age がそのまま効く。実測で期限切れ後は `x-cache: RefreshHit`（304 再検証）＝**遅くとも5分で最新が返る** | 既定は無効化しない。非常時だけ `/*`（1パス） |
+| E | 「`?v=` を付ければ最新を見られる」は**誤り** | クエリ文字列はキャッシュキーに入らない（`QueryStringBehavior=none`）。`_cb`・`no-cache` とも無視されることを実測 | 「今」を見るのは一時コピー（`_fresh_url`）。検証は S3 を真実にする |
 
 ## 1. 請求の内訳（Cost Explorer / USAGE_TYPE 別）
 
@@ -76,10 +77,55 @@ MinTTL が 1 なので origin の `max-age=300` がクランプされずに採�
 - 既定で1回も `create_invalidation` を呼ばないこと、非常時が `/*` 1本であること、
   旧実装が戻っていないことを `test_regression_20261202.py`（12項目）で固定。
 
-## 6. 残
+## 6. llm サイト側と「最新の見た目」
 
-- llm サイト側（`tools.flush_invalidations`）は 11月 682 パス。日報を止めると月合計は
-  約 934 パスで無料枠内（余裕は 66 パス）。ここも同じ理屈（HTML は max-age=300）で
-  削れるが、今回は請求の主因（72%）だけを止めた。
-- 監視: CloudFront の `InvalidationPaths` もしくは Cost Explorer の
-  `Invalidations` を月次で見る。無料枠 1,000 パスに対する使用率で気づけるようにする。
+### 6-1. `?v=` / `?_cb=` では CDN を跨げない（実測）
+
+| リクエスト | 結果 |
+|---|---|
+| `/robots.txt?_cb=111` | `x-cache: RefreshHit` |
+| `/robots.txt?_cb=222` | `x-cache: Hit`（同じエントリ） |
+| `/robots.txt?_cb=333` | `x-cache: Hit`（同じエントリ） |
+| `Cache-Control: no-cache` | `x-cache: Hit`, `age: 27`（無視） |
+| `Pragma: no-cache` | 同上 |
+
+llm 側もキャッシュポリシーは `Managed-CachingOptimized`（`QueryStringBehavior=none`）で、
+クエリ文字列はキャッシュキーに入らない。`?v=` が効くのは**ブラウザ**と**SNSのクローラ**
+だけで、`requests` / ApiFlash の取得には効かない。
+
+### 6-2. 照合は S3 を真実にした
+
+旧 `publish_and_verify` は公開URLを `?_cb=<epoch>` 付きで取り、ローカルと SHA-256 で
+比べていた。TTL 300 秒に対して待ちは最大 45 秒なので、invalidation をやめると
+**必ず mismatch → `status: partial`**（＝公開できていないと誤認）になる。
+
+- `_verify_published()` — ローカルと **S3 のオブジェクト**を SHA-256 で照合（即時・厳密）
+- CDN は HEAD の `ETag` を S3 の ETag と比べ、違えば `pending`（TTL待ち。失敗ではない）
+- `status` を `partial` にするのは **mismatch のみ**
+
+### 6-3. 「今の見た目」は別キーで撮る
+
+`_fresh_url(url)` が `_preview/<epoch>-<rand>/<key>` に `CopyObject`
+（`MetadataDirective=REPLACE`, `Cache-Control: public, max-age=60`）して、そのURLを返す。
+新キーは必ずキャッシュミスなので最新が返る。`take_screenshot()` と
+`fetch_image_from_url()` は既定でこれを使い、撮り終わったら `_drop_preview()` で消す。
+
+実測（2026-12-02）:
+
+- `_verify_published`（ローカル＝S3）→ `mismatch: []`, `cdn_fresh: 1`
+- ローカルを1バイト変える → `mismatch` に「S3の中身がローカルと違う」
+- `_fresh_url("/pricing/")` → `/_preview/…/pricing/index.html` が
+  **`x-cache: Miss`・S3とバイト一致**。削除後の `head_object` は 404
+
+### 6-4. invalidation の既定
+
+- `flush_invalidations(force=False)` は**何も打たず**、溜めたパスを捨てて `"skipped"` を返す
+- `AKIRA_FORCE_INVALIDATE=1`（または `publish_and_verify(invalidate=True)`）のときだけ
+  `/*` の1パス
+
+## 7. 残
+
+- 監視: CloudFront の `InvalidationPaths` もしくは Cost Explorer の `Invalidations` を
+  月次で見る。無料枠 1,000 パスに対する使用率で気づけるようにする（既定では0に近づく）。
+- `_preview/` は撮影後に消しているが、プロセスが落ちた場合は残りうる（`max-age=60`）。
+  気になるようならライフサイクルルールで1日失効させる。

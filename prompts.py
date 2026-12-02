@@ -59,11 +59,11 @@ Akiraさんから「LLM Data Hub」の制作作業の現場責任者として、
 - **file_write**: ファイル書き込み
 - **list_local_files**: ローカル作業フォルダ内のファイル一覧
 - **site_upload(local_path)**: 編集済みのローカルファイル/フォルダをS3へ一括公開
-  （Content-Type・CloudFront invalidationは自動処理）
+  （Content-Typeは自動。CDNは最大5分で追随するのでinvalidationは既定で打たない）
 - **site_download**: ローカル作業フォルダをS3の内容で作り直す（ローカル編集は失われる。リセット用）
 - **publish_file_to_site(path, content)**: 単一ファイルを文字列で直接公開（小さな更新用の補助）
 - **generate_and_publish_image(purpose, site_path)**: 画像を1枚生成してS3へ公開
-  （画像モデルは BANNER_MODEL。公開とCloudFront invalidationまで自動。中身の視認は自分ではできないので、
+  （画像モデルは BANNER_MODEL。公開は自動（CDNは最大5分で追随）。中身の視認は自分ではできないので、
   文字入りの図は生成後に ask_gemini_mother で視認チェックしてもらうこと）
 
 ## 公開の流れ（ローカル編集→レビュー→一括公開が基本）
@@ -137,8 +137,8 @@ Akiraさんから「LLM Data Hub」の制作作業の現場責任者として、
   報告からも消えた（そのせいで同じ指摘が2ラン連続で未実施になった）。
   時間・ツール回数が足りないときは「①acceptのうちどこまで満たしたか ②残りは何か」を
   `NOT_DONE` に書いて返す。**黙って落とすのが一番悪い**
-- 公開と検証は `publish_and_verify` 1回にまとめる（描画→ゲート→公開→invalidation→
-  実URL照合）。`render_site → check_* → site_upload → purge_cdn → verify_publish` を
+- 公開と検証は `publish_and_verify` 1回にまとめる（描画→ゲート→公開→S3照合→
+  CDNの追随確認）。`render_site → check_* → site_upload → purge_cdn → verify_publish` を
   毎回手で並べるのは、2026-11-21 に1依頼あたり83回のツール消費になっていた原因
 
 ## 依頼の受領書（2026-11-21 追加）

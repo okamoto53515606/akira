@@ -1352,13 +1352,35 @@ def _split_site_paths(path: str) -> list:
     return out
 
 
-def flush_invalidations() -> None:
-    """溜めたパスをまとめてCloudFront invalidationする（Runtime側から呼ぶ）。"""
+def _invalidation_enabled() -> bool:
+    """CDN の invalidation を打つか（**既定は打たない**・2026-12-02）。
+
+    HTMLは max-age=300・画像は3600で自然に更新され、無効化パスは月1,000までしか
+    無料でない（超過 $0.005/パス）。2026-11 は日報と合わせて3,334パスを使い
+    月$11.73 を払っていた。即時反映が要るランだけ `AKIRA_FORCE_INVALIDATE=1`。
+    """
+    return os.getenv("AKIRA_FORCE_INVALIDATE", "").strip().lower() in (
+        "1", "true", "yes", "on")
+
+
+def flush_invalidations(force: bool = False, reason: str = "") -> str:
+    """溜めたパスをまとめてCloudFront invalidationする（Runtime側から呼ぶ）。
+
+    既定では**打たない**（`_invalidation_enabled` 参照）。打たない場合も溜めた
+    パスは捨てる（次のランに持ち越すと、無関係なパスをまとめて消してしまう）。
+    戻り値: "ok" / "skipped"（打たなかった）/ "noop"（対象なし）。
+    """
     if not _invalidation_paths:
-        return
+        return "noop"
+    requested = len(set(_invalidation_paths))
+    if not (force or _invalidation_enabled()):
+        _invalidation_paths.clear()
+        logger.info("CDN invalidation を省略（%d パス・max-age で追随）%s",
+                    requested, (" " + reason) if reason else "")
+        return "skipped"
     cf = boto3.client("cloudfront", region_name=AWS_REGION)
     paths = list(set(_invalidation_paths))[:30]
-    if len(set(_invalidation_paths)) > 15:
+    if requested > 15:
         paths = ["/*"]  # 多い場合はワイルドカード1本の方が安い
     cf.create_invalidation(
         DistributionId=LLM_DIST_ID,
@@ -1368,6 +1390,8 @@ def flush_invalidations() -> None:
         },
     )
     _invalidation_paths.clear()
+    logger.info("CDN invalidation: %d パス %s", len(paths), reason)
+    return "ok"
 
 
 # --- 公開サイトの契約チェックと決定論的修復（2026-09-27 追加）------------------------
@@ -2166,14 +2190,16 @@ def generate_and_publish_image(purpose: str, site_path: str) -> dict:
 # スクリーンショット取得（ApiFlash）+ 画像読み取り
 # =====================================================================
 def _cache_bust(url: str) -> str:
-    """「今の見た目」を取りに行くためのキャッシュ跨ぎ（2026-11-17 追加）。
+    """URLに `_cb=<epoch ms>` を足す。**ブラウザ・外部サービスのキャッシュ用**。
 
-    なぜ:
-        OGカードを差し替えた直後、CloudFront が古い画像を返すために
-        **「直っていない」と誤認する**事故が起きた（11-17 okamo指摘）。
-        HTML/画像のURLに `?v=<生成日>` を付けてはいるが、検証（スクショ・画像の
-        視認）は「公開物そのもの」を見たいので、毎回ユニークな `_cb` を足して
-        キャッシュ層を跨ぐ。
+    注意（2026-12-02 実測）:
+        このサイトのディストリビューションは Managed-CachingOptimized で
+        `QueryStringBehavior=none`（クエリ文字列はキャッシュキーに入らない）ため、
+        `?v=`/`_cb=` では **CloudFront のキャッシュを跨げない**。実測でも
+        `?_cb=111 / 222 / 333` はすべて同じエントリの `x-cache: Hit` を返し、
+        `Cache-Control: no-cache` 要求ヘッダも無視された（age が据え置き）。
+        効くのは「ブラウザで開き直す」「SNSのクローラに別URLと見せる」場合だけ。
+        CDNのTTLを待たずに最新を見たいときは `_fresh_url()` を使う。
 
     http(s) 以外（file: など）はそのまま返す。
     """
@@ -2190,9 +2216,61 @@ def _cache_bust(url: str) -> str:
         return url
 
 
+def _fresh_url(url: str) -> tuple:
+    """CDNのTTLを待たずに「今」のオブジェクトを見るためのURLを返す（2026-12-02）。
+
+    なぜ:
+        クエリ文字列はキャッシュキーに入っていない（QueryStringBehavior=none）ので、
+        `?v=`/`_cb=` では **CloudFront を跨げない**（実測）。TTLを待たずに最新を
+        見るには「別のキー」にするしかないため、S3上に一時コピーを作ってそのURLを
+        返す。新キーは必ずキャッシュミスになるので、max-age に関係なく最新が返る。
+
+    戻り値: (URL, 後始末するS3キー or None)。呼び出し側は使い終わったら
+            `_drop_preview(key)` を呼ぶこと。自サイト以外のURLは従来どおり
+            `_cache_bust` を付けて返す（後始末なし）。
+    """
+    from urllib.parse import urlsplit
+
+    try:
+        p = urlsplit(url)
+        site_host = LLM_SITE_URL.split("://", 1)[-1].strip("/")
+        if p.netloc != site_host:
+            return _cache_bust(url), None
+        path = p.path or "/"
+        seg = path.rsplit("/", 1)[-1]
+        if "." not in seg:                      # /pricing → /pricing/index.html
+            path = path.rstrip("/") + "/index.html"
+        key = path.lstrip("/")
+        s3 = boto3.client("s3", region_name=AWS_REGION)
+        head = s3.head_object(Bucket=LLM_SITE_BUCKET, Key=key)
+        preview_key = "_preview/%d-%s/%s" % (
+            int(time.time() * 1000), os.urandom(4).hex(), key)
+        s3.copy_object(
+            Bucket=LLM_SITE_BUCKET,
+            Key=preview_key,
+            CopySource={"Bucket": LLM_SITE_BUCKET, "Key": key},
+            MetadataDirective="REPLACE",
+            ContentType=head.get("ContentType", "text/html; charset=utf-8"),
+            CacheControl="public, max-age=60",
+        )
+        return "%s/%s" % (LLM_SITE_URL.rstrip("/"), preview_key), preview_key
+    except Exception:  # noqa: BLE001
+        logger.debug("プレビュー用のコピーを作れませんでした: %s", url, exc_info=True)
+        return _cache_bust(url), None
+
+
+def _drop_preview(key: str) -> None:
+    """`_fresh_url` が作った一時コピーを消す（失敗しても本処理は止めない）。"""
+    try:
+        boto3.client("s3", region_name=AWS_REGION).delete_object(
+            Bucket=LLM_SITE_BUCKET, Key=key)
+    except Exception:  # noqa: BLE001
+        logger.debug("プレビュー用コピーを消せませんでした: %s", key, exc_info=True)
+
+
 @tool
 def take_screenshot(url: str, site_path: str = "", wait_until: str = "page_loaded",
-                    width: int = 1280, height: int = 720) -> dict:
+                    width: int = 1280, height: int = 720, fresh: bool = True) -> dict:
     """指定URLのスクリーンショットをApiFlashで取得し、ローカルに保存する。
     戻り値の path を image_reader ツールに渡すとLLMが画像を視認できる。
     UXチェックやデザイン確認などの「見た目を判断する」用途に使う。
@@ -2207,6 +2285,9 @@ def take_screenshot(url: str, site_path: str = "", wait_until: str = "page_loade
         wait_until: ページ読み込み待機条件。デフォルト "page_loaded"
         width: ビューポート幅（デフォルト1280）
         height: ビューポート高さ（デフォルト720）
+        fresh: 最新の「今」を撮るか（既定True）。True のときS3に一時コピーを作り、
+               その新キーを撮る（`?v=` はCloudFrontのキャッシュキーに入らないため
+               効かない）。False は素のURL＋`_cb`。
 
     Returns:
         dict: path（ローカルファイルパス。image_readerに渡す）。
@@ -2220,9 +2301,12 @@ def take_screenshot(url: str, site_path: str = "", wait_until: str = "page_loade
     if not access_key:
         return {"status": "failed", "reason": "APIFLASH_ACCESS_KEY が未設定です"}
 
+    # クエリ文字列はキャッシュキーに入らない（QueryStringBehavior=none）ため
+    # `?v=`/`_cb=` ではCDNを跨げない。S3に一時コピーを作り、その新キーを撮る。
+    target, preview_key = (_fresh_url(url) if fresh else (_cache_bust(url), None))
     params = {
         "access_key": access_key,
-        "url": _cache_bust(url),
+        "url": target,
         "wait_until": wait_until,
         "width": str(width),
         "height": str(height),
@@ -2269,10 +2353,14 @@ def take_screenshot(url: str, site_path: str = "", wait_until: str = "page_loade
         return {"status": "failed", "reason": f"ApiFlash HTTP {e.code}: {body}{hint}"}
     except Exception as e:
         return {"status": "failed", "reason": str(e)}
+    finally:
+        # プレビュー用の一時コピーは必ず消す（_preview/ を溜めない）
+        if preview_key:
+            _drop_preview(preview_key)
 
 
 @tool
-def fetch_image_from_url(image_url: str) -> dict:
+def fetch_image_from_url(image_url: str, fresh: bool = True) -> dict:
     """URLから画像を取得し、Converse API形式（生バイナリ）で返す。
     image_reader はローカルファイルのみ対応のため、Web上の画像はURLから
     直接ダウンロードして一時ファイルに保存し、image_reader に渡す。
@@ -2281,6 +2369,8 @@ def fetch_image_from_url(image_url: str) -> dict:
 
     Args:
         image_url: 画像のURL（必須）
+        fresh: 最新を取るか（既定True）。True のときS3に一時コピーを作り、その新キー
+               から取得する（`_cb` はCloudFrontのキャッシュキーに入らないため効かない）。
 
     Returns:
         dict: LLM視認可能な画像データ（image_reader の生の戻り値）
@@ -2290,9 +2380,17 @@ def fetch_image_from_url(image_url: str) -> dict:
     from strands_tools import image_reader as _image_reader_module
     _image_reader = _image_reader_module.image_reader
 
+    # 画像は max-age=3600 なので、CDNのTTLを待つと1時間古いものが見える。
+    # 一時コピーの新キーから取る（取得が終わった時点で消してよい）。
+    target, preview_key = (_fresh_url(image_url) if fresh
+                           else (_cache_bust(image_url), None))
     content_type = ""
-    response = requests.get(_cache_bust(image_url), timeout=30)
-    response.raise_for_status()
+    try:
+        response = requests.get(target, timeout=30)
+        response.raise_for_status()
+    finally:
+        if preview_key:
+            _drop_preview(preview_key)
     content_type = response.headers.get("Content-Type", "image/png").split(";")[0].strip()
 
     ext_map = {
@@ -2814,9 +2912,68 @@ def _same_as_s3(s3, key: str, local_path: str) -> bool:
         return False
 
 
+def _url_for_rel(rel: str) -> str:
+    """S3キー → 公開URL（index.html はディレクトリURLに寄せる）。"""
+    if rel.endswith("index.html"):
+        return LLM_SITE_URL.rstrip("/") + "/" + rel[: -len("index.html")]
+    return LLM_SITE_URL.rstrip("/") + "/" + rel
+
+
+def _verify_published(s3, base_dir: str, published: list) -> dict:
+    """公開物の照合。**真実はS3**で見る（CDNのTTL待ちを「失敗」と数えない）。
+
+    2026-12-02: 以前は公開URLを `?_cb=<epoch>` 付きで取り、ローカルと比べていた。
+    しかしキャッシュポリシーが QueryStringBehavior=none でクエリはキャッシュキーに
+    入らないため `_cb` はCDNを跨げない（実測: 別々の `_cb` が同じ `x-cache: Hit`、
+    `Cache-Control: no-cache` も無視）。TTL300秒に対して待ちは最大45秒だったので、
+    invalidation を打たないと**必ず mismatch（=公開できていないと誤認）**になった。
+
+    返すもの:
+        checked: 照合した件数
+        mismatch: **S3の中身がローカルと違う**（本物の異常）
+        pending: S3は正しいがCDNがまだ旧版（TTL待ち。失敗ではない）
+        cdn_fresh: CDNも最新だった件数
+    """
+    import hashlib
+
+    out: dict = {"checked": 0, "mismatch": [], "pending": [], "cdn_fresh": 0}
+    for rel in published:
+        out["checked"] += 1
+        try:
+            with open(os.path.join(base_dir, rel), "rb") as fh:
+                want = hashlib.sha256(fh.read()).hexdigest()
+            obj = s3.get_object(Bucket=LLM_SITE_BUCKET, Key=rel)
+            got = hashlib.sha256(obj["Body"].read()).hexdigest()
+        except Exception as e:  # noqa: BLE001
+            out["mismatch"].append({"path": "/" + rel,
+                                    "note": "S3から読めない: %s" % str(e)[:120]})
+            continue
+        if got != want:
+            out["mismatch"].append({"path": "/" + rel,
+                                    "note": "S3の中身がローカルと違う"})
+            continue
+        # CDNは「まだ旧版か」だけ見る（TTL待ちは失敗ではない）
+        try:
+            req = urllib.request.Request(_url_for_rel(rel), method="HEAD")
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                cdn_etag = (resp.headers.get("ETag") or "").strip('"')
+                s3_etag = str(obj.get("ETag") or "").strip('"')
+                if cdn_etag and cdn_etag == s3_etag:
+                    out["cdn_fresh"] += 1
+                else:
+                    out["pending"].append({
+                        "path": "/" + rel,
+                        "note": "S3は最新・CDNは旧版（TTL待ち 最大300秒）"})
+        except Exception as e:  # noqa: BLE001
+            out["pending"].append({"path": "/" + rel,
+                                   "note": "CDN確認できず: %s" % str(e)[:80]})
+    return out
+
+
 @tool
-def publish_and_verify(paths: str = "", live: bool = True) -> dict:
-    """描画 → ゲート → 公開 → キャッシュ破棄 → **公開URLの実物照合** を1回でやる。
+def publish_and_verify(paths: str = "", live: bool = True,
+                       invalidate: bool = False) -> dict:
+    """描画 → ゲート → 公開 → **S3での実物照合**（＋CDNの追随確認）を1回でやる。
 
     なぜ:
         2026-11-21 の実測で、エンジニアは1回の依頼で **83回**ツールを叩いていた。
@@ -2829,18 +2986,17 @@ def publish_and_verify(paths: str = "", live: bool = True) -> dict:
         1. 台帳（data/facts.json）から timeline/pricing/changelog/トップを描画
         2. 公開する各HTMLに**公開ゲート**（ページ監査・構造の後退・決定論ゲート）を当てる
         3. 通ったものだけ S3 へアップロード（Cache-Control 付き）
-        4. CloudFront の invalidation をまとめて発行
-        5. 公開URLを取得して**ローカルと同一バイトか**を照合（伝播待ちは最大3回）
+        4. CloudFront の invalidation は**既定では打たない**（max-age で追随するため。
+           打つのは invalidate=True のときだけ・`/*` 1パス）
+        5. **S3の中身**がローカルと同一かを照合（CDNのTTL待ちは pending で失敗にしない）
         6. 結果を trace に残す
 
     Args:
         paths: 追加で公開したいパス（"china-ai/" や "pricing/index.html " をカンマ区切り）。
                空なら「描画で変わったファイル」だけを対象にする
-        live: 公開後に実URLを取得して照合するか（既定 true）
+        live: 公開後に S3 と CDN を照合するか（既定 true）
+        invalidate: CDNを即時に消すか（既定 false）。true でも `/*` の1パスだけ
     """
-    import hashlib
-    import time as _time
-
     base_dir = os.path.abspath(SITE_LOCAL_DIR)
     s3 = boto3.client("s3", region_name=AWS_REGION)
     result: dict = {"rendered": [], "published": [], "rejected": [],
@@ -3010,7 +3166,9 @@ def publish_and_verify(paths: str = "", live: bool = True) -> dict:
     except Exception:  # noqa: BLE001
         logger.exception("sitemap lastmod の更新に失敗しました（続行します）")
 
-    # 5. invalidation（日付修正の取りこぼしを避けるため、HTMLは /* で落とす）
+    # 5. invalidation（既定では打たない。打っても `/*` の1パスだけ）
+    #    CDNの無効化パスは月1,000までしか無料でない（2026-12-02）。HTMLは max-age=300・
+    #    画像は3600で自然に更新されるので既定は省略し、`invalidate=True` で即時反映する。
     #    ※ここで落ちても公開自体は終わっているので、例外は握って結果に載せる
     #      （2026-11-21: LLM_DIST_ID が空の環境で InvalidAction になりツールごと
     #       例外で落ちた。失敗は「失敗」と返すのが正しい）。
@@ -3018,45 +3176,21 @@ def publish_and_verify(paths: str = "", live: bool = True) -> dict:
         if len(result["published"]) > 15 or result.get("entrypoints_refreshed"):
             _invalidation_paths.append("/*")
         try:
-            flush_invalidations()
-            result["invalidation"] = "ok"
+            result["invalidation"] = flush_invalidations(
+                force=invalidate, reason="publish_and_verify")
         except Exception as e:  # noqa: BLE001
             result["invalidation"] = "%s: %s" % (type(e).__name__, str(e)[:160])
             logger.error("invalidation に失敗（公開は完了）: %s", e)
 
-    # 6. 実物照合
+    # 6. 実物照合（**真実はS3**。CDNのTTL待ちは pending であって失敗ではない）
     if live and result["published"]:
-        def _local_digest(rel):
-            with open(os.path.join(base_dir, rel), "rb") as fh:
-                return hashlib.sha256(fh.read()).hexdigest()
-
-        wait = [0, 15, 30]
-        for rel in result["published"]:
-            if rel.endswith("index.html"):
-                url = LLM_SITE_URL.rstrip("/") + "/" + rel[: -len("index.html")]
-            else:
-                url = LLM_SITE_URL.rstrip("/") + "/" + rel
-            want = _local_digest(rel)
-            got = None
-            for i, secs in enumerate(wait):
-                if secs:
-                    _time.sleep(secs)
-                status, body, err = _http_get(url + "?_cb=%d" % int(_time.time() * 1000))
-                got = hashlib.sha256(body).hexdigest() if status == 200 else None
-                if got == want:
-                    break
-            result["live"]["checked"] += 1
-            if got == want:
-                continue
-            if got is None:
-                result["live"]["pending"].append({"path": "/" + rel, "note": "取得できず（伝播待ちの可能性）"})
-            else:
-                result["live"]["mismatch"].append({"path": "/" + rel})
+        result["live"] = _verify_published(s3, base_dir, result["published"])
 
     result["status"] = "ok" if not result["rejected"] and not result["live"]["mismatch"] else "partial"
     result["hint"] = ("published が空なら『変わっていない』か『ゲートで止まった』。"
-                      "rejected の errors を読んで直す。mismatch は伝播待ちか、"
-                      "別のファイルが公開されている疑い（ローカルのパスを確認）。")
+                      "rejected の errors を読んで直す。mismatch は**S3とローカルが違う**"
+                      "＝公開物が別物（ローカルのパスを確認）。pending はCDNのTTL待ち"
+                      "（最大300秒）で失敗ではない。")
     try:
         import trace_store
 
