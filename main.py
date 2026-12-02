@@ -1612,6 +1612,77 @@ def _platform_leftover_line() -> str:
         return "配布元カタログ: 再判定に失敗（%s）" % type(e).__name__
 
 
+def _topic_pages_line(today: str) -> str:
+    """能力別の特集ページに新モデルが着地していない箇所を名指しする（2026-12-03 追加）。
+
+    なぜ:
+        2026-12-03 のランは gemini-4-live / gemini-4-live-translate を台帳に入れ、
+        料金比較・計算機・年表の**3面だけ**直して完了にした。`/multimodal/` の
+        「リアルタイム音声対話」の行は Gemini 3.8 Live のまま、
+        `/speech-api-pricing/` は音声APIのページなのに新モデルが1行も無い。
+        Akira 自身がログで「multimodal に関係するかも」と書いたのに、合格条件
+        （accept）にその2ページを入れなかったので、誰も直さなかった。
+
+        3面は**コードが描ける面**でしかない。特集ページは HTML の文章なので、
+        台帳から自動では生えない＝着地させ忘れると静かに腐る。okamo の指摘は
+        いつもこの型（「追加されたのに、あっちのページが直ってない」）。
+
+    ここでは推測で「載せろ」とは言わない。台帳の `features.<slug>.covers`
+    （providers / modalities）に当てはまるモデルだけを候補にし、
+    「判断が未記入」と「covered と宣言したのに実物に無い」を分けて出す。
+    """
+    import glob
+    import importlib.util
+    import json
+
+    cand = glob.glob(os.path.join(os.path.abspath(WORKSPACE_LOCAL_DIR), "tools",
+                                  "check_facts_consistency.py"))
+    if not cand:
+        return ("## 関連ページの追随: **未導入**（tools/check_facts_consistency.py が無い）"
+                " — 特集ページの取りこぼしは検知できない。日報に書け。")
+    try:
+        spec = importlib.util.spec_from_file_location("akira_topic_pages", cand[0])
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        facts_path = os.path.join(os.path.abspath(WORKSPACE_LOCAL_DIR), "data", "facts.json")
+        with open(facts_path, encoding="utf-8") as fh:
+            facts = json.load(fh)
+        res = mod.topic_page_gaps(akira_tools.SITE_LOCAL_DIR, facts)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("関連ページの追随チェックに失敗（本処理は続行）: %s", e)
+        return ("## 関連ページの追随: **判定できず（%s）** — 未掲載が無い証拠ではない。"
+                "日報に書け。" % type(e).__name__)
+    if not res.get("ok"):
+        return ("## 関連ページの追随: **判定できず（%s）** — 未掲載が無い証拠ではない。"
+                "日報に書け。" % res.get("error"))
+
+    lines = ["## 関連ページの追随（機械検知。料金比較・計算機・年表の3面だけでは終わらない）"]
+    if res["gaps"]:
+        slug_list = "・".join("`/%s/`" % i["slug"] for i in res["gaps"])
+        for item in res["gaps"]:
+            names = "・".join("%s（%s）" % (m["id"], m["released"])
+                              for m in item["models"])
+            lines.append("- `/%s/` の日英本文に**名前が無い**: %s" % (item["slug"], names))
+        lines += [
+            "- ここは台帳の `topic_pages` で **covered と宣言済み**＝載っていないのが違反。"
+            "`check_facts_consistency`（topic-page-coverage）が **ERROR で公開を止める**。",
+            "- 依頼するなら accept に「%s の**日英両方**の本文に <モデル名> と単価が"
+            "実物で入っている（grep の件数を報告）」を必ず入れる。" % slug_list,
+        ]
+    elif res["undeclared"]:
+        lines.append("- **未掲載 0件**（ただし着地先が未決定のモデルがある）")
+        for u in res["undeclared"][:5]:
+            lines.append("- `%s`（%s）→ %s に載せるか、台帳の `topic_pages` に `n/a` を書く"
+                         % (u["id"], u["released"],
+                            "・".join("/%s/" % p for p in u["pages"])))
+    else:
+        lines.append("- **未掲載 0件**（判定したページ: %s）"
+                     % "・".join("/%s/" % s for s in res["checked"]))
+    lines.append("- 載せない判断なら `topic_pages` を `n/a` にし、**理由を site_plan に1行**"
+                 "残す（理由の無い n/a は次のランで蒸し返す）。")
+    return "\n".join(lines)
+
+
 def _missing_tool_warning(mod) -> str:
     """必須ツールに @tool が付いているかを起動時に確認する（2026-11-15 追加）。
 
@@ -1786,7 +1857,9 @@ def _propose_themes(today: str, limit: int = 3, watch_line: str = "") -> str:
             recent.append("%s（%s・%s）" % (k, v.get("released"), "、".join(why)))
     if recent:
         cands.append("**【最優先】新モデルのリサーチと掲載**: %s → 公式で単価・提供段階を"
-                     "確認して台帳に入れ、料金比較・計算機・年表の3面に載せる"
+                     "確認して台帳に入れ、料金比較・計算機・年表の3面に載せる。"
+                     "**その能力を扱う特集ページ（/multimodal/ など）にも着地させる**"
+                     "（下の「関連ページの追随」を見ろ）"
                      % "、".join(recent[:5]))
     else:
         cands.append("**【最優先】新モデルのリサーチと掲載**: 直近21日で漏れ 0件"
@@ -1894,6 +1967,8 @@ DAILY_MISSION_TEMPLATE = """今日は {today}（{weekday}）です。LLM Data Hu
    その続きを優先テーマにする。参照はエンジニアに任せてよい）
 
 {theme_line}
+
+{topic_line}
 3. ask_claude_engineer は **1項目につき1回**呼ぶ。**番号付きで2項目以上を1回にまとめるな**
    （2026-11-21 の実測: 2項目渡したら2番目が丸ごと落ち、依頼1で83回・依頼2で82回ツールを叩いた）。
    呼ぶときは必ず次の3つを付ける:
@@ -2230,13 +2305,17 @@ def run_daily(dry_run: bool = False, no_publish: bool = False) -> None:
     theme_line = _propose_themes(today, limit=3, watch_line=watch_line)
     logger.info("企画候補: %s", theme_line.replace("\n", " / ")[:220])
 
+    # 能力別の特集ページへの着地（2026-12-03）。3面だけ直して「完了」にしない。
+    topic_line = _topic_pages_line(today)
+    logger.info("関連ページの追随: %s", topic_line.replace("\n", " / ")[:400])
+
     tool_warn_line = _missing_tool_warning(akira_tools)
     mission = DAILY_MISSION_TEMPLATE.format(
         today=today, weekday=jst_weekday_label(today), site_url=LLM_SITE_URL,
         last_work_line=last_work_line,
         health_line=health_line, freshness_line=freshness_line,
         platform_line=platform_line,
-        theme_line=theme_line, audit_line=audit_line,
+        theme_line=theme_line, topic_line=topic_line, audit_line=audit_line,
     )
     if tool_warn_line:
         mission = tool_warn_line + "\n" + mission

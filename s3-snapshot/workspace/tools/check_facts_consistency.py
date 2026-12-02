@@ -25,6 +25,13 @@
     [WARN]  sot-drift
         - /workspace/data/price-sot.json の last_verified が14日より古い
         - 直近30日の timeline エントリが SOT に無い
+    [ERROR] topic-page-coverage
+        - `topic_pages` で covered と宣言したモデル名が、その特集ページの
+          日英どちらかの本文に無い（2026-12-03 追加）
+        - `topic_pages` のキーが台帳 features に無い／値が covered・n/a 以外
+    [WARN]  topic-page-coverage
+        - 直近30日・単価ありのモデルが、`covers` に当てはまる特集ページを
+          持つのに `topic_pages` を一度も書いていない（着地先が未決定）
     [INFO]  append-style
         - 「YYYY-MM-DD 追記」「Update, YYYY-MM-DD」形式のブロックを持つページ数。
           日付付きの注記そのものは正当な運用なので、**件数そのものは善悪ではない**。
@@ -173,6 +180,207 @@ def _calc_price_drift(site: Path, facts: dict) -> list:
     return out
 
 
+# --------------------------------------------------------------------------
+# 特集ページ（能力別の既存ページ）への追随 — 2026-12-03 追加
+#
+# なぜ:
+#     12-03 のランは gemini-4-live / gemini-4-live-translate を台帳に入れ、
+#     **料金比較・計算機・年表の3面だけ**を直して完了にした。ところが
+#     `/multimodal/` の「リアルタイム音声対話」の行は Gemini 3.8 Live のまま、
+#     `/speech-api-pricing/` は音声APIのページなのに新モデルが1行も無い。
+#     Akira 自身がログで「multimodal に関係するかも」と書いたのに、合格条件
+#     （accept）にその2ページが入っていなかったので誰も直さなかった。
+#     3面は**コードが描ける面**でしかない。能力別の特集ページは HTML の文章なので
+#     台帳からは自動で生えない＝**人が（Akiraが）着地させないと静かに腐る**。
+#     だから「どのページに載せるかを決めたか」と「決めた通りに載ったか」を機械で見る。
+#
+# 規則:
+#   [ERROR] topic-page-coverage
+#     - モデルの `topic_pages` がオブジェクトでない
+#     - `topic_pages` のキーが台帳 features に無いページ
+#     - 値が covered / n/a 以外
+#     - covered と宣言したのに、そのページの**日英どちらか**に名前が無い
+#   [WARN]  topic-page-coverage
+#     - 直近30日・単価ありのモデルが、`covers` に当てはまる特集ページがあるのに
+#       `topic_pages` を一度も書いていない（＝着地先を決めていない）
+#
+# 「決めていない」を ERROR にしない理由: 既存94モデルの大半は判断済みで、
+# 遡って全部に欄を足す作業は価値より高い。mission 側（main.py）が同じ関数で
+# 毎朝「未掲載」を名指しするので、見落としは WARN でも表に出る。
+TOPIC_RECENT_DAYS = 30
+MODALITY_KEYWORDS = {
+    "audio": ("音声", "audio", "tts", "asr", "speech", "voice", "realtime",
+              "同時通訳", "live api", "live streaming"),
+    "image": ("画像", "image"),
+    "video": ("動画", "video"),
+}
+TOPIC_DECISIONS = ("covered", "n/a")
+
+
+def _modalities(rec: dict) -> set:
+    """レコードのモダリティ。明示（`modalities`）が無ければ名前と価格注記から推測。
+
+    推測は**候補を出すためだけ**に使う（gate の ERROR 判定には使わない）。
+    """
+    explicit = [str(x).lower() for x in (rec.get("modalities") or [])]
+    if explicit:
+        return set(explicit)
+    blob = " ".join([
+        json.dumps(rec.get("price") or {}, ensure_ascii=False),
+        json.dumps(rec.get("names") or {}, ensure_ascii=False),
+        str(rec.get("id") or ""),
+    ]).lower()
+    return {m for m, kws in MODALITY_KEYWORDS.items() if any(k in blob for k in kws)}
+
+
+def _model_name_candidates(mid: str, rec: dict) -> list:
+    """サイト本文と突き合わせる名前候補（短すぎるものは誤ヒットするので捨てる）。"""
+    cands = [(rec.get("price") or {}).get("name") or ""]
+    for k in ("ja", "en"):
+        cands += [x.strip() for x in str((rec.get("names") or {}).get(k) or "").split("/")]
+    cands.append(mid)
+    return [c for c in cands if c and len(_norm(c)) >= 6]
+
+
+def _topic_page_texts(site: Path, feats: dict) -> dict:
+    """特集ページの本文（正規化済み）を (slug, lang) で読む。"""
+    texts = {}
+    for slug in feats:
+        for lang, rel in (("ja", "%s/index.html" % slug),
+                          ("en", "en/%s/index.html" % slug)):
+            p = site / rel
+            if p.exists():
+                texts[(slug, lang)] = _norm(p.read_text(encoding="utf-8", errors="replace"))
+    return texts
+
+
+def _topic_relevant_pages(rec: dict, feats: dict) -> list:
+    """そのモデルを載せるべき特集ページの slug を返す（`covers` の宣言で決める）。
+
+    `covers` が無いページは判定しない（推測で「載せるべき」と言わない）。
+    """
+    mods = _modalities(rec)
+    out = []
+    for slug, f in feats.items():
+        cov = (f or {}).get("covers") or {}
+        provs = cov.get("providers") or []
+        cmods = set(cov.get("modalities") or [])
+        if not provs and not cmods:
+            continue
+        if provs and "*" not in provs and (rec.get("provider") or "") not in provs:
+            continue
+        if cmods and not (mods & cmods):
+            continue
+        out.append(slug)
+    return out
+
+
+def topic_page_gaps(site_dir: str, facts: dict) -> dict:
+    """特集ページの取りこぼしを列挙する（gate と毎朝の mission が共有する）。
+
+    返り値: {"ok": bool, "error": str|None, "checked": [slug...],
+             "gaps": [{"slug", "models": [{"id","released","declared"}]}],
+             "undeclared": [{"id","released","pages":[...]}]}
+    """
+    res = {"ok": False, "error": None, "checked": [], "gaps": [],
+           "undeclared": [], "invalid": []}
+    site = Path(site_dir)
+    if not site.is_dir():
+        res["error"] = "site dir not found: %s" % site_dir
+        return res
+    feats = facts.get("features") or {}
+    if not isinstance(feats, dict) or not feats:
+        res["error"] = "台帳に features が無い（特集ページの一覧が引けない）"
+        return res
+    texts = _topic_page_texts(site, feats)
+    if not texts:
+        res["error"] = "特集ページのHTMLが1枚も読めない"
+        return res
+    res["checked"] = sorted(feats)
+    today = date.today()
+
+    gaps = {}
+    for mid, rec in sorted((facts.get("models") or {}).items()):
+        if not isinstance(rec, dict):
+            continue
+        cands = _model_name_candidates(mid, rec)
+        if not cands:
+            continue
+
+        def _missing(slug, langs=("ja", "en")):
+            return [lang for lang in langs
+                    if (slug, lang) not in texts
+                    or not any(_norm(c) in texts[(slug, lang)] for c in cands)]
+
+        declared = rec.get("topic_pages")
+        if declared is not None and not isinstance(declared, dict):
+            res["invalid"].append({"id": mid, "why": "topic_pages がオブジェクトでない"})
+            declared = {}
+        declared = declared or {}
+        for slug, decision in sorted(declared.items()):
+            if slug not in feats:
+                res["invalid"].append(
+                    {"id": mid, "why": "topic_pages のキー %r が台帳 features に無い" % slug})
+                continue
+            if decision not in TOPIC_DECISIONS:
+                res["invalid"].append(
+                    {"id": mid, "why": "topic_pages[%s]=%r は covered / n/a のどちらか"
+                                       % (slug, decision)})
+                continue
+            if decision != "covered":
+                continue
+            miss = _missing(slug)
+            if miss:
+                gaps.setdefault(slug, []).append(
+                    {"id": mid, "released": rec.get("released") or "",
+                     "declared": True, "langs": miss})
+
+        # まだ決めていないモデルだけを候補にする（判断済みを蒸し返さない）
+        try:
+            age = (today - date.fromisoformat(rec.get("released") or "")).days
+        except ValueError:
+            continue
+        price = rec.get("price") or {}
+        if age < 0 or age > TOPIC_RECENT_DAYS:
+            continue
+        if price.get("input") is None or price.get("output") is None:
+            continue
+        if declared:
+            continue
+        rel_pages = [s for s in _topic_relevant_pages(rec, feats) if _missing(s)]
+        if rel_pages:
+            res["undeclared"].append({"id": mid, "released": rec.get("released") or "",
+                                      "pages": rel_pages})
+
+    res["gaps"] = [{"slug": s, "models": v} for s, v in sorted(gaps.items())]
+    res["ok"] = True
+    return res
+
+
+def _topic_page_coverage(site: Path, facts: dict) -> tuple:
+    """特集ページ追随の ERROR / WARN を作る（上記規則）。"""
+    errors, warns = [], []
+    g = topic_page_gaps(str(site), facts)
+    if not g["ok"]:
+        # 判定できないことを緑にしない（読めない＝不明と書く）
+        warns.append("topic-page-coverage: 判定できず（%s）" % g["error"])
+        return errors, warns
+    for item in g["gaps"]:
+        for m in item["models"]:
+            errors.append(
+                "topic-page-coverage: %s は /%s/ を covered と宣言しているが %s の本文に"
+                "名前が無い（載せるか topic_pages を n/a に変える）"
+                % (m["id"], item["slug"], "/".join(m["langs"])))
+    for bad in g["invalid"]:
+        errors.append("topic-page-coverage: %s … %s" % (bad["id"], bad["why"]))
+    for u in g["undeclared"]:
+        warns.append(
+            "topic-page-coverage: %s（%s）は %s に載せるべき疑いがあるが topic_pages が未記入"
+            "（載せる／n/a を台帳に書く）"
+            % (u["id"], u["released"], "・".join("/%s/" % p for p in u["pages"])))
+    return errors, warns
+
+
 def _short_name(title: str) -> str:
     """「Gemini 4 Hydrogen 発表 — …」から「Gemini 4 Hydrogen」を取り出す（表示用）。"""
     return _name_candidates(title)[0] if _name_candidates(title) else ""
@@ -290,6 +498,13 @@ def report(site_dir: str) -> str:
 
         # 2b-2. 名前はあるが**値が古い**（2026-12-01 追加）
         errors += _calc_price_drift(site, facts)
+
+        # 2b-3. 能力別の特集ページへの追随（2026-12-03 追加）
+        #   3面（料金・計算機・年表）だけ直して終わると、/multimodal/ や
+        #   /speech-api-pricing/ が旧モデルのまま静かに残る。
+        tp_errors, tp_warns = _topic_page_coverage(site, facts)
+        errors += tp_errors
+        warns += tp_warns
 
     # --- 2c. platform_lifecycle（2026-11-29 追加・ERROR）---
     # Gemini は配布元（Gemini API / Enterprise Agent Platform）で廃止日が違う。

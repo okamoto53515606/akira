@@ -372,7 +372,7 @@ def test_wiring() -> None:
           isinstance(main.DAILY_MISSION_TEMPLATE.format(
               today=TODAY, weekday="土", site_url="https://x/", last_work_line="-",
               health_line="-", freshness_line="-", platform_line="-",
-              theme_line="-", audit_line="-"), str))
+              theme_line="-", topic_line="-", audit_line="-"), str))
     check("_workspace_tool_skip_line はスキップ0件なら空文字",
           main._workspace_tool_skip_line(tools) == "")
 

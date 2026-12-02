@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from datetime import datetime
 
@@ -32,6 +33,21 @@ KICKER = (120, 220, 205)
 TEXT = (232, 240, 248)
 MUTED = (150, 172, 192)
 FOOT = (110, 132, 152)
+
+# OGカードに焼いてはいけない「日付・年月」の検出（2026-12-03 追加）。
+# 対象: 2026-11-23 / 2026/11/23 / 2026.11.23 / 2026年11月23日 / 2026年11月 /
+#       November 2026 / 23 November 2026
+# 対象外: モデル名の版数（GPT-5.6 Sol・V4.1-Flash-1017）・金額（$0.75）・
+#         コンテキスト長（1.05M・128K）・パラメータ数（750B）
+DATE_LIKE_RE = re.compile(
+    r"20\d{2}\s*(?:"
+    r"年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?"
+    r"|[-/.]\s*\d{1,2}(?:\s*[-/.]\s*\d{1,2})?"
+    r")"
+    r"|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+20\d{2}"
+    r"|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+20\d{2}",
+    re.I,
+)
 
 FONT_DIRS = [
     os.environ.get("AKIRA_FONT_DIR", ""),
@@ -109,6 +125,7 @@ def render(spec: dict, out_path: str) -> str:
     """1枚描いて out_path に保存する。"""
     from PIL import Image, ImageDraw
 
+    assert_no_dates(spec)
     get = _fonts()
     im = Image.new("RGB", (W, H), BG1)
     d = ImageDraw.Draw(im)
@@ -245,6 +262,35 @@ def save_specs(path: str, data: dict) -> None:
         fh.write("\n")
 
 
+def date_like_phrases(spec: dict) -> list:
+    """カードに焼こうとしている文字列のうち、日付・年月を含むものを返す（2026-12-03）。
+
+    なぜ:
+        2026-12-01 に「as_of を焼かない」ようにしたが、**箇条書きの文面**は
+        素通しだった。12-03 のランは `/timeline/` のカードに
+        「2025年1月〜2026年11月。発表日・料金・出典を1行ずつ」「GLM-5.4（2026-11-23）…」
+        を焼き、okamo から「OG画像に日付を入れないルールだったはず」と指摘された。
+        描画側で as_of を消すだけでは足りない。**文面そのもの**を見る。
+    """
+    out = []
+    for t in [spec.get("title") or ""] + list(spec.get("facts") or []):
+        if DATE_LIKE_RE.search(str(t)):
+            out.append(str(t))
+    return out
+
+
+def assert_no_dates(spec: dict, page: str = "") -> None:
+    """日付を含む文面は描かせない（fail-closed）。"""
+    bad = date_like_phrases(spec)
+    if bad:
+        raise ValueError(
+            "OGカードに日付を焼こうとしています%s: %s / "
+            "日付・年月は画像に焼かない（SNSのキャッシュに古い日付が残る）。"
+            "鮮度はHTML（updated-bar / JSON-LD / sitemap）で表明し、"
+            "カードには長持ちする事実（モデル名・単価・一言）だけを書く"
+            % (("（%s）" % page) if page else "", " ｜ ".join(bad)))
+
+
 def render_page(specs_path: str, page: str, out_dir: str, today: str | None = None,
                 dry: bool = False) -> dict:
     """1ページ分を描画し、spec の generated を今日に更新して保存する。"""
@@ -253,6 +299,8 @@ def render_page(specs_path: str, page: str, out_dir: str, today: str | None = No
     if page not in pages:
         raise KeyError("og_specs に %s がありません" % page)
     spec = pages[page]
+    # dry でも止める（描く前に気づかせる）
+    assert_no_dates(spec, page)
     today = today or datetime.now().strftime("%Y-%m-%d")
     spec["generated"] = today
     spec["digest"] = facts_digest(spec)
@@ -286,11 +334,17 @@ def main(argv: list[str]) -> int:
     if not targets:
         print("no pages")
         return 1
+    refused = 0
     for p in targets:
-        r = render_page(args.specs, p, args.out, today=args.date, dry=args.dry)
+        try:
+            r = render_page(args.specs, p, args.out, today=args.date, dry=args.dry)
+        except ValueError as e:      # 日付を焼こうとした（2026-12-03）
+            print("REFUSED %-34s %s" % (p, e))
+            refused += 1
+            continue
         print("%-38s -> %-28s %s %s" % (p, os.path.basename(r["image"]),
                                         r["generated"], r["digest"]))
-    return 0
+    return 1 if refused else 0
 
 
 if __name__ == "__main__":

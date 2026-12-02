@@ -512,3 +512,86 @@ digest `sha256:30877a0f…`（タスク定義 `akira-daily:23` は `:latest` 参
 ルーティング開始、GPT-6 Flex 終了、GPT-5.6 Sol のプロモ終了）。`GEMINI-2PLAT` 系は完了。
 
 詳細: [`docs/incident-2026-11-29-deadline-orphan-and-framing.md`](./incident-2026-11-29-deadline-orphan-and-framing.md) §8
+
+## 14. 2026-12-03 追記（新モデルを「3面」だけ通して、能力別の特集ページが腐る）
+
+okamo 指摘「`/timeline/` に Gemini 4 Live Translate と Gemini 4 Live が追加されたが、
+`/speech-api-pricing/` と `/multimodal/` の修正がない」。朝の自動ラン
+（05:11:30〜05:36:48・exit 0・142.8円）の日報とログを点検 → 再発防止をデプロイ →
+Fargate を手動起動して Akira 自身に着地させる、まで実施。同じ日にもう1件、
+OGカードの日付の指摘（§14.4）。
+
+### 14.1 何が起きていたか
+
+- 見張りが `claude-mythos-5-2` / `gemini-4-live` / `gemini-4-live-translate` の3件を出し、
+  Akira は `WATCH-NEW-1203` として台帳に入れた。料金表（日英）・計算機・年表（日英）に
+  着地して `DONE`。日報にも「料金表の日英・計算機・年表の日英まで通した」と書いた。
+- 実測は `/timeline/` に8箇所、`/speech-api-pricing/` と `/multimodal/` は **0箇所**。
+  `/multimodal/` の「リアルタイム音声対話」の行は **Gemini 3.8 Live** のままだった。
+- Akira は 05:18:03 のログで「gemini-4-live は Live API のモデル。multimodal ページに
+  関係するかも」と**自分で書いている**。書いた懸念が合格条件（accept）に無かったので
+  作業に現れなかった。
+
+### 14.2 原因は「着地面の語彙が3つしかない」こと
+
+`_surfaces_shown()` が見るのは timeline / pricing / data/models.json の3つだけで、
+`shown_on` の語彙も同じ。`_propose_themes()` の A0 も「3面に載せる」としか言わない。
+特集ページは `features.<slug>.blocks[]` の**文章**で、`render_site` は既存ブロックを
+書き戻すだけ＝新しい能力の節は自動では生えない。**コードが描ける面しか見ていなかった。**
+
+### 14.3 実装（再発防止）
+
+- 台帳: `features.<slug>.covers`（providers / modalities）とモデル側の `modalities` /
+  `topic_pages`（`covered` | `n/a`）。5ページぶん宣言。
+- `check_facts_consistency` に **C9 topic-page-coverage**: `covered` 宣言と実物の
+  食い違いは **ERROR**（日英どちらか欠けたら鳴る）、着地先が未決定なら **WARN**。
+  `covers` の無いページは判定しない（誤推測で撒かない）。判定不能は「未掲載0件」ではなく
+  「判定できず」。
+- `main._topic_pages_line()`: 毎朝のミッションに「関連ページの追随」を差し込み、
+  `/{slug}/` とモデル名を名指し。**accept に実物 grep を書かせる**文言も入れた。
+- `prompts.py`: `SITE_RULES`（Akira）と `CLAUDE_ENGINEER_PROMPT`（実行者）の両方に
+  「新モデルの着地は3面で終わらせない」を追記。特集ページに節を増やすときは HTML の
+  `<section>` と台帳の blocks を同数・同順で足す（`render_features` は件数不一致で
+  触らない）ことも明記。
+
+### 14.4 同日の追加指摘 — OGカードに日付
+
+「OGがぞうには日付いれないルールだったはずだが、本日更新した `/timeline/` の
+`ja-timeline.png?v=20261203` に日付と月が残っている」。
+
+- 12-01 に as_of の行を描かないようにしたが、**箇条書きの文面は素通し**だった。
+  カードには「2025年1月〜2026年11月。」「GLM-5.4（2026-11-23）」が焼かれていた。
+- `og_card` と `make_og_cards` の両方に日付検出を入れ、**描かずに差し戻す**ようにした
+  （`2026-11-23` / `2026年11月` / `November 2026` を検出。モデル名の版数・金額・
+  コンテキスト長は対象外）。`/timeline/` の ja/en は文面から日付を外して描き直し。
+
+### 14.5 テストとデプロイ
+
+- `test_regression_20261203.py` **30 passed / 0 failed**（未掲載の検出・誤爆しないこと・
+  片肺・未決定・判定不能・mission への差し込み・OGの日付検出・2実装の判定一致）。
+  既存の 11-19/21/22/24/27/28/29/12-01/12-02 も全緑（`topic_line` 追加に合わせて
+  format 呼び出しを1行更新）。
+- ECR `:latest`（main/prompts/og_card）、S3 `tools/check_facts_consistency.py`・
+  `data/facts.json`・`data/og_specs.json`。タスク定義は `:latest` 参照で更新不要。
+
+### 14.6 自律再実行（Fargate・06:29:33〜06:55:08／25分35秒／exit 0／約106.0円）
+
+依頼文は書かず、ミッションとゲートだけを渡した。**3件とも DONE**。
+
+| item | 何をしたか | 実測 |
+|---|---|---|
+| TOPIC-COVERAGE-1203（58.4円/96） | 朝の `self_check` が `topic-page-coverage` **ERROR 4** を検出。台帳 `features` の blocks に日英で追加して描画・公開 | `/multimodal/` に Gemini 4 Live 12・Translate 5（ja）/11・5（en）、`/speech-api-pricing/` に 7・2・3 |
+| PRICING-NOTE-FRESH-1203（15.1円/39） | `/pricing/` の「2026-11-03 確認」注記を 12-03 に統合、Fable 5.2/Mythos 5.2 を現行として明記 | 旧文言 ja/en 0件 |
+| OG-CHINA-CHECK-1203（8.4円/29） | (掘り出し物) `/en/china-ai/` のカードが **2026-11-21 の MiniMax 行のまま**配信されていた。`og_specs` の stored digest がその版で、R5 は日付しか見ないので緑 | ja/en 描き直し・`?v=20261203` 配線 |
+
+- **ゲートが仕事をした**。起動時の `self_check` が ERROR 4 を出し、Akira は「3面だけでは
+  終わらない」と判断して特集ページを直した（ミッションの名指しと2方向から届いた）。
+- 修正後に同じゲートを再実行して `topic-page-coverage` 0件を確認。
+- GPT税理士が `$0.005/分 → $0.0045/分` をクリティカル指摘して反映（Akira の依頼文に
+  前日の数字が残っていたのをレビューが止めた）。
+- **残**: `og_specs` の `digest` と実物の食い違いを見る検査が無い（R5 は日付だけ）。
+  Akira が site_plan の次回1番に「全ページの digest 総ざらい」を入れた。
+- **OGカードの日付**: `/timeline/`・`/china-ai/` の ja/en から日付を外して描き直し、
+  画像4枚を S3 へ差し替え・CloudFront 無効化（`I9IX1E71K9OVBR0FEZJS0H4XQA`）。
+  実URLとローカルPNGの md5 一致を確認。
+

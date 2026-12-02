@@ -335,7 +335,7 @@ def test_wiring() -> None:
           isinstance(main.DAILY_MISSION_TEMPLATE.format(
               today=TODAY, weekday="木", site_url="https://x/", last_work_line="-",
               health_line="-", freshness_line="-", platform_line="-",
-              theme_line="-", audit_line="-"), str))
+              theme_line="-", topic_line="-", audit_line="-"), str))
     check("後処理が残差を日報に足す関数を持つ", callable(main._platform_leftover_line))
     check("GPT税理士に依頼文を渡している（関係する証拠を選べる）",
           "request=request" in open(os.path.join(ROOT, "main.py"),

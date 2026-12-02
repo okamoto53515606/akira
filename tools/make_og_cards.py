@@ -129,6 +129,34 @@ def _render(spec, out_path):
     return tsize, fsize, y
 
 
+# OGカードに焼いてはいけない「日付・年月」の検出（2026-12-03 追加）。
+# なぜ:
+#   2026-12-01 に as_of を焼かないようにしたが、**箇条書きの文面**は素通しだった。
+#   12-03 のランは /timeline/ のカードに「2025年1月〜2026年11月。」と
+#   「GLM-5.4（2026-11-23）」を焼き、okamo から「OG画像に日付を入れないルール
+#   だったはず」と指摘された。描画側で as_of を消すだけでは足りない。
+# 対象: 2026-11-23 / 2026/11/23 / 2026.11.23 / 2026年11月(23日) / November 2026
+# 対象外: GPT-5.6 Sol・V4.1-Flash-1017・$0.75・1.05M・128K・750B
+DATE_LIKE_RE = re.compile(
+    r'20\d{2}\s*(?:'
+    r'年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?'
+    r'|[-/.]\s*\d{1,2}(?:\s*[-/.]\s*\d{1,2})?'
+    r')'
+    r'|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+20\d{2}'
+    r'|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+20\d{2}',
+    re.I,
+)
+
+
+def _date_like(spec):
+    """カードに焼こうとしている文面のうち、日付・年月を含むものを返す。"""
+    out = []
+    for t in [spec.get('title') or ''] + list(spec.get('facts') or []):
+        if DATE_LIKE_RE.search(str(t)):
+            out.append(str(t))
+    return out
+
+
 def _page_key_parts(key):
     """`pricing/index.html` → ['pricing'] / `en/pricing/index.html` → ['en','pricing']"""
     p = key
@@ -212,6 +240,14 @@ def _make_og_cards_impl(paths: str = "", all_pages: bool = False,
     lines = []
     for k in keys:
         spec = pages[k]
+        bad = _date_like(spec)
+        if bad:
+            # 日付を焼かない（2026-12-03）。描かずに理由を返す＝黙って描き直さない。
+            lines.append('%s -> **描画しませんでした（日付）**: %s ｜ '
+                         'カードの title・facts から日付・年月を外し、鮮度はHTML側'
+                         '（updated-bar / JSON-LD / sitemap）で表明しろ'
+                         % (k, ' ｜ '.join(bad)))
+            continue
         out = os.path.join(OGDIR, spec['image'])
         tsize, fsize, y = _render(spec, out)
         spec['generated'] = today

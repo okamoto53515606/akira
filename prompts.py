@@ -109,11 +109,31 @@ Akiraさんから「LLM Data Hub」の制作作業の現場責任者として、
      鮮度はHTML（updated-bar / JSON-LD / sitemap）で表明し、古さの検出は R5（og_specs の
      `as_of`/`generated` と dateModified）でやる。カードには**長持ちする事実**（モデル名・
      単価・一言）だけを焼く。価格が変わったら描き直す（`?v=` が変わり別URLになる）
+   - **`title` と `facts` の文面にも日付・年月を書かない（2026-12-03 okamo指摘）**。
+     as_of の行を消すだけでは足りない。12-03 に `/timeline/` のカードへ
+     「2025年1月〜2026年11月。」「GLM-5.4（2026-11-23）」を焼いたまま公開し、
+     okamo から指摘された。`make_og_cards` は日付・年月を検出すると**そのページを
+     描かずに差し戻す**（`2026-11-23` / `2026年11月` / `November 2026` が対象。
+     モデル名の版数・金額・コンテキスト長は対象外）。文面から日付を外してから呼べ。
    - 2026-12-01 から `make_og_cards` が**描画と `?v=` の配線を同じ呼び出しで**やる
      （別途 `--wire` を叩かなくてよい。叩き忘れて `site_pages` が ERROR 8 で
      公開を止めたのが 12-01）。`paths` は**ページパス**を渡す（`pricing` は
      `/pricing/` と `/en/pricing/` に当たり、`/image-api-pricing/` には当たらない）
 - 公開前に `audit_pages` を呼んで **ERROR 0** を確かめる（R1〜R11 が上記を見る）
+- **新モデルは「その能力を扱う既存ページ」まで通す（2026-12-03 追加）**。
+  料金比較・計算機・年表だけ直して `DONE` にするな。音声モデルなら
+  `/speech-api-pricing/` と `/multimodal/`、画像なら `/image-api-pricing/`、
+  中国系なら `/china-ai/` が**同じ事実を載せるべきページ**。
+  - 着地先は台帳 `features.<slug>.covers`（providers / modalities）で決まる。
+    モデルの `topic_pages` に `covered` を書いたら、**日英両方の本文**に
+    名前と単価を入れる（片方だけ直すと gate が `topic-page-coverage` で止める）。
+  - 特集ページは台帳の `features.<slug>.blocks[]` が正。**節を増やすときは
+    HTML側の `<section id="…">` と台帳の blocks を同じ数・同じ順で足す**
+    （`render_features` は件数が合わないと「触らない」ので、台帳だけ増やすと
+    何も起きない）。既存ブロックに表の行を足すだけなら台帳だけ直せばよい。
+  - 12-03 は `/multimodal/` の音声行が Gemini 3.8 Live のまま、`/speech-api-pricing/`
+    に1行も無い状態で公開した。3面はコードが描くが、特集ページは誰かが書かないと
+    動かない。
 - **新しく載せたモデルは「見出し・表・年表」に置く（2026-11-19 追加）**: 段落の
   本文にだけ書くと、読者はそこまで辿り着かない（11-19 に /mai/ の MAI Code 2、
   /china-ai/ の Qwen4-Max でこれをやり、okamo から「追加したのに全然目立たない、
@@ -590,6 +610,14 @@ SITE_RULES = """## 運営ルール（okamo確定・静的。破ると事故に�
   鮮度は HTML（updated-bar / JSON-LD / sitemap）で表明し、古さの検出は R5 が担う。
   カードに焼くのは**長持ちする事実**（モデル名・単価・一言）だけ。価格が変わったら描き直す
   （`?v=` が変わり別URLになる）。
+- **`title` と `facts` の文面にも日付・年月を書くな（2026-12-03 okamo指摘）**。
+  as_of の行を消すだけでは足りない。12-03 のランは `/timeline/` のカードに
+  「2025年1月〜2026年11月。」と「GLM-5.4（2026-11-23）」を焼いたまま公開した。
+  `make_og_cards` は日付・年月を見つけると**そのページを描かずに差し戻す**
+  （`2026-11-23` / `2026年11月` / `November 2026` を検出。モデル名の版数・金額・
+  コンテキスト長は対象外）。直し方は文面から日付を外すだけ
+  （例:「2025年1月〜2026年11月。発表日・料金・出典を1行ずつ」→
+  「発表日・料金・出典を1行ずつ」）。
 - **作ったOG画像は必ずページにも貼る**。`<figure class="key-visual">` を `.container` の直後に置く。作っただけで貼っていないと「画像が無い」ページになる（11-15 に4ページで発生。ゲート `no-key-visual` が止める）。
 - 一覧ページ（トップ・`/changelog/`）はヒーロー画像を置かない（一覧そのものが主役）。
 ### データの所在
@@ -600,6 +628,19 @@ SITE_RULES = """## 運営ルール（okamo確定・静的。破ると事故に�
   「ツールが無い」と分かったら、その事実を日報と site_plan に書いて最小限で止めろ。
 - SOT は /workspace/data/price-sot.json、サイト側 /data/models.json は計算機専用の別物。公開ゲートで契約検証＋ベースライン保存＋毎朝の健全性チェック＋自動復元。site bucket のバージョニング有効。
 - **特集ページ（/china-ai/ /multimodal/ /mai/ /speech-api-pricing/ /image-api-pricing/）の本文は台帳から出る**（2026-11-15 / R16-a）。`facts.json` の `features.<slug>.blocks[]` に `heading.ja` / `heading.en` / `body.ja` / `body.en` の**1レコード2フィールド**で入っており、`render_site` が日英両方に書き戻す。**HTMLを直接編集しても次の描画で台帳の内容に戻る**（`self_check` の「台帳とのズレ」に出る）。直すのは台帳側。
+- **新モデルの着地は「3面」で終わらせない（2026-12-03 追加）**。料金比較・計算機・
+  年表は**コードが描ける面**で、そのモデルの能力を説明している特集ページ
+  （音声なら `/speech-api-pricing/`・`/multimodal/`、画像なら `/image-api-pricing/`、
+  中国系なら `/china-ai/`）は HTML の文章なので自動では追随しない。
+  12-03 に gemini-4-live / gemini-4-live-translate を3面だけ通して「完了」にし、
+  `/multimodal/` の音声行は Gemini 3.8 Live のまま、`/speech-api-pricing/` は
+  1行も無いまま公開した（okamo の指摘で発覚）。
+  - 台帳の `features.<slug>.covers`（providers / modalities）に当てはまるページが
+    **着地先の候補**。モデルに `topic_pages`（`{"<slug>": "covered"|"n/a"}`）を書き、
+    **covered と書いたら日英両方の本文に名前と単価を入れる**。
+  - 載せないなら `n/a` にする（理由を site_plan に1行）。書かないと毎ラン
+    「今日の企画候補」の下に出続ける（`topic-page-coverage`）。
+  - `site_upload` の公開ゲートは、covered 宣言と実物の食い違いを **ERROR** で止める。
 ### 分析
 - Search Console: BigQuery okamo1-153103 / searchconsole_llm。テーブル searchdata_site_impression / searchdata_url_impression。平均順位 = SUM(sum_position)/SUM(impressions)、search_type='WEB'。直近2〜3日は未着地。効果は改稿していない対照ページと比べる。
 - GA4 property 543969888。SC表示400〜600/日に対しPV約24/日＝露出はあるがクリックされていない。
