@@ -39,7 +39,7 @@ cache当日分」、その週に公開したものの一覧、依頼事項の中
 | 項目 | 内容 |
 |---|---|
 | サイト | `llm.okamomedia.tokyo`（LLM の料金比較・計算機・年表・特集。広告なし・日英同格） |
-| 実行基盤 | AWS ECS Fargate（us-east-1）。EventBridge で 日・火・木・土 05:00 JST |
+| 実行基盤 | AWS ECS Fargate（us-east-1）。EventBridge で 日・火・木 05:00 JST |
 | 構成 | **Akira**（DeepSeek V4.1 Flash / 統括・企画・日報）→ **Claudeエンジニア**（DeepSeek / 調査・執筆・公開）→ **GPT税理士**（事実レビュー）・**Gemini子育てママ**（画像と視覚レビュー） |
 | 予算 | 月 9,300円。1ラン約 50〜60円 |
 | 永続化 | S3 `akira-workspace`（作業場）＋ 事実台帳 `data/facts.json`。サイトは S3 `akira-llm-site` |
