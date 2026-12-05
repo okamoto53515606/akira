@@ -16,6 +16,13 @@
     `failed_sources` を分けて返し、失敗があればミッションにも「**不明**」と書く。
     （2026-11-15 の鮮度キューが2ラン連続0件だった型＝静かな偽OKを繰り返さない）
 
+    **見張っていない社**も同じ扱い（2026-12-01）:
+        2026-12-01 まで見張りは4社（openai/anthropic/google/deepseek）だけだったのに、
+        日報には「台帳に無いモデルIDは 0件」とだけ出ていた。読む側にも書く側にも
+        「全社確認済み」に見える。実際 Qwen4-Max の API 単価（$1.50/$4.50、
+        2026-11-15 提供開始）に気づいたのは見張りではなく okamo の指摘だった（11-19）。
+        `UNWATCHED_PROVIDERS` を必ずミッション行に出す。
+
 保存先: <WORKSPACE>/data/release_watch.json（日をまたいで持ち越す）
 """
 from __future__ import annotations
@@ -23,6 +30,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -31,13 +39,25 @@ from strands import tool
 JST = timezone(timedelta(hours=9))
 WORKSPACE = os.environ.get("WORKSPACE_LOCAL_DIR", "/workspace")
 WATCH_PATH = os.path.join(WORKSPACE, "data", "release_watch.json")
-TIMEOUT = 30
+TIMEOUT = 20
 MAX_PENDING = 12
+# 取得に使ってよい時間の上限（秒）。ソースを増やしたぶん、1社が固まると
+# ランの頭で数分待たされる。**時間切れは「新モデル無し」ではない**ので
+# `skipped` として返し、未監視と同じ扱いで日報に出す。
+FETCH_BUDGET = 120
 
 # 各社の公式料金ページ（モデルIDが必ず載る場所）。UAを付けないと弾くサイトがある。
 # (名前, [URL候補…], 抽出パターン)。2026-11-21: 1本だけだと、その日の 403/5xx で
 # **丸ごと「不明」**になる（実機で deepseek が HTTPError になった）。候補を複数持ち、
 # 失敗したら次を試す。料金ページが落ちていてもチェンジログでIDは拾える。
+#
+# 2026-12-01: **4社だけ見て「漏れ 0件」と書いていた**。サイトは12社ぶんの料金表を
+# 持っているのに、見張りは openai / anthropic / google / deepseek しか見ておらず、
+# 日報には「台帳に無いモデルIDは 0件」とだけ出ていた（＝全社確認済みに見える偽の緑）。
+# Qwen4-Max の API 単価（入力$1.50/出力$4.50）が 2026-11-15 から出ていることに
+# 気づいたのは、見張りではなく okamo の指摘だった（11-19）。
+# だから **サイトが扱っている社は全部 watch する**。URLが無い社は
+# UNWATCHED_PROVIDERS で「見ていない」と明示する（0件と書かせない）。
 SOURCES = (
     ("openai",
      ["https://developers.openai.com/ja-JP/api/docs/pricing",
@@ -56,10 +76,48 @@ SOURCES = (
       "https://api-docs.deepseek.com/quick_start/pricing",
       "https://api-docs.deepseek.com/updates/"],
      r"(?<![a-z0-9/._-])deepseek-[a-z0-9][a-z0-9.\-]*"),
+    # 2026-12-01 追加。Alibaba Cloud Model Studio（QwenCloud）は**素のHTTPで取れる**
+    # （526KB。JSレンダリング不要）。`qwen4-max` も `qwen3.8-max` も載っている。
+    ("alibaba",
+     ["https://www.alibabacloud.com/help/en/model-studio/model-pricing"],
+     r"(?<![a-z0-9/._-])qwen-?[0-9][a-z0-9.\-]*"),
+    # xAI: `docs.x.ai/docs/models` は308で返るので pricing を先に置く。
+    ("xai",
+     ["https://docs.x.ai/developers/pricing",
+      "https://docs.x.ai/docs/pricing"],
+     r"(?<![a-z0-9/._-])grok-[0-9][a-z0-9.\-]*"),
+    ("zai",
+     ["https://docs.z.ai/guides/overview/pricing"],
+     r"(?<![a-z0-9/._-])glm-[0-9][a-z0-9.\-]*"),
+    ("moonshot",
+     ["https://platform.kimi.ai/docs/pricing/chat"],
+     r"(?<![a-z0-9/._-])kimi-[a-z0-9][a-z0-9.\-]*"),
+    ("xiaomi",
+     ["https://mimo.xiaomi.com/mimo-v2-6",
+      "https://mimo.xiaomi.com/"],
+     r"(?<![a-z0-9/._-])mimo-[a-z0-9][a-z0-9.\-]*"),
 )
+
+# サイトが扱っているのに**機械で見張っていない**社（2026-12-01 時点の実測）。
+# `meta`（dev.meta.ai/pricing は404）・`minimax`（料金ページのIDが `M3.52` のような
+# 版番号まみれで誤検出する）・`stepfun`（docs の pricing が404）。
+# ここに載っている社は「0件」ではなく「不明」と書かせる。
+UNWATCHED_PROVIDERS = ("meta", "minimax", "stepfun")
 
 # 料金ページの付随語（モデルIDではない）。ノイズを落とす。
 NOISE_TAIL = ("-models", "-pricing", "-docs", "-api", "-plan", "-tiers")
+
+# モデルIDの「区切りの語」にはならない英単語（2026-12-01 追加）。
+# xAI の料金ページの見出しアンカーが
+#   `grok-47-fast-pricing-cursor-and-grok-build-only`
+# という**URLスラッグ**で、初回スキャンの翌ランに「新モデル1件」として日報に出た。
+# IDは `系列-版-変種`（reasoning / non-reasoning / beta / 0309 など）なので、
+# 一般語が混ざっていたらIDではない。
+NOISE_SEGMENTS = frozenset((
+    "pricing", "price", "prices", "cursor", "build", "only", "and", "the", "with",
+    "for", "from", "guide", "guides", "docs", "documentation", "model", "models",
+    "here", "click", "learn", "more", "read", "see", "use", "using",
+))
 
 
 def _norm(mid: str) -> str:
@@ -78,6 +136,16 @@ _FAMILY = (
     (re.compile(r"(?<![a-z0-9/._-])claude-(opus|sonnet|haiku|fable|mythos)-(\d+)(?:[.-](\d+))?(?:[.-]|$)"),
      "claude-%s"),
     (re.compile(r"(?<![a-z0-9/._-])deepseek-v(\d+)(?:[.-](\d+))?(?:[.-]|$)"), "deepseek"),
+    (re.compile(r"(?<![a-z0-9/._-])qwen-?(\d+)(?:[.-](\d+))?(?:[.-]|$)"), "qwen"),
+    (re.compile(r"(?<![a-z0-9/._-])glm-(\d+)(?:[.-](\d+))?(?:[.-]|$)"), "glm"),
+    (re.compile(r"(?<![a-z0-9/._-])kimi-k(\d+)(?:[.-](\d+))?(?:[.-]|$)"), "kimi"),
+    (re.compile(r"(?<![a-z0-9/._-])mimo-v(\d+)(?:[.-](\d+))?(?:[.-]|$)"), "mimo"),
+    # xAI は `grok-4.20`（＝4.2系・0309=3月9日のサフィックス付き）と `grok-4.7` が
+    # **同じ料金ページに併存する**。素直に数値比較すると 4.20 > 4.7 になり、
+    # 旧モデルを毎回「新モデル」として積んでしまう。生ID（ドット付き）で来たときは
+    # 小数第1位までで切る。正規化後（`grok-4-7`）は次の汎用パターンで拾う。
+    (re.compile(r"(?<![a-z0-9/._-])grok-(\d+)\.(\d)"), "grok"),
+    (re.compile(r"(?<![a-z0-9/._-])grok-(\d+)(?:[.-](\d+))?(?:[.-]|$)"), "grok"),
 )
 
 
@@ -117,6 +185,9 @@ def _looks_like_model(mid: str) -> bool:
     if re.match(r"^(?:gpt|gemini)-\d{2,}(?:-|$)", low):
         return False
     if any(low.endswith(t) for t in NOISE_TAIL):
+        return False
+    # 一般語のセグメントが混ざっていたらURLの断片（2026-12-01: xAI の見出しアンカー）
+    if any(seg in NOISE_SEGMENTS for seg in low.split("-")):
         return False
     if "preview-" in low and re.search(r"-\d{4}$", low):
         return False                        # `...-preview-12-2025` = 日付サフィックス
@@ -185,10 +256,17 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
                 known.add(_norm(str(nm)))
     state = _load_state()
     seen_all: set[str] = set()
-    ok_sources, failed = [], []
+    ok_sources, failed, skipped = [], [], []
     per_source: dict = {}
     used_url = {}
+    # 正規化ID → 生ID。`grok-4.20`（4.2系）と `grok-4.7` を区別するには
+    # 小数点が要る（`_norm` はドットを `-` に潰すため、正規化後では 4-20 と 4-7 になる）。
+    raw_by_norm: dict[str, str] = {}
+    started = time.monotonic()
     for name, urls, pattern in SOURCES:
+        if time.monotonic() - started > FETCH_BUDGET:
+            skipped.append(name)
+            continue
         try:
             url, html = _fetch_any(urls)
         except Exception as e:  # noqa: BLE001
@@ -203,6 +281,7 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
             low = raw.lower().rstrip(".-")
             if _looks_like_model(low):
                 ids.add(_norm(low))
+                raw_by_norm.setdefault(_norm(low), low)
         ok_sources.append(name)
         per_source[name] = sorted(ids)
         seen_all |= ids
@@ -215,11 +294,22 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
     # ・weak   = 同じ版の別バリアント。**前回のスキャン以降に現れたものだけ**出す
     #            （初回に旧モデルが全部並ぶのを防ぐ）
     prev_seen = {_norm(x) for x in (state.get("seen") or [])}
-    fresh_ids = {m for m in unknown if _norm(m) not in prev_seen}
+    # 2026-12-01: 見張りを5社増やした。**初回スキャンの社は「基準を取るだけ」**にする。
+    # そうしないと、その社のページに載っている旧モデル（qwen3.5 系など数十件）が
+    # いっせいに「新規」扱いになり、ミッションの候補枠（MAX_PENDING）を埋めて
+    # 本物の新モデルを押し出す（2026-11-21 に旧モデル12件で GPT-6.2 が埋もれた型）。
+    prev_src = state.get("models_by_source") or {}
+    baseline_sources = [n for n in ok_sources if n not in prev_src]
+    baseline_ids: set[str] = set()
+    for n in baseline_sources:
+        baseline_ids |= set(per_source.get(n) or [])
+    fresh_ids = {m for m in unknown if _norm(m) not in prev_seen} - baseline_ids
     max_ver = _max_versions(known)
     strong, weak = [], []
     for mid in unknown:
-        fv = _family_version(mid)
+        if _norm(mid) in baseline_ids:
+            continue
+        fv = _family_version(raw_by_norm.get(_norm(mid), mid))
         if not fv:
             continue
         fam, ver = fv
@@ -255,6 +345,8 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
         "ok_sources": ok_sources,
         "used_urls": used_url,
         "failed_sources": failed,
+        "skipped_sources": skipped,
+        "baseline_sources": baseline_sources,
         "pending": pending,
         "seen": sorted(seen_all),
         "seen_count": len(seen_all),
@@ -266,10 +358,13 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
     _save_state(state)
     return {
         "date": today,
-        "status": "ok" if not failed else ("partial" if ok_sources else "failed"),
+        "status": "ok" if not (failed or skipped) else ("partial" if ok_sources else "failed"),
         "ok_sources": ok_sources,
         "used_urls": used_url,
         "failed_sources": failed,
+        "skipped_sources": skipped,
+        "baseline_sources": baseline_sources,
+        "unwatched_providers": [p for p in UNWATCHED_PROVIDERS],
         "unknown_in_ledger": pending,
         "new_this_scan": unknown,
         "checked": len(seen_all),
@@ -277,10 +372,13 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
 
 
 def mission_line(result: dict) -> str:
-    """ミッションに差し込む1〜4行（失敗も必ず書く）。"""
+    """ミッションに差し込む1〜5行（失敗も**見ていない社**も必ず書く）。"""
     lines = []
     pending = result.get("unknown_in_ledger") or []
     status = result.get("status")
+    watched = result.get("ok_sources") or []
+    total = len(watched) + len(result.get("failed_sources") or []) + \
+        len(result.get("skipped_sources") or []) + len(UNWATCHED_PROVIDERS)
     if status == "failed":
         lines.append("## 公式ソースの見張り: **取得できず（新モデルが無い、ではない）** — "
                      + ", ".join(result.get("failed_sources") or [])
@@ -294,13 +392,25 @@ def mission_line(result: dict) -> str:
                      "台帳・料金比較・計算機・年表に入れる。年表は**新事実だけ**を新しい日付で足し、"
                      "既にある古い出来事を作り直さない。")
     else:
+        # 2026-12-01: ここが「台帳に無いモデルIDは 0件（確認: openai, anthropic, google,
+        # deepseek）」とだけ出ていたため、**4社しか見ていないのに全社確認済みに読めた**。
+        # 見張っていない社を同じ行に必ず出す。0件は「見た範囲で0件」でしかない。
         lines.append("## 公式ソースの見張り: 台帳に無いモデルIDは 0件"
-                     "（確認: %s / 見えたID %d件）"
-                     % (", ".join(result.get("ok_sources") or []) or "-",
+                     "（**見た範囲で0件**。見張り %d/%d社: %s / 見えたID %d件）"
+                     % (len(watched), total,
+                        ", ".join(watched) or "-",
                         result.get("checked") or 0))
+    blind = list(UNWATCHED_PROVIDERS) + list(result.get("skipped_sources") or [])
+    if blind:
+        lines.append("- **見張っていない社（=「0件」ではない。不明）**: " + ", ".join(blind)
+                     + "。日報には「%s は機械監視の対象外」と1行書く。" % ", ".join(blind))
     if result.get("failed_sources"):
         lines.append("- **取得できなかったソース**: " + ", ".join(result["failed_sources"])
                      + " → そこは「不明」。日報に1行書く。")
+    if result.get("baseline_sources"):
+        lines.append("- 初回スキャンのため**基準の記録だけ**した社: "
+                     + ", ".join(result["baseline_sources"])
+                     + "（新モデルの候補には出さない。次回から差分で拾う）。")
     return "\n".join(lines)
 
 

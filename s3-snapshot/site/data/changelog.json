@@ -1,12 +1,327 @@
 {
- "updated": "2026-11-21",
+ "updated": "2026-12-03",
  "events": [
+  {
+   "date": "2026-12-03",
+   "kind": "update",
+   "key": "speech-api-pricing",
+   "ja": "音声API料金比較（/speech-api-pricing/）を更新 — 見出し「音声⇄音声（リアルタイム対話・同時通訳）」「出典（最終確認: 2026-12-03）」を追加",
+   "en": "Updated Speech API Pricing (/en/speech-api-pricing/): added \"Audio⇄audio (realtime dialogue and interpretation)\"; \"Sources (last verified 2026-12-03)\""
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "update",
+   "key": "multimodal",
+   "ja": "マルチモーダル対応LLM一覧（/multimodal/）を更新 — 本文・数値を最新化",
+   "en": "Updated Multimodal LLMs (/en/multimodal/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "update",
+   "key": "pricing",
+   "ja": "主要LLM API 料金比較（/pricing/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM API Pricing (/en/pricing/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "update",
+   "key": "timeline",
+   "ja": "主要LLMリリース年表（/timeline/）を更新 — 見出し「Gemini 4 Live Translate（gemini-4-live-translate）— 70言語以上・入…」「Gemini 4 Live（gemini-4-live）— 音声入出力$3.00/$12.00、thinking_l…」を追加",
+   "en": "Updated LLM Release Timeline (/en/timeline/): added \"Gemini 4 Live Translate (gemini-4-live-translate) — 70+ la…\"; \"Gemini 4 Live (gemini-4-live) — $3.00/$12.00 for audio, re…\""
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "update",
+   "key": "gpt-5-6-sol",
+   "ja": "GPT-5.6 Sol（/gpt-5-6-sol/）を更新 — 見出し「Pricing (current list price — verified 2026-12-03)」を追加",
+   "en": "Updated GPT-5.6 Sol (/en/gpt-5-6-sol/): added \"Pricing (current list price — verified 2026-12-03)\""
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "update",
+   "key": "claude-mythos-5-2",
+   "ja": "Claude Mythos 5.2 を掲載 — Fable 5.2 と同一仕様・同一料金（$8.00/$40.00）だが、Anthropic の検証プログラム（Cyber Verification Program 等）で審査済みの組織のみ利用可と公式ドキュメントで確認（2026-12-03）。料金比較では状態を「限定提供」で表示",
+   "en": "Added Claude Mythos 5.2 — identical specs and rates to Fable 5.2 ($8.00/$40.00), but Anthropic’s model documentation (checked 3 Dec 2026) states it is available only to organizations verified through its verification programs, such as the Cyber Verification Program. The pricing table shows it as limited access"
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "model",
+   "key": "gemini-4-live",
+   "ja": "Gemini 4 Live／Gemini 4 Live Translate を掲載 — 2026-12-02に Gemini Live API で公開。Gemini 4 Live は音声入力$3.00／出力$12.00（テキストは$0.75/$4.50）、Gemini 4 Live Translate は音声の同時通訳で入力$3.50／出力$21.00（実効約$0.0368/分）。料金比較（/pricing/）・計算機・年表に追加",
+   "en": "Added Gemini 4 Live and Gemini 4 Live Translate — released 2 Dec 2026 on the Gemini Live API. Gemini 4 Live is $3.00 input / $12.00 output for audio (text $0.75/$4.50); Gemini 4 Live Translate handles speech-to-speech translation at $3.50 input / $21.00 output (about $0.0368 per minute). Now in the pricing table (/en/pricing/), the calculator and the timeline"
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "model",
+   "key": "gemini-4-live-translate",
+   "ja": "Gemini 4 Live Translate を掲載（Google）",
+   "en": "Listed Gemini 4 Live Translate (Google)"
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "model",
+   "key": "gemini-4-live",
+   "ja": "Gemini 4 Live を掲載（Google）",
+   "en": "Listed Gemini 4 Live (Google)"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "qwen-3-8-flash",
+   "ja": "Qwen3.8-Flash（/qwen-3-8-flash/）を更新 — 見出し「後継の旗艦 Qwen4-Max との違い」「Qwen モデルの選び方」を追加",
+   "en": "Updated Qwen3.8-Flash (/en/qwen-3-8-flash/): added \"How it compares with the successor flagship, Qwen4-Max\"; \"Qwen Family Selection Guide\""
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "china-ai",
+   "ja": "中国系AIモデル総覧（/china-ai/）を更新 — 本文・数値を最新化",
+   "en": "Updated Chinese AI Models Compared (/en/china-ai/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "claude-fable-5-1",
+   "ja": "Claude Fable 5.2（/claude-fable-5-1/）を更新 — 本文・数値を最新化",
+   "en": "Updated Claude Fable 5.2 (/en/claude-fable-5-1/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "calculator",
+   "ja": "LLMトークンコスト計算機（/calculator/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM Token Cost Calculator (/en/calculator/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "jpy-pricing",
+   "ja": "LLM API 日本円換算の料金表（/jpy-pricing/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM API Prices in Japanese Yen (¥155 = $1) (/en/jpy-pricing/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "timeline",
+   "ja": "主要LLMリリース年表（/timeline/）を更新 — 見出し「GPT-5.6 Sol プロモ価格 — $4/$20（2026-11-30で終了）」を追加",
+   "en": "Updated LLM Release Timeline (/en/timeline/): added \"GPT-5.6 Sol promo price — $4/$20 (ended 2026-11-30)\""
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "gpt-5-6-sol",
+   "ja": "GPT-5.6 Sol（/gpt-5-6-sol/）を更新 — 本文・数値を最新化",
+   "en": "Updated GPT-5.6 Sol (/en/gpt-5-6-sol/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "prompt-cache-pricing",
+   "ja": "プロンプトキャッシュ料金の横断比較（/prompt-cache-pricing/）を更新 — 本文・数値を最新化",
+   "en": "Updated Prompt Caching Pricing Side-by-Side (Nov 2026) (/en/prompt-cache-pricing/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "batch-api-pricing",
+   "ja": "Batch API割引の横断比較（/batch-api-pricing/）を更新 — 本文・数値を最新化",
+   "en": "Updated Batch API Discounts Compared (Nov 2026) (/en/batch-api-pricing/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "update",
+   "key": "gemini-4-argon",
+   "ja": "Gemini 4 Argon を通常価格に更新 — 2026-11-30で導入価格が終了し、入力$2.00→$4.00／出力$10.00→$20.00／キャッシュ$0.10→$0.20（USD/1M）。料金比較（/pricing/）・詳細ページ（/gemini-4-argon/）を現行価格に統一",
+   "en": "Gemini 4 Argon moved to standard pricing on December 1, 2026 — the introductory rate ended on November 30: input $2.00→$4.00, output $10.00→$20.00, cache $0.10→$0.20 per 1M tokens. Pricing table (/en/pricing/) and the model page (/en/gemini-4-argon/) now show the current rates only"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "jpy-pricing",
+   "ja": "LLM API 日本円換算の料金表（/jpy-pricing/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM API Prices in Japanese Yen (¥155 = $1) (/en/jpy-pricing/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "calculator",
+   "ja": "LLMトークンコスト計算機（/calculator/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM Token Cost Calculator (/en/calculator/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "pricing",
+   "ja": "主要LLM API 料金比較（/pricing/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM API Pricing (/en/pricing/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "claude-fable-5-1",
+   "ja": "Claude Fable 5.2（/claude-fable-5-1/）を更新 — Anthropic 現行フラッグシップ（$8/$40・キャッシュ読込$0.20）を前面に。前世代 Fable 5.1 は後半",
+   "en": "Updated Claude Fable 5.2 (/en/claude-fable-5-1/): leads with Anthropic's current flagship ($8/$40, $0.20 cached); the previous Fable 5.1 record follows"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "gpt-6-1-sol",
+   "ja": "GPT-6.2 Sol（/gpt-6-1-sol/）を更新 — 汎用帯の現行版（$2/$10・キャッシュ入力$0.10）を前面に。旧版 GPT-6.1 Sol との違いは後半",
+   "en": "Updated GPT-6.2 Sol (/en/gpt-6-1-sol/): leads with the current mainstream build ($2/$10, $0.10 cached); how it differs from GPT-6.1 Sol follows"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "gpt-6-sol-luna",
+   "ja": "GPT-6.2 Sol / GPT-6 Luna（/gpt-6-sol-luna/）を更新 — 現行の実用帯2モデル（GPT-6.2 Sol $2/$10・GPT-6 Luna $0.10/$0.50）を前面に。初代 GPT-6 Sol / Luna は後半に",
+   "en": "Updated GPT-6.2 Sol / GPT-6 Luna (/en/gpt-6-sol-luna/): leads with the current mainstream pair (GPT-6.2 Sol $2/$10, GPT-6 Luna $0.10/$0.50); the original GPT-6 Sol / Luna record follows"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "gemini-3-1-flash-lite",
+   "ja": "Gemini 3.1 Flash-Lite（/gemini-3-1-flash-lite/）を更新 — 本文・数値を最新化",
+   "en": "Updated Gemini 3.1 Flash-Lite (/en/gemini-3-1-flash-lite/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "gpt-6",
+   "ja": "GPT-6.2 Astra（/gpt-6/）を更新 — 現行フラッグシップに切り替え。題材・料金・仕様・キービジュアルを GPT-6.2 Astra（$8/$40）にし、前世代 GPT-6 Astra（$10/$50）は後半に「前世代」として残した",
+   "en": "Updated GPT-6.2 Astra (/gpt-6/): the page now leads with the current flagship (pricing, specs and key visual at $8/$40); GPT-6 Astra ($10/$50) is kept further down as the previous generation"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "update",
+   "key": "timeline",
+   "ja": "主要LLMリリース年表（/timeline/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM Release Timeline (/en/timeline/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-29",
+   "kind": "page",
+   "key": "gemini-3-5-flash-lite",
+   "ja": "Gemini 3.5 Flash-Lite（/gemini-3-5-flash-lite/）を新規公開 — 入力$0.30／出力$2.50・1,048,576コンテキスト・65,536出力・音声入力も同単価（2026年7月21日GA）。Gemini 3.1 Flash-Lite との違い、Gemini 3.8 Flash との比較、2026-12-01の Gemini 2.5 Flash 自動ルーティングを一次情報で整理",
+   "en": "Published the Gemini 3.5 Flash-Lite page (/en/gemini-3-5-flash-lite/): $0.30 input / $2.50 output, 1,048,576 context, 65,536 max output, audio billed at the same rate (GA July 21, 2026), plus how it differs from 3.1 Flash-Lite, how it compares with 3.8 Flash and the Gemini 2.5 Flash auto-routing from December 1, 2026"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "update",
+   "key": "site-wide-update",
+   "ja": "サイト全体を更新（15ページ）: /deepseek-v4-pro/、/multimodal/、/claude-haiku-5-5/、/claude-mythos-5-1/、/claude-sonnet-5-5/、/gemini-3-1-flash-lite/ ほか",
+   "en": "Site-wide update: 15 pages, including /deepseek-v4-pro/、/multimodal/、/claude-haiku-5-5/、/claude-mythos-5-1/、/claude-sonnet-5-5/、/gemini-3-1-flash-lite/"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "update",
+   "key": "gpt-6-1-sol",
+   "ja": "GPT-6.1 Sol（/gpt-6-1-sol/）を更新 — 本文・数値を最新化",
+   "en": "Updated GPT-6.1 Sol (/en/gpt-6-1-sol/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "update",
+   "key": "deepseek-v4-1-flash",
+   "ja": "DeepSeek V4.1 Flash のAzureデプロイ手順と料金（/deepseek-v4-1-flash/）を更新 — 見出し「公式料金（2026-11-28 確認）」「モデルカタログの2エントリ（Direct from Azure）」を追加",
+   "en": "Updated DeepSeek V4.1 Flash on Azure (/en/deepseek-v4-1-flash/): added \"Official pricing (checked 2026-11-28)\"; \"The catalog's two entries (Direct from Azure)\""
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "update",
+   "key": "image-api-pricing",
+   "ja": "画像・動画生成API料金比較（/image-api-pricing/）を更新 — 本文・数値を最新化",
+   "en": "Updated 画像・動画生成API料金比較 (/en/image-api-pricing/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "update",
+   "key": "deepseek-v4-1-flash",
+   "ja": "DeepSeek V4.1 Flash のAzureデプロイ手順と料金（/deepseek-v4-1-flash/）を更新 — 本文・数値を最新化",
+   "en": "Updated DeepSeek V4.1 Flash on Azure (/en/deepseek-v4-1-flash/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "update",
+   "key": "timeline",
+   "ja": "主要LLMリリース年表（/timeline/）を更新 — 見出し「GPT-6.2 Astra / Sol for Healthcare 提供開始 — 医療向け構成、HealthBen…」を追加",
+   "en": "Updated LLM Release Timeline (/en/timeline/): added \"GPT-6.2 Astra / Sol for Healthcare launched — healthcare c…\""
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "update",
+   "key": "pricing",
+   "ja": "料金比較（/pricing/）を更新 — OpenAI表に GPT-6.2 Astra / Sol for Healthcare（2026-11-16・医療向け構成、$8.00/$40.00・$2.00/$10.00、限定提供）を追加し、Anthropic・Google (Gemini)・DeepSeek・xAI・Z.ai・Alibaba・Xiaomi・Meta の単価を公式ページで再確認（取得日 2026-11-26）",
+   "en": "Updated LLM API Pricing (/en/pricing/): added GPT-6.2 Astra / Sol for Healthcare (16 Nov 2026, healthcare configurations at $8.00/$40.00 and $2.00/$10.00, limited access) and re-verified every provider's rates on its official page (retrieved 26 Nov 2026)"
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "update",
+   "key": "glm-5-4",
+   "ja": "GLM-5.4（/glm-5-3-flash/ ja・en）の単価をZ.ai公式で再確認 — 2026-11-26時点でも料金ページ（lastModified 2026-11-23）の Latest Models は GLM-5.3／GLM-5.3-Flash／GLM-5.3-FlashX で、GLM-5.4 の行も単価も未公表。API は「セキュリティ評価の完了後に提供」のままで、料金比較・計算機への追加は見送り",
+   "en": "Re-checked GLM-5.4 pricing on Z.ai (pages /glm-5-3-flash/ ja and en) — as of 26 Nov 2026 the pricing page (lastModified 23 Nov 2026) still lists only GLM-5.3, GLM-5.3-Flash and GLM-5.3-FlashX, with no GLM-5.4 row or rate. The API remains gated on the security assessment, so no row was added to pricing or the calculator"
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "update",
+   "key": "timeline",
+   "ja": "主要LLMリリース年表（/timeline/）を更新 — 見出し「GLM-5.4 公開 — Loop Transformer 初搭載のフラッグシップ、Coding Plan・chat…」を追加",
+   "en": "Updated LLM Release Timeline (/en/timeline/): added \"GLM-5.4 released — the first Loop Transformer flagship, us…\""
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "update",
+   "key": "china-ai",
+   "ja": "Chinese AI Models Compared（/china-ai/）を更新 — 本文・数値を最新化",
+   "en": "Updated Chinese AI Models Compared (/en/china-ai/): body and figures refreshed"
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "page",
+   "key": "glm-5-3-flash-rewrite",
+   "ja": "GLM-5.3-Flash（/glm-5-3-flash/）を全面改稿。料金をZ.ai公式で再確認し、ベンチマーク6指標、GLM-5.4（2026-11-23公開・Loop Transformer・750B）との使い分けを追加",
+   "en": "Rewrote the GLM-5.3-Flash page (/en/glm-5-3-flash/): re-verified pricing on Z.ai, added six coding/agentic benchmarks and how it compares with GLM-5.4 (released Nov 23, 2026; Loop Transformer, 750B)"
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "model",
+   "key": "glm-5-4",
+   "ja": "GLM-5.4 を掲載（Zhipu / Z.ai）",
+   "en": "Listed GLM-5.4 (Zhipu / Z.ai)"
+  },
+  {
+   "date": "2026-11-22",
+   "kind": "update",
+   "key": "api-pricing-status",
+   "ja": "画像・音声APIの料金ページ（/image-api-pricing/・/speech-api-pricing/）を更新 — 状態列を台帳の表記に揃え、新旧の混在を解消",
+   "en": "Updated the image and speech API pricing pages (/en/image-api-pricing/, /en/speech-api-pricing/): aligned status labels with the ledger so old and new prices no longer mix"
+  },
+  {
+   "date": "2026-11-22",
+   "kind": "update",
+   "key": "gemini-3-8-flash",
+   "ja": "Gemini 3.8 Flash（/gemini-3-8-flash/）を更新 — 料金表を5列に整理し、期間付きのティア名とキービジュアルを追加（79日ぶりの更新）",
+   "en": "Updated Gemini 3.8 Flash (/en/gemini-3-8-flash/): rebuilt the price table with 5 columns, period-based tier names and a key visual (first update in 79 days)"
+  },
+  {
+   "date": "2026-11-22",
+   "kind": "update",
+   "key": "deepseek-v4-1-flash",
+   "ja": "DeepSeek V4.1 Flash（/deepseek-v4-1-flash/）を更新 — 料金表のティア表記を期間込みの一意ラベルに統一（新旧併存の誤読を防ぐ）",
+   "en": "Updated DeepSeek V4.1 Flash (/en/deepseek-v4-1-flash/): made tier labels unique by including the effective period, so old and new prices cannot be read as one row"
+  },
+  {
+   "date": "2026-11-22",
+   "kind": "update",
+   "key": "pricing",
+   "ja": "料金比較（/pricing/）を更新 — 状態列の表記を「現行／旧版／終了予定」に統一し、Xiaomi（MiMo）・DeepSeek などの単価を公式ページで再確認",
+   "en": "Updated LLM API Pricing (/en/pricing/): normalised the status column (current / legacy / retiring) and re-checked rates for Xiaomi (MiMo), DeepSeek and others"
+  },
   {
    "date": "2026-11-21",
    "kind": "update",
    "key": "timeline",
-   "ja": "主要LLMリリース年表（/timeline/）を更新 — 見出し「Claude Mythos 5.1 提供開始 — トラステッドアクセス限定の上位モデル」「GPT-5.6 Sol 公開 — 入力$4.00／出力$20.00（272K以下）」を追加",
-   "en": "Updated LLM Release Timeline (/en/timeline/): added \"Claude Mythos 5.1 available — a trusted-access-only tier a…\"; \"GPT-5.6 Sol released — $4.00 input / $20.00 output up to 2…\""
+   "ja": "主要LLMリリース年表（/timeline/）を更新 — GPT-6.2 Sol / GPT-6.2 Astra の提供開始（2026-11-17）として見出しを修正し、Gemini 4 Neon（2026-11-18 GA・入力$3.00／出力$15.00）と GPT-6.2 Astra for Law（2026-11-17・$8.00／$40.00）を追加",
+   "en": "Updated LLM Release Timeline (/en/timeline/): corrected the headline to the GPT-6.2 Sol / GPT-6.2 Astra launch (2026-11-17), and added Gemini 4 Neon (GA 2026-11-18; $3.00 in / $15.00 out) and GPT-6.2 Astra for Law (2026-11-17; $8.00 / $40.00)"
   },
   {
    "date": "2026-11-21",
@@ -51,11 +366,25 @@
    "en": "Updated Microsoft AI (MAI) Series Guide (/en/mai/): added \"💻 MAI Code 2 / MAI Code 2 Flash (coding) &mdash; available…\""
   },
   {
+   "date": "2026-11-18",
+   "kind": "model",
+   "key": "gemini-4-neon",
+   "ja": "Gemini 4 Neon を掲載（Google）",
+   "en": "Listed Gemini 4 Neon (Google)"
+  },
+  {
    "date": "2026-11-17",
    "kind": "page",
    "key": "xiaomi-mimo-pricing",
    "ja": "料金比較に Xiaomi（MiMo）セクションを新設し、MiMo-V2.6（Pro / Flash / Pro-UltraSpeed）の3行を公式料金表から転記。キャッシュ単価・Batch 50%・重み未公開の別まで明記（2026-11-17 直接確認 /pricing/）",
    "en": "Added a Xiaomi (MiMo) section to the pricing tables with the three MiMo-V2.6 variants (Pro / Flash / Pro-UltraSpeed), transcribed from the official price list verified on 2026-11-17, including cache rates, the 50% Batch price and a note that weights are not published (/en/pricing/)"
+  },
+  {
+   "date": "2026-11-17",
+   "kind": "model",
+   "key": "gpt-6-2-astra-law",
+   "ja": "GPT-6.2 Astra for Law を掲載（OpenAI）",
+   "en": "Listed GPT-6.2 Astra for Law (OpenAI)"
   },
   {
    "date": "2026-11-17",
@@ -72,6 +401,20 @@
    "en": "Listed GPT-6.2 Astra (OpenAI)"
   },
   {
+   "date": "2026-11-16",
+   "kind": "model",
+   "key": "gpt-6.2-sol-healthcare",
+   "ja": "GPT-6.2 Sol for Healthcare を掲載（OpenAI）",
+   "en": "Listed GPT-6.2 Sol for Healthcare (OpenAI)"
+  },
+  {
+   "date": "2026-11-16",
+   "kind": "model",
+   "key": "gpt-6.2-astra-healthcare",
+   "ja": "GPT-6.2 Astra for Healthcare を掲載（OpenAI）",
+   "en": "Listed GPT-6.2 Astra for Healthcare (OpenAI)"
+  },
+  {
    "date": "2026-11-15",
    "kind": "page",
    "key": "jpy-pricing",
@@ -82,7 +425,7 @@
    "date": "2026-11-15",
    "kind": "page",
    "key": "frontier-model-comparison",
-   "ja": "フロンティア5モデル横断比較【2026年11月版】キャッシュ・Batch・ZDR・ZOA（/frontier-model-comparison/）を公開",
+   "ja": "フロンティア5モデル横断比較（2026-11-15公開）キャッシュ・Batch・ZDR・ZOA（/frontier-model-comparison/）を公開",
    "en": "Published Frontier Models Compared (Nov 2026): Cache, Batch, ZDR, ZOA (/en/frontier-model-comparison/)"
   },
   {
@@ -103,14 +446,14 @@
    "date": "2026-11-15",
    "kind": "page",
    "key": "mai-november-edition",
-   "ja": "Microsoft AI（MAI）特集を2026年11月版に更新。Azure Foundry料金表が9行のままであることと各単価を11-15に再確認",
+   "ja": "Microsoft AI（MAI）特集を2026-11-15時点の内容に更新。Azure Foundry料金表が9行のままであることと各単価を11-15に再確認",
    "en": "Updated the Microsoft AI (MAI) guide to the November 2026 edition; re-confirmed the Azure Foundry table still has nine model rows and the same unit prices"
   },
   {
    "date": "2026-11-15",
    "kind": "page",
    "key": "multimodal-modality-figure",
-   "ja": "マルチモーダル特集を2026年11月版に更新。入力→換算→課金の3段図を追加（Google料金・OpenAI音声・Azure MAIを11-15に再確認）",
+   "ja": "マルチモーダル特集を2026-11-15時点の内容に更新。入力→換算→課金の3段図を追加（Google料金・OpenAI音声・Azure MAIを11-15に再確認）",
    "en": "Updated the multimodal guide to the November 2026 edition; added an input → conversion → billing figure (Google pricing, OpenAI audio and Azure MAI re-checked on Nov 15)"
   },
   {
@@ -179,6 +522,13 @@
   {
    "date": "2026-11-09",
    "kind": "model",
+   "key": "claude-mythos-5-2",
+   "ja": "Claude Mythos 5.2 を掲載（Anthropic）",
+   "en": "Listed Claude Mythos 5.2 (Anthropic)"
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "model",
    "key": "claude-fable-5-2",
    "ja": "Claude Fable 5.2 / Mythos 5.2 を掲載（Anthropic）",
    "en": "Listed Claude Fable 5.2 / Mythos 5.2 (Anthropic)"
@@ -222,7 +572,7 @@
    "date": "2026-10-13",
    "kind": "model",
    "key": "gemini-4-argon",
-   "ja": "Gemini 4 Argon 公開（GA）— 1Mコンテキストのフラッグシップ推論モデル New を掲載（Google）",
+   "ja": "Gemini 4 Argon 公開（GA）— 1Mコンテキストのフラッグシップ推論モデル を掲載（Google）",
    "en": "Listed Gemini 4 Argon is generally available (Google)"
   },
   {
@@ -397,15 +747,15 @@
    "date": "2026-08-21",
    "kind": "model",
    "key": "deepseek-v4-flash-vision-exp",
-   "ja": "DeepSeek V4 Flash Vision Exp 公開（実験的モデル） New を掲載（DeepSeek）",
-   "en": "Listed DeepSeek V4 Flash Vision Exp released (experimental) New (DeepSeek)"
+   "ja": "DeepSeek V4 Flash Vision Exp 公開（実験的モデル） を掲載（DeepSeek）",
+   "en": "Listed DeepSeek V4 Flash Vision Exp released (experimental) (DeepSeek)"
   },
   {
    "date": "2026-08-19",
    "kind": "model",
    "key": "cloudflare-sol-discount",
-   "ja": "Cloudflare AI GatewayでGPT-5.6 Solが50%オフ New を掲載（OpenAI / Cloudflare）",
-   "en": "Listed GPT-5.6 Sol 50% off via Cloudflare AI Gateway New (OpenAI / Cloudflare)"
+   "ja": "Cloudflare AI GatewayでGPT-5.6 Solが50%オフ を掲載（OpenAI / Cloudflare）",
+   "en": "Listed GPT-5.6 Sol 50% off via Cloudflare AI Gateway (OpenAI / Cloudflare)"
   },
   {
    "date": "2026-08-14",
@@ -432,15 +782,15 @@
    "date": "2026-07-31",
    "kind": "model",
    "key": "deepseek-v4-flash",
-   "ja": "DeepSeek V4 Flash 公式リリース（public beta） New を掲載（DeepSeek）",
-   "en": "Listed DeepSeek V4 Flash officially released (public beta) New (DeepSeek)"
+   "ja": "DeepSeek V4 Flash 公式リリース（public beta） を掲載（DeepSeek）",
+   "en": "Listed DeepSeek V4 Flash officially released (public beta) (DeepSeek)"
   },
   {
    "date": "2026-07-30",
    "kind": "model",
    "key": "gpt-5-6-pricecut",
-   "ja": "GPT-5.6 Terra/Luna 大幅値下げ Updated を掲載（OpenAI）",
-   "en": "Listed GPT-5.6 Terra/Luna major price cuts Updated (OpenAI)"
+   "ja": "GPT-5.6 Terra/Luna 大幅値下げ を掲載（OpenAI）",
+   "en": "Listed GPT-5.6 Terra/Luna major price cuts (OpenAI)"
   },
   {
    "date": "2026-07-24",
@@ -452,9 +802,16 @@
   {
    "date": "2026-07-21",
    "kind": "model",
+   "key": "gemini-3-5-flash-lite",
+   "ja": "Gemini 3.5 Flash-Lite を掲載（Google）",
+   "en": "Listed Gemini 3.5 Flash-Lite (Google)"
+  },
+  {
+   "date": "2026-07-21",
+   "kind": "model",
    "key": "gemini-3-6-flash",
-   "ja": "Gemini 3.6 Flash・3.5 Flash-Lite・3.5 Flash Cyber 公開 New を掲載（Google）",
-   "en": "Listed Gemini 3.6 Flash, 3.5 Flash-Lite, 3.5 Flash Cyber released New (Google)"
+   "ja": "Gemini 3.6 Flash・3.5 Flash-Lite・3.5 Flash Cyber 公開 を掲載（Google）",
+   "en": "Listed Gemini 3.6 Flash, 3.5 Flash-Lite, 3.5 Flash Cyber released (Google)"
   },
   {
    "date": "2026-07-09",

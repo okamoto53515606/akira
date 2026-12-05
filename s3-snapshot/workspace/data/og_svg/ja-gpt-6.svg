@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <title>LLM Data Hub / GPT-6.2 Astra — $8 / $40 / 1.05Mコンテキスト・128K出力 / 前世代 GPT-6 Astra（$10/$50）から入出力とも20%安 / 272K超はリクエスト全体が入力2倍・出力1.5倍</title>
+  <desc>llm.okamomedia.tokyo/gpt-6/</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#09111c"/>
+    <stop offset="1" stop-color="#102030"/>
+  </linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#0f766e"/>
+  <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">LLM Data Hub</text>
+  <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
+  <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">GPT-6.2 Astra — $8 / $40</text>
+  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
+  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">1.05Mコンテキスト・128K出力</text>
+  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
+  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">前世代 GPT-6 Astra（$10/$50）から入出力とも20%安</text>
+  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
+  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">272K超はリクエスト全体が入力2倍・出力1.5倍</text>
+  <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/gpt-6/</text>
+</svg>

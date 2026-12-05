@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GPT-6 Sol / Luna — 半額になったGPT-6世代の実用2モデル【料金・ベンチ比較】 — LLM Data Hub</title>
-  <meta name="description" content="OpenAI GPT-6 Sol・GPT-6 Lunaの料金（Sol $2/$10・Luna $0.10/$0.50・キャッシュ入力90%割引）と1,050,000トークンのコンテキスト、公式ベンチ6項目を一次情報で解説。GPT-5.6 Sol/Lunaから50%値下げ。AutomationBench・DeepSWEは運営元が別である点も明記。2026年9月22日公開・2026年9月25日更新。">
+  <title>GPT-6.2 Sol / GPT-6 Luna — 実用帯2モデルの現行版【料金・ベンチ比較】 — LLM Data Hub</title>
+  <meta name="description" content="OpenAI の実用帯は GPT-6.2 Sol（入力$2／出力$10・キャッシュ入力$0.10）と GPT-6 Luna（$0.10／$0.50）。どちらも 1.05M コンテキスト・128K 出力。2026-11-17 発表の GPT-6.2 Sol は前世代 GPT-6 Sol / GPT-6.1 Sol と同額のまま。旧世代との違いを一次情報で整理。">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/gpt-6-sol-luna/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,11 +19,11 @@
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/gpt-6-sol-luna/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/gpt-6-sol-luna/">
-  <meta property="og:title" content="GPT-6 Sol / Luna — 半額になったGPT-6世代の実用2モデル">
-  <meta property="og:description" content="Sol $2/$10・Luna $0.10/$0.50・キャッシュ入力90%割引（2026年9月25日更新）。1,050,000コンテキストと公式ベンチ6項目を一次情報で整理。">
+  <meta property="og:title" content="GPT-6.2 Sol / GPT-6 Luna — 実用帯2モデルの現行版【料金・ベンチ比較】">
+  <meta property="og:description" content="GPT-6.2 Sol は $2／$10、GPT-6 Luna は $0.10／$0.50（USD/1Mトークン）。1.05M コンテキスト・128K 出力。旧世代との違いを一次情報で整理。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPT-6 Sol / Luna — 半額になったGPT-6世代の実用2モデル【料金・ベンチ比較】","datePublished":"2026-09-25","dateModified":"2026-09-25","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/gpt-6-sol-luna/","inLanguage":"ja"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPT-6.2 Sol / GPT-6 Luna — 実用帯2モデルの現行版【料金・ベンチ比較】","datePublished":"2026-09-25","dateModified":"2026-11-29","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/gpt-6-sol-luna/","inLanguage":"ja"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://llm.okamomedia.tokyo/"},{"@type":"ListItem","position":2,"name":"GPT-6 Sol / Luna","item":"https://llm.okamomedia.tokyo/gpt-6-sol-luna/"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
@@ -44,19 +44,29 @@
 <header class="site-header"><div class="header-inner"><a href="/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="メインナビゲーション"><a href="/" class="nav-link">ホーム</a><a href="/pricing/" class="nav-link">料金比較</a><a href="/calculator/" class="nav-link">トークン計算機</a><a href="/timeline/" class="nav-link">リリース年表</a><a href="/china-ai/" class="nav-link">中国AI</a><a href="/multimodal/" class="nav-link">マルチモーダル</a><a href="/mai/" class="nav-link">MS AI (MAI)</a><a href="/glossary/" class="nav-link">用語説明</a></nav></div></header>
 
 <section class="hero-g6"><div class="container">
-  <p class="price-flag">⚡ 2026年9月22日公開 — GPT-5.6版から<strong>50%値下げ</strong></p>
-  <h1>GPT-6 <span>Sol</span> / <span>Luna</span></h1>
-  <p class="lead">OpenAIがGPT-6世代を広げる2モデル。<strong>GPT-5.6 Sol / Lunaと同じ名前を引き継ぎつつ、価格は半額</strong>になりました。「Astraの性能を、より速く安いティアへ配る」という位置づけです。<strong>名前が同じ旧世代と取り違えないよう注意してください。</strong></p>
+  <p class="price-flag">✨ 現行の実用帯 — GPT-6.2 Sol（2026-11-17 発表・$2/$10）／GPT-6 Luna（$0.10/$0.50）</p>
+  <h1>GPT-6.2 <span>Sol</span> / GPT-6 <span>Luna</span></h1>
+  <p class="lead">OpenAI の実用帯はこの2本です。<strong>GPT-6.2 Sol</strong>（2026-11-17 発表・入力$2／出力$10）と <strong>GPT-6 Luna</strong>（$0.10／$0.50）。どちらも 1.05M コンテキスト・128K 出力で、GPT-6.2 Sol は前世代の GPT-6 Sol / GPT-6.1 Sol と<strong>同額のまま</strong>中身が更新されています。このページの後半は、2026-09-22 に公開された初代 GPT-6 Sol / Luna の記録です。</p>
   <div class="quick-stats">
-    <div class="stat"><div class="val">$2 / $10</div><div class="lbl">Sol 入力/出力</div></div>
-    <div class="stat"><div class="val">$0.10 / $0.50</div><div class="lbl">Luna 入力/出力</div></div>
+    <div class="stat"><div class="val">$2 / $10</div><div class="lbl">GPT-6.2 Sol 入力/出力</div></div>
+    <div class="stat"><div class="val">$0.10 / $0.50</div><div class="lbl">GPT-6 Luna 入力/出力</div></div>
     <div class="stat"><div class="val">1,050,000</div><div class="lbl">コンテキスト</div></div>
-    <div class="stat"><div class="val">90%割引</div><div class="lbl">キャッシュ入力</div></div>
+    <div class="stat"><div class="val">$0.10</div><div class="lbl">GPT-6.2 Sol キャッシュ入力</div></div>
   </div>
 </div></section>
 
 <main><div class="container">
-<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-09-25">2026年9月25日</time> | 出典: <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/" target="_blank" rel="noopener">OpenAI公式発表</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6-sol" target="_blank" rel="noopener">APIドキュメント（Sol）</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6-luna" target="_blank" rel="noopener">APIドキュメント（Luna）</a> | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/gpt-6/">GPT-6 Astra</a></div>
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-11-29">2026年11月29日</time> | 出典: <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/" target="_blank" rel="noopener">OpenAI公式発表</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6-sol" target="_blank" rel="noopener">APIドキュメント（Sol）</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6-luna" target="_blank" rel="noopener">APIドキュメント（Luna）</a> | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/gpt-6/">GPT-6 Astra</a></div>
+
+<div class="tip-box" style="margin:1.25rem 0;border-left-color:var(--c-accent);">
+  <p style="font-size:.9rem;margin:0 0 .4rem;"><strong>📌 2026-11-29 時点の現行版</strong></p>
+  <ul style="font-size:.88rem;line-height:1.8;margin:0;">
+    <li><strong>GPT-6.2 Sol</strong>（<code>gpt-6.2-sol</code>・2026-11-17 発表）— 入力 $2.00／キャッシュ入力 $0.10／出力 $10.00（USD/1Mトークン）。272K超は $4.00／$0.20／$15.00。GPT-6.1 Sol と同額で中身が新しい。</li>
+    <li><strong>GPT-6 Luna</strong>（<code>gpt-6-luna</code>）— 入力 $0.10／出力 $0.50。1.05M コンテキスト・128K 出力の最安帯。</li>
+    <li>選ぶ順番: まず GPT-6 Luna → 足りなければ GPT-6.2 Sol → それでも届かなければ <a href="/gpt-6/">GPT-6.2 Astra</a>（$8／$40）。</li>
+  </ul>
+  <p style="font-size:.82rem;color:var(--c-muted);margin:.5rem 0 0;">出典: <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API 料金ページ</a>・<a href="https://developers.openai.com/api/docs/models" target="_blank" rel="noopener">モデル一覧</a>（2026-11-29取得）</p>
+</div>
 
 <div class="section" style="padding-top:1.25rem;padding-bottom:0;">
   <nav class="toc" aria-label="目次">
@@ -75,7 +85,7 @@
   </nav>
 </div>
 <section class="section" style="padding-top:2rem;" aria-labelledby="warn-h">
-<h2 class="section-title" id="warn-h" style="font-size:1.2rem;">最初に: 「Sol / Luna」は2世代あります</h2>
+<h2 class="section-title" id="warn-h" style="font-size:1.2rem;">最初に: 「Sol / Luna」は3世代あります（このページは初代の記録）</h2>
 <div class="context-note" style="border-left-color:var(--c-yellow);">
   <p style="margin:0 0 .5rem;"><strong>2026年9月22日以降、「Sol」「Luna」という名前のモデルは2世代分存在します。</strong>検索結果や比較記事で混在しやすいので、まずここを押さえてください。</p>
   <div class="table-wrap" style="margin:.6rem 0 0;"><table><thead><tr><th>世代</th><th>モデル名</th><th>料金（入力/出力）</th><th>当サイトのページ</th></tr></thead><tbody>

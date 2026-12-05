@@ -314,6 +314,7 @@ EXPECTED_OG_IMAGES = {
     "en/calculator/index.html": "en-calculator.png",
     "china-ai/index.html": "ja-china-ai.png",
     "deepseek-v4-1-flash/index.html": "ja-deepseek-v4-1-flash.png",
+    "glm-5-3-flash/index.html": "ja-glm-5-3-flash.png",
     "glossary/zero-operator-access/index.html": "ja-zoa.png",
     "multimodal/index.html": "ja-multimodal.png",
     "gpt-6-1-terra/index.html": "ja-gpt-6-1-terra.png",
@@ -324,6 +325,7 @@ EXPECTED_OG_IMAGES = {
     "en/china-ai/index.html": "en-china-ai.png",
     "en/multimodal/index.html": "en-multimodal.png",
     "en/deepseek-v4-1-flash/index.html": "en-deepseek-v4-1-flash.png",
+    "en/glm-5-3-flash/index.html": "en-glm-5-3-flash.png",
     "en/glossary/zero-data-retention/index.html": "en-zdr.png",
     "en/glossary/zero-operator-access/index.html": "en-zoa.png",
     "pricing/index.html": "ja-pricing.png",
@@ -334,6 +336,24 @@ EXPECTED_OG_IMAGES = {
     "en/kimi-k3-1-pro/index.html": "en-kimi-k3-1-pro.png",
     "prompt-cache-pricing/index.html": "ja-prompt-cache-pricing.png",
     "en/prompt-cache-pricing/index.html": "en-prompt-cache-pricing.png",
+    "batch-api-pricing/index.html": "ja-batch-api-pricing.png",
+    "en/batch-api-pricing/index.html": "en-batch-api-pricing.png",
+    "changelog/index.html": "ja-changelog.png",
+    "en/changelog/index.html": "en-changelog.png",
+    "frontier-model-comparison/index.html": "ja-frontier-model-comparison.png",
+    "en/frontier-model-comparison/index.html": "en-frontier-model-comparison.png",
+    "gemini-3-8-flash/index.html": "ja-gemini-3-8-flash.png",
+    "en/gemini-3-8-flash/index.html": "en-gemini-3-8-flash.png",
+    "gpt-6-1-sol/index.html": "ja-gpt-6-1-sol.png",
+    "en/gpt-6-1-sol/index.html": "en-gpt-6-1-sol.png",
+    "image-api-pricing/index.html": "ja-image-api-pricing.png",
+    "en/image-api-pricing/index.html": "en-image-api-pricing.png",
+    "jpy-pricing/index.html": "ja-jpy-pricing.png",
+    "en/jpy-pricing/index.html": "en-jpy-pricing.png",
+    "mai/index.html": "ja-mai.png",
+    "en/mai/index.html": "en-mai.png",
+    "speech-api-pricing/index.html": "ja-speech-api-pricing.png",
+    "en/speech-api-pricing/index.html": "en-speech-api-pricing.png",
 }
 
 
@@ -434,6 +454,13 @@ def _og_image_problems(site):
         if "/assets/og/" not in og:
             continue
         fname = _no_query(og).rsplit("/assets/og/", 1)[1]
+        # 2026-11-29 修正（課題222）:
+        #   参照済みの集合は `EXPECTED_OG_IMAGES` からしか作っていなかったため、
+        #   **表に載っていないページ（新規ページ）が使っている画像**は
+        #   すべて「どこからも参照されていない」と WARN になっていた。
+        #   11-29 は新2ページ公開で WARN が 3→7 に増え、それが内訳不明のまま
+        #   日報に載った。ここで実際の参照を数える。
+        referenced.add(fname)
         target = ogdir / fname
         if not target.exists():
             errors.append("og-wiring: %s: og:image=%r の実ファイルが無い" % (rel, fname))

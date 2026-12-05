@@ -20,12 +20,15 @@ CLI: python3 make_og_cards.py pricing          # /pricing/ と /en/pricing/（�
      python3 make_og_cards.py --all
      python3 make_og_cards.py --list
      python3 make_og_cards.py --contains pric  # 旧・部分一致（意図して使うときだけ）
+
+2026-12-05: 描画は `og_card.py` に一本化した（ここにあった背景・折り返し・レイアウトの
+   コードは削除）。**SVGが原本**で、PNG はその焼き直し。SVG は `data/og_svg/` に残るので、
+    焼かれた文字列を grep / diff で検証できる。
 """
 import json
 import os
 import re
 import sys
-import urllib.request
 from datetime import datetime, timedelta, timezone
 
 try:
@@ -33,100 +36,44 @@ try:
 except Exception:  # strands 不在でも CLI で使えるように
     tool = lambda f: f
 
-OG_SPECS = '/workspace/data/og_specs.json'
+OG_SPECS = os.environ.get('OG_SPECS_PATH', '/workspace/data/og_specs.json')
 SITE = os.environ.get('SITE_LOCAL_DIR', '/tmp/site')
 OGDIR = os.path.join(SITE, 'assets', 'og')
-FONTDIR = '/tmp/ogfonts'
+# SVGの原本。配信しない（SNSはSVGを描かない）が、grep/diffできる形で残す。
+SVGDIR = os.environ.get('OG_SVG_DIR', '/workspace/data/og_svg')
 JST = timezone(timedelta(hours=9))
 OG_URL_BASE = 'https://llm.okamomedia.tokyo/assets/og/'
 
-FONT_URLS = {
-    'bold': 'https://raw.githubusercontent.com/googlefonts/noto-cjk/main/Sans/SubsetOTF/JP/NotoSansJP-Bold.otf',
-    'reg': 'https://raw.githubusercontent.com/googlefonts/noto-cjk/main/Sans/SubsetOTF/JP/NotoSansJP-Regular.otf',
-}
-W, H = 1200, 630
-BG1, BG2, ACC = (10, 18, 30), (18, 44, 58), (16, 148, 140)
-TEXT, MUTED = (235, 244, 246), (176, 200, 206)
-TOP, BOTTOM = 126, H - 110
 
+def _load_og_card():
+    """og_card.py（/app にある）を読み込む。無ければ即エラー（黙って別の描画に逃げない）。
 
-def _font(kind, size):
-    from PIL import ImageFont
-    os.makedirs(FONTDIR, exist_ok=True)
-    p = os.path.join(FONTDIR, 'NotoSansJP-%s.otf' % ('Bold' if kind == 'bold' else 'Regular'))
-    if not os.path.exists(p) or os.path.getsize(p) < 500000:
-        urllib.request.urlretrieve(FONT_URLS[kind], p)
-    return ImageFont.truetype(p, size)
-
-
-def _bg():
-    from PIL import Image, ImageDraw
-    img = Image.new('RGB', (W, H), BG1)
-    d = ImageDraw.Draw(img)
-    for y in range(H):
-        t = y / H
-        d.line([(0, y), (W, y)], fill=(int(BG1[0] + (BG2[0] - BG1[0]) * t),
-                                      int(BG1[1] + (BG2[1] - BG1[1]) * t),
-                                      int(BG1[2] + (BG2[2] - BG1[2]) * t)))
-    d.rectangle([0, 0, 14, H], fill=ACC)
-    d.rectangle([70, H - 96, W - 70, H - 94], fill=(40, 80, 86))
-    return img, d
-
-
-def _wrap(d, text, font, maxw):
-    out, cur = [], ''
-    for ch in text:
-        if d.textlength(cur + ch, font=font) <= maxw:
-            cur += ch
-        else:
-            out.append(cur)
-            cur = ch
-    if cur:
-        out.append(cur)
-    return out
-
-
-def _layout(d, title, facts, tsize, fsize):
-    tf, ff = _font('bold', tsize), _font('reg', fsize)
-    tl = _wrap(d, title, tf, W - 160)
-    fl = [_wrap(d, f, ff, W - 200) for f in facts]
-    t_lh, f_lh = int(tsize * 1.22), int(fsize * 1.45)
-    h = len(tl) * t_lh + 44 + sum(len(x) * f_lh + 8 for x in fl)
-    return tl, fl, t_lh, f_lh, h
+    2026-12-05: ここにあった描画コード（背景・折り返し・レイアウト）は削除した。
+    同じページをどちらの道具で描いたかで見た目が変わる状態（定数も別だった）を
+    やめ、**描画の正は og_card.build_svg / render だけ**にする。
+    """
+    try:
+        import og_card
+        return og_card
+    except ImportError:
+        pass
+    for cand in ('/app/og_card.py', os.path.join(os.path.dirname(__file__), '..', 'og_card.py')):
+        cand = os.path.abspath(cand)
+        if os.path.exists(cand):
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('og_card', cand)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    raise RuntimeError('og_card.py が見つからない（/app/og_card.py か ../og_card.py）')
 
 
 def _render(spec, out_path):
-    img, d = _bg()
-    tsize, fsize = 68, 30
-    while True:
-        tl, fl, t_lh, f_lh, total = _layout(d, spec['title'], spec['facts'], tsize, fsize)
-        if TOP + total <= BOTTOM or fsize <= 20:
-            break
-        tsize -= 2
-        fsize -= 1
-    d.text((70, 60), spec.get('kicker', 'LLM Data Hub'), font=_font('bold', 34), fill=(120, 214, 206))
-    y = TOP
-    for ln in tl:
-        d.text((70, y), ln, font=_font('bold', tsize), fill=TEXT)
-        y += t_lh
-    y += 12
-    d.rectangle([70, y, 150, y + 6], fill=ACC)
-    y += 32
-    for lines in fl:
-        for i, ln in enumerate(lines):
-            d.text((70 if i == 0 else 100, y), ('•  ' if i == 0 else '') + ln,
-                   font=_font('reg', fsize), fill=MUTED)
-            y += f_lh
-        y += 8
-    d.text((70, H - 70), spec.get('url', 'llm.okamomedia.tokyo'), font=_font('reg', 28), fill=(110, 146, 152))
-    # 2026-12-01: カードに「いつ時点か」（as_of / generated）は**焼かない**。
-    # 理由: 画像は SNS 側のキャッシュにURL単位で数日〜数週間残る。日付を焼くと、
-    # 取り直されなかったときに**古い日付が読者に見える**（サイトが古く見える）。
-    # 鮮度の表明はHTML側（updated-bar / JSON-LD / sitemap・max-age=300）に一本化する。
-    # 「画像が本文より古い」の検出は R5（og_specs の as_of/generated と dateModified）が担う。
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    img.save(out_path, 'PNG', optimize=True)
-    return tsize, fsize, y
+    """SVGを焼いてPNGを出す（原本は `data/og_svg/`）。戻り値はログ用のサイズ3つ。"""
+    og = _load_og_card()
+    svg = os.path.join(SVGDIR, os.path.splitext(os.path.basename(out_path))[0] + '.svg')
+    meta = og.render(spec, out_path, svg_path=svg)
+    return meta['title_size'], meta['fact_size'], meta['bottom_y']
 
 
 # OGカードに焼いてはいけない「日付・年月」の検出（2026-12-03 追加）。
@@ -212,9 +159,9 @@ def _wire_page(page, spec):
     before = s
     fname = re.escape(spec['image'])
     ver = _version(spec)
-    s = re.sub(r'https://llm\.okamomedia\.tokyo/assets/og/%s(\?v=[0-9A-Za-z._-]+)?' % fname,
+    s = re.sub(r'https://llm\.okamomedia\.tokyo/assets/og/%s(\?[^"\']*)?' % fname,
                '%s%s?v=%s' % (OG_URL_BASE, spec['image'], ver), s)
-    s = re.sub(r'"/assets/og/%s(\?v=[0-9A-Za-z._-]+)?"' % fname,
+    s = re.sub(r'"/assets/og/%s(\?[^"]*)?"' % fname,
                '"/assets/og/%s?v=%s"' % (spec['image'], ver), s)
     if s == before:
         return '既に ?v=%s' % ver

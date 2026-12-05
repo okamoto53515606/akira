@@ -47,6 +47,78 @@
     },
     "total": 24
    }
+  },
+  "2026-11-22": {
+   "fetch": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 4
+   }
+  },
+  "2026-11-24": {
+   "fetch": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 15
+   }
+  },
+  "2026-11-26": {
+   "discover": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 3
+   },
+   "fetch": {
+    "failed": 1,
+    "names": {
+     "zai-blog-index-20261126": 1
+    },
+    "reasons": {
+     "empty_body_0": 1
+    },
+    "total": 13
+   }
+  },
+  "2026-11-28": {
+   "fetch": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 19
+   }
+  },
+  "2026-11-29": {
+   "discover": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 1
+   },
+   "fetch": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 23
+   }
+  },
+  "2026-12-01": {
+   "fetch": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 19
+   }
+  },
+  "2026-12-03": {
+   "fetch": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 17
+   }
   }
  },
  "version": 1

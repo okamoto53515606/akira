@@ -1,0 +1,138 @@
+<main><div class="container">
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/en-gpt-6.png?v=20261129" alt="GPT-6 Astra pricing card (input $10, output $50, 1.05M context, as of 2026-11-29)" width="1200" height="630" loading="eager" decoding="async" style="width:100%;height:auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>Last updated: <time datetime="2026-11-29">November 29, 2026</time> | Primary sources: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI — GPT-6 Astra model page</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">API pricing page</a> (retrieved 2026-11-29)</div>
+
+<div class="section" style="padding-top:1.25rem;padding-bottom:0;">
+  <nav class="toc" aria-label="Contents">
+    <p class="toc-title">Contents</p>
+    <ol>
+      <li><a href="#pricing-h">Pricing (Standard / Batch / Flex / Fast)</a></li>
+      <li><a href="#spec-h">Model specs</a></li>
+      <li><a href="#perf-h">Benchmarks (as published at launch)</a></li>
+      <li><a href="#family-h">GPT-6 family and how to choose</a></li>
+      <li><a href="#avail-h">Availability and current position</a></li>
+      <li><a href="#notes-h">Notes (5 points)</a></li>
+    </ol>
+  </nav>
+</div>
+
+<section class="section" style="padding-top:0;" aria-labelledby="pricing-h">
+<h2 class="section-title" id="pricing-h" style="font-size:1.2rem;">Pricing (per 1M tokens, USD)</h2>
+<p class="section-sub">GPT-6 Astra is <strong>$10.00 / $50.00</strong> (input / output). The rate depends on the processing mode and on input length, so all five modes are in one table below.</p>
+<div class="diagram">
+  <div class="dg-box"><b>Standard (up to 272K input)</b>Input $10.00<br>Cached input $1.00<br>Output $50.00</div>
+  <div class="dg-box"><b>Long context (over 272K)</b>Input $20.00<br>Cached input $2.00<br>Output $75.00</div>
+  <div class="dg-box"><b>Fast mode</b>2x the applicable rates<br>Input $20.00 / Output $100.00<br>(Fast + long context is 2x again)</div>
+  <div class="diagram-note">Above 272K input, the <strong>whole request</strong> is re-rated at 2x input, 2x cached input and 1.5x output — not just the tokens over the threshold (OpenAI pricing page note).</div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Mode</th><th>Input</th><th>Cached input</th><th>Output</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td class="model-name">Standard</td><td class="price">$10.00</td><td class="price">$1.00</td><td class="price">$50.00</td><td>Baseline rate. Cache writes $12.50 (30m) / $25.00 (12h)</td></tr>
+<tr><td class="model-name">Batch</td><td class="price">$5.00</td><td class="price">$0.50</td><td class="price">$25.00</td><td>50% of Standard</td></tr>
+<tr><td class="model-name">Flex (beta)</td><td class="price">$5.00</td><td class="price">$0.50</td><td class="price">$25.00</td><td>50% of Standard. Flex is no longer added to new models</td></tr>
+<tr><td class="model-name">Fast</td><td class="price">$20.00</td><td class="price">$2.00</td><td class="price">$100.00</td><td>2x the applicable rates (same context length)</td></tr>
+<tr><td class="model-name">Ultrafast</td><td class="price">$60.00</td><td class="price">$6.00</td><td class="price">$300.00</td><td>6x the applicable rates</td></tr>
+</tbody></table></div>
+<p style="font-size:.82rem;color:var(--c-muted);">Cache writes are billed at 1.25x the uncached input rate; cache reads cost 10% of input ($1.00). Batch and Flex are 50% of Standard, Fast is 2x and Ultrafast is 6x.</p>
+<h3 style="font-size:1rem;margin:1.5rem 0 .5rem;">Output price comparison (per 1M tokens)</h3>
+<div class="bars">
+<div class="bar-row"><span>GPT-6 Astra (this page)</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="mono">$50.00</span></div>
+<div class="bar-row"><span>GPT-6.2 Astra</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="mono">$40.00</span></div>
+<div class="bar-row"><span>GPT-6.2 Sol</span><span class="bar-track"><span class="bar-fill" style="width:20%"></span></span><span class="mono">$10.00</span></div>
+<div class="bar-row"><span>GPT-6.1 Sol</span><span class="bar-track"><span class="bar-fill" style="width:20%"></span></span><span class="mono">$10.00</span></div>
+</div>
+<p class="source-note">Source: <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API pricing page</a> (retrieved 2026-11-29). Per 1M tokens, USD, excluding tax.</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="spec-h">
+<h2 class="section-title" id="spec-h" style="font-size:1.2rem;">Model specs</h2>
+<div class="spec-grid">
+<div class="spec-item"><div class="spec-label">Model ID</div><div class="spec-value">gpt-6-astra</div></div>
+<div class="spec-item"><div class="spec-label">Context window</div><div class="spec-value">1,050,000</div></div>
+<div class="spec-item"><div class="spec-label">Max output tokens</div><div class="spec-value">128,000</div></div>
+<div class="spec-item"><div class="spec-label">Knowledge cutoff</div><div class="spec-value">2026-04-30</div></div>
+<div class="spec-item"><div class="spec-label">Input</div><div class="spec-value">Text, image</div></div>
+<div class="spec-item"><div class="spec-label">Output</div><div class="spec-value">Text</div></div>
+<div class="spec-item"><div class="spec-label">Reasoning effort</div><div class="spec-value">low to max (5 levels)</div></div>
+<div class="spec-item"><div class="spec-label">Cloud availability</div><div class="spec-value">Bedrock / Google Cloud</div></div>
+</div>
+<p class="source-note">Source: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI model page</a> (retrieved 2026-11-29). Amazon Bedrock model ID <code>openai.gpt-6-astra</code>; Google Cloud on private preview.</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="perf-h">
+<h2 class="section-title" id="perf-h" style="font-size:1.2rem;">Benchmarks — as published at launch</h2>
+<p class="section-sub">OpenAI describes GPT-6 Astra as "a reasoning model for complex coding and professional work." The figures below are from the official announcement on 2026-09-03.</p>
+<div class="tip-box">
+  <ul>
+    <li><strong>FrontierMath Tier 4 (v2): 97.6%</strong> — a new record on hard mathematics (GPT-5.6 Sol 83.0%, Claude Fable 5.1 87.8%).</li>
+    <li><strong>ARC-AGI-3: 99.9%</strong> — as published with OpenAI's Provider Adapter harness (GPT-5.6 Sol 7.8%). On ARC Prize's neutral Standard harness the same model scores 62.7%; the foundation notes that saturation of this benchmark is not proof of AGI.</li>
+    <li><strong>ExploitBench: 100.0%</strong> — a perfect score on vulnerability exploit development (Sol 78.5%).</li>
+    <li><strong>Terminal-Bench Science 0.1: 64.6%</strong> — scientific workflows (Sol 22.4%, Claude Fable 5.1 52.6%).</li>
+    <li><strong>Agents' Last Exam: 59.3%</strong> — complex professional tasks (Claude Opus 5 55.5%, Sol 53.6%).</li>
+    <li><strong>OSWorld 2.0: 72.6%</strong> — computer use (Sol 65.7%), reached about 47% faster.</li>
+    <li><strong>Terminal-Bench 4.0: 57.9%</strong> — terminal agents (Sol 37.3%, Claude Fable 5.1 55.8%).</li>
+    <li><strong>GPQA Diamond: 96.0%</strong> — graduate-level science reasoning (Sol 94.6%).</li>
+    <li><strong>Artificial Analysis Intelligence Index v4.1.1: 61.2</strong> — overall index.</li>
+  </ul>
+</div>
+<p style="font-size:.84rem;color:var(--c-muted);">OpenAI evaluated many benchmarks at maximum effort. It reports that at lower cost settings the model still beats Sol's best scores in some cases (GPQA 94.9% vs 94.6%, at roughly 37% lower estimated API cost). Published figures do not guarantee real-world results.</p>
+<p class="source-note">Source: <a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener">OpenAI announcement (GPT-6 Astra)</a> (published 2026-09-03).</p>
+<p style="font-size:.86rem;color:var(--c-muted);">📘 How to read these numbers (the 62.7% on a neutral harness, what a perfect score means, and the over-272K pricing rule) is explained in <a href="/en/glossary/gpt-6-astra-benchmarks/">Glossary: reading GPT-6 Astra's ARC-AGI-3 99.9% and ExploitBench 100%</a>.</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="family-h">
+<h2 class="section-title" id="family-h" style="font-size:1.2rem;">GPT-6 family and how to choose</h2>
+<p class="section-sub">GPT-6 models with a Standard rate on OpenAI's pricing page as of 2026-11-29.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>Input</th><th>Cached input</th><th>Output</th><th>Position</th></tr></thead>
+<tbody>
+<tr><td class="model-name"><a href="/en/timeline/#gpt-6-2-astra-sol">GPT-6.2 Astra</a></td><td class="price">$8.00</td><td class="price">$0.40</td><td class="price">$40.00</td><td><span class="st-cell st-cur">Current</span> flagship (2026-11-17)</td></tr>
+<tr><td class="model-name" style="border-left:3px solid #a78bfa;padding-left:.7rem;">GPT-6 Astra ⬅</td><td class="price">$10.00</td><td class="price">$1.00</td><td class="price">$50.00</td><td><span class="st-cell st-old">Previous</span> flagship (2026-09-03)</td></tr>
+<tr><td class="model-name">GPT-6.2 Sol</td><td class="price">$2.00</td><td class="price">$0.10</td><td class="price">$10.00</td><td><span class="st-cell st-cur">Current</span> general purpose (2026-11-17)</td></tr>
+<tr><td class="model-name"><a href="/en/gpt-6-1-sol/">GPT-6.1 Sol</a></td><td class="price">$2.00</td><td class="price">$0.10</td><td class="price">$10.00</td><td><span class="st-cell st-old">Previous</span> general purpose (2026-09-29)</td></tr>
+</tbody></table></div>
+<p style="font-size:.88rem;margin-top:.75rem;">💡 <strong>How to choose</strong>: start with the general-purpose GPT-6.1 Sol or GPT-6.2 Sol ($2 / $10) and move up to <a href="/en/timeline/#gpt-6-2-astra-sol">GPT-6.2 Astra</a> ($8 / $40) when quality falls short. GPT-6 Astra costs 25% more on both input and output than GPT-6.2 Astra ($10 / $50 vs $8 / $40) and 2.5x more on cached input ($1.00 vs $0.40), so for new builds GPT-6.2 Astra is the like-for-like upgrade.</p>
+<p style="font-size:.88rem;color:var(--c-muted);">📈 <strong>Price history</strong>: GPT-6 Astra has stayed at $10 / $50 since launch on 2026-09-03. Its successor GPT-6.2 Astra launched at $8 / $40 on 2026-11-17, moving the flagship price band one step down.</p>
+<p style="font-size:.84rem;color:var(--c-muted);">GPT-5.6 Sol's promotional pricing ($4.00 / $20.00) runs until 2026-11-30 (note on the <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">official pricing page</a>). For a comparison across providers, see <a href="/en/pricing/">the full pricing table</a>.</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="avail-h">
+<h2 class="section-title" id="avail-h" style="font-size:1.2rem;">Availability and current position</h2>
+<div class="avail-note">📌 <strong>As of 2026-11-29, GPT-6 Astra is the previous-generation flagship.</strong> The current flagship is <a href="/en/timeline/#gpt-6-2-astra-sol">GPT-6.2 Astra</a> ($8 / $40), announced 2026-11-17. GPT-6 Astra remains available through the API, and OpenAI's pricing page lists Standard, Batch, Flex, Fast and Ultrafast rates for it.</div>
+<ul style="font-size:.88rem;line-height:1.85;">
+  <li>Providers listed on the official model page: Amazon Bedrock (<code>openai.gpt-6-astra</code>) and Google Cloud (private preview).</li>
+  <li>The model ID on the pricing page is <code>gpt-6-astra</code>. Our <a href="/en/pricing/">pricing table</a> lists it as previous generation.</li>
+  <li>Its successor GPT-6.2 Astra has the same 1.05M context, costs 20% less per token and 60% less on cached input ($1.00 to $0.40). Use the <a href="/en/calculator/">token calculator</a> to price the difference.</li>
+</ul>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="notes-h">
+<h2 class="section-title" id="notes-h" style="font-size:1.2rem;">Notes (5 points)</h2>
+<div class="tip-box">
+  <ul>
+    <li><strong>Over 272K input re-rates the whole request</strong>: 2x input, 2x cached input and 1.5x output apply to every token, not only the excess.</li>
+    <li><strong>Cache writes and reads are priced differently</strong>: writes at 1.25x input ($12.50 for 30m, $25.00 for 12h), reads at 10% of input ($1.00).</li>
+    <li><strong>Mode can change the bill up to 6x</strong>: Batch and Flex are 50% of Standard, Fast is 2x, Ultrafast is 6x. Flex is no longer added to new models.</li>
+    <li><strong>The figures here are GPT-6 Astra's</strong>. The current flagship GPT-6.2 Astra is $8 / $40 and is priced differently.</li>
+    <li><strong>Benchmarks are published figures</strong>. They do not guarantee real-world experience; this site is informational only.</li>
+  </ul>
+</div>
+<h3 style="font-size:1rem;margin:1.5rem 0 .5rem;">Sources</h3>
+<ul style="font-size:.82rem;color:var(--c-muted);line-height:1.9;">
+  <li>OpenAI: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="nofollow noopener">GPT-6 Astra model page</a> (retrieved 2026-11-29)</li>
+  <li>OpenAI: <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="nofollow noopener">API pricing page</a> (retrieved 2026-11-29)</li>
+  <li>OpenAI: <a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="nofollow noopener">GPT-6 Astra announcement</a> (published 2026-09-03; source of the benchmark figures)</li>
+</ul>
+</section>
+
+<section class="section" style="padding-top:0;">
+<div style="background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-accent);border-radius:var(--r-lg);padding:1.5rem;text-align:center;">
+  <h3 style="font-size:1.1rem;margin-bottom:.75rem;">Estimate your actual cost</h3>
+  <p style="color:var(--c-muted);font-size:.9rem;margin-bottom:1rem;">Price GPT-6 Astra and GPT-6.2 Astra alongside every other model. Just enter your input and output tokens.</p>
+  <a href="/en/calculator/" style="display:inline-block;background:var(--c-accent);color:#fff;font-weight:600;padding:.65rem 1.5rem;border-radius:var(--r-md);">🧮 Open the token calculator →</a>
+  <p style="margin-top:.8rem;font-size:.82rem;color:var(--c-muted);"><a href="/en/pricing/">📊 Full pricing table</a> · <a href="/en/gpt-6-1-sol/">⚡ GPT-6.1 Sol</a> · <a href="/en/gpt-6-1-terra/">GPT-6.1 Terra</a> · <a href="/en/timeline/">🗓️ Release timeline</a> · <a href="/en/timeline/#gpt-6-cyber">🛡️ GPT-6 Cyber (2026-11-05, limited availability)</a></p>
+</div>
+</section>
+
+</div></main>

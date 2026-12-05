@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gemini 4 Argon — 料金（入力$2・出力$10／12月1日から$4・$20）と1Mコンテキスト — LLM Data Hub</title>
-  <meta name="description" content="Google Gemini 4 Argon（gemini-4-argon）の料金・仕様を公式ドキュメントの逐語で整理。入力$2.00・出力$10.00（思考トークン含む）・暗黙キャッシュ$0.10はいずれも2026年11月30日までの導入価格で、12月1日から$4.00／$20.00／$0.20。無料枠なし、コンテキスト1,048,576、同期の最大出力65,536。2026年11月3日更新。">
+  <title>Gemini 4 Argon — 料金（入力$4・出力$20）と1Mコンテキスト — LLM Data Hub</title>
+  <meta name="description" content="Google Gemini 4 Argon（gemini-4-argon）の料金・仕様を公式ドキュメントの逐語で整理。入力$4.00・出力$20.00（思考トークン含む）・キャッシュ$0.20（2026年12月1日からの現行価格）。無料枠なし、コンテキスト1,048,576、最大出力65,536。2026年12月1日更新。">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/gemini-4-argon/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,11 +19,28 @@
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/gemini-4-argon/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/gemini-4-argon/">
-  <meta property="og:title" content="Gemini 4 Argon — 料金（入力$2・出力$10／12月1日から$4・$20）と1Mコンテキスト">
-  <meta property="og:description" content="入力$2.00・出力$10.00（思考トークン含む）・暗黙キャッシュ$0.10は2026年11月30日までの導入価格。12月1日から$4.00／$20.00／$0.20に改定予告。無料枠なし・コンテキスト1,048,576・同期の最大出力65,536（2026年11月3日更新）。">
+  <meta property="og:title" content="Gemini 4 Argon — 料金（入力$4・出力$20）と1Mコンテキスト">
+  <meta property="og:description" content="入力$4.00・出力$20.00（思考トークン含む）・キャッシュ$0.20（2026年12月1日からの現行価格）。無料枠なし・コンテキスト1,048,576・最大出力65,536。2026年12月1日更新。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gemini 4 Argon — 料金（入力$2・出力$10／12月1日から$4・$20）と1Mコンテキスト","datePublished":"2026-10-21","dateModified":"2026-11-03","author":{"@type":"Organization","name":"okamoちゃんねる"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/gemini-4-argon/","inLanguage":"ja","description":"Gemini 4 Argon（gemini-4-argon）の料金・コンテキスト・最大出力・キャッシュ仕様をGoogle公式ドキュメントの逐語で整理。導入価格と2026年12月1日からの予告価格を書き分ける。"}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Gemini 4 Argon — 料金（入力$4・出力$20）と1Mコンテキスト",
+  "datePublished": "2026-10-21",
+  "dateModified": "2026-12-01",
+  "author": {
+    "@type": "Organization",
+    "name": "okamoちゃんねる"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "okamoちゃんねる"
+  },
+  "url": "https://llm.okamomedia.tokyo/gemini-4-argon/",
+  "inLanguage": "ja",
+  "description": "Google Gemini 4 Argon（gemini-4-argon）の料金・仕様。入力$4.00・出力$20.00・キャッシュ$0.20（2026年12月1日からの現行価格）、コンテキスト1,048,576、最大出力65,536。"
+}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://llm.okamomedia.tokyo/"},{"@type":"ListItem","position":2,"name":"料金比較","item":"https://llm.okamomedia.tokyo/pricing/"},{"@type":"ListItem","position":3,"name":"Gemini 4 Argon","item":"https://llm.okamomedia.tokyo/gemini-4-argon/"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
@@ -53,20 +70,20 @@
 <header class="site-header"><div class="header-inner"><a href="/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="メインナビゲーション"><a href="/" class="nav-link">ホーム</a><a href="/pricing/" class="nav-link">料金比較</a><a href="/calculator/" class="nav-link">トークン計算機</a><a href="/timeline/" class="nav-link">リリース年表</a><a href="/china-ai/" class="nav-link">中国AI</a><a href="/multimodal/" class="nav-link">マルチモーダル</a><a href="/mai/" class="nav-link">MS AI (MAI)</a><a href="/glossary/" class="nav-link">用語説明</a></nav></div></header>
 
 <section class="hero-g4"><div class="container">
-  <p class="price-flag">🚀 2026年10月 GA — 入力$2／出力$10は<strong>2026年11月30日までの導入価格</strong>。12月1日から$4／$20</p>
+  <p class="price-flag">🚀 2026年10月 GA — 現行価格は<strong>入力$4.00／出力$20.00</strong>（2026年12月1日から）</p>
   <h1>Gemini <span>4 Argon</span></h1>
-  <p class="lead">Googleのフラッグシップ推論モデル。公式は「複雑なソフトウェアエンジニアリング、深い数学・科学の問題解決、自律的なマルチステップエージェント、最大1Mトークンのlong decode」向けと説明しています。料金は<strong>期間限定の導入価格</strong>で、無料枠はありません。</p>
-  <p class="lead">後継の <strong>Gemini 4 Carbon</strong> は 2026-10-28 に発表されましたが、現時点はサイバー防御担当者の一部と Fairwind Program 経由の<strong>限定提供</strong>で、開発者向けAPIは未提供です（<a href="/timeline/#gemini-4-carbon">年表の該当項目</a>）。</p>
+  <p class="lead">Googleのフラッグシップ推論モデル。公式は「複雑なソフトウェアエンジニアリング、深い数学・科学の問題解決、自律的なマルチステップエージェント、最大1Mトークンのlong decode」向けと説明しています。現行価格は<strong>入力$4.00／出力$20.00</strong>（USD/1Mトークン・思考トークン込み）で、無料枠はありません。</p>
+  <p class="lead">後継の <strong>Gemini 4 Carbon</strong> は 2026-10-28 に発表、<strong>2026-11-10 に一般提供（GA）</strong>となり Gemini API から利用できます（<a href="/pricing/#gh">Gemini 4 Carbon の料金</a> / <a href="/timeline/#gemini-4-carbon">年表の該当項目</a>）。</p>
   <div class="quick-stats">
-    <div class="stat"><div class="val">$2.00</div><div class="lbl">入力 / 1M tokens（〜11/30）</div></div>
-    <div class="stat"><div class="val">$10.00</div><div class="lbl">出力 / 1M tokens（〜11/30）</div></div>
+    <div class="stat"><div class="val">$4.00</div><div class="lbl">入力 / 1M tokens</div></div>
+    <div class="stat"><div class="val">$20.00</div><div class="lbl">出力 / 1M tokens</div></div>
     <div class="stat"><div class="val">1,048,576</div><div class="lbl">コンテキスト（入出力統合）</div></div>
-    <div class="stat"><div class="val">65,536</div><div class="lbl">最大出力（同期・既定）</div></div>
+    <div class="stat"><div class="val">65,536</div><div class="lbl">最大出力（同期）</div></div>
   </div>
 </div></section>
 
 <main><div class="container">
-<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-11-03">2026年11月3日</time><br>出典: <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini Developer API — Pricing</a> · <a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-argon" target="_blank" rel="noopener">モデルページ（gemini-4-argon）</a> · <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Changelog</a>（2026-10-21 に再取得） | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/timeline/">年表</a></div>
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-12-01">2026年12月1日</time><br>出典: <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini Developer API — Pricing</a> · <a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-argon" target="_blank" rel="noopener">モデルページ（gemini-4-argon）</a> · <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Changelog</a>（2026-12-01 に再取得） | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/timeline/">年表</a></div>
 
 <div class="section" style="padding-top:1.25rem;padding-bottom:0;">
   <nav class="toc" aria-label="目次">
@@ -86,7 +103,7 @@
 <h2 class="section-title" id="tl-h" style="font-size:1.2rem;">まず結論 — 押さえるべき6点</h2>
 <div class="context-note" style="border-left-color:var(--c-green);">
   <ul style="margin:0;padding-left:1.1rem;line-height:1.9;">
-    <li><strong>入力$2.00・出力$10.00・キャッシュ$0.10は「導入価格」です。</strong>公式の価格欄は「$2.00 through November 30, 2026. $4.00 starting December 1, 2026.」と期間を明記しています。2026年12月1日からは入力・出力・キャッシュがそろって2倍になります。</li>
+    <li><strong>入力$4.00・出力$20.00・キャッシュ$0.20は現行価格です。</strong>公式の価格欄は「$2.00 through November 30, 2026. $4.00 starting December 1, 2026.」と期間を明記しており、2026年11月30日までは導入価格（$2.00／$10.00／$0.10）でした。表には現行値のみを載せています。</li>
     <li><strong>無料枠はありません。</strong>逐語は「Free Tier: Not available」。</li>
     <li><strong>キャッシュは暗黙キャッシュ（Implicit caching）のみ。</strong>逐語は「Implicit caching only (explicit caching is not supported)」。自分で明示的にキャッシュを作る制御はできません。</li>
     <li><strong>コンテキストは「入出力を合わせて」1,048,576トークン。</strong>逐語は「Context window (unified input and output token limit) 1,048,576」。入力と出力の合計でこの上限に当たります。</li>
@@ -98,20 +115,20 @@
 
 <section class="section" style="padding-top:0;" aria-labelledby="price-h">
 <h2 class="section-title" id="price-h" style="font-size:1.2rem;">料金（USD / 1Mトークン・公式価格ページ）</h2>
-<p class="section-sub">Gemini API の Standard モード。<a href="/pricing/">料金比較</a>の Google セクションと同じ値です。右列は公式が「starting December 1, 2026」と書いている<strong>予告価格</strong>で、まだ適用されていません。</p>
-<div class="table-wrap"><table><thead><tr><th>項目</th><th>〜2026年11月30日</th><th>2026年12月1日〜（予告）</th></tr></thead><tbody>
-<tr><td class="model-name">入力（Input price）</td><td class="price">$2.00</td><td>$4.00</td></tr>
-<tr><td class="model-name">出力（Output price・思考トークン含む）</td><td class="price">$10.00</td><td>$20.00</td></tr>
-<tr><td class="model-name">コンテキストキャッシュ（Context caching）</td><td class="price">$0.10</td><td>$0.20</td></tr>
-<tr><td class="model-name">無料枠（Free Tier）</td><td>なし（Not available）</td><td>なし（Not available）</td></tr>
+<p class="section-sub">Gemini API の Standard モードの現行価格です。<a href="/pricing/">料金比較</a>の Google セクションと同じ値。導入価格（$2.00／$10.00／$0.10）は<strong>2026年11月30日で終了</strong>し、2026年12月1日から下表の単価になっています。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>単価（USD / 1Mトークン）</th></tr></thead><tbody>
+<tr><td class="model-name">入力（Input price）</td><td class="price">$4.00</td></tr>
+<tr><td class="model-name">出力（Output price・思考トークン含む）</td><td class="price">$20.00</td></tr>
+<tr><td class="model-name">コンテキストキャッシュ（Context caching）</td><td class="price">$0.20</td></tr>
+<tr><td class="model-name">無料枠（Free Tier）</td><td>なし（Not available）</td></tr>
 </tbody></table></div>
 <div class="quote">
   <em>“Input price | Not available | $2.00 through November 30, 2026. $4.00 starting December 1, 2026.”</em><br>
   <em>“Output price (including thinking tokens) | Not available | $10.00 through November 30, 2026. $20.00 starting December 1, 2026.”</em><br>
   <em>“Context caching price | Not available | $0.10 through November 30, 2026. $0.20 starting December 1, 2026. Implicit caching only (explicit caching is not supported).”</em>
-  <span class="who">— Gemini Developer API「Pricing」Gemini 4 Argon / Standard（2026-10-21 確認）</span>
+  <span class="who">— Gemini Developer API「Pricing」Gemini 4 Argon / Standard（2026-12-01 確認）</span>
 </div>
-<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">※ 期間限定表現は公式の価格欄に逐語で付いているものだけを載せています。Batch・Priority などの別モード単価、および長文入力の追加料金の有無は、今回 gemini-4-argon について公式価格ページ上で確認できていないため<strong>「未確認」</strong>とします（推測値は載せません）。</p>
+<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">※ 上の引用は公式の原文のまま（期間を明記した表記）。この表の単価は<strong>2026年12月1日からの現行値</strong>です。gemini-4-argon について Batch・Priority など別モードの単価や長文入力の追加料金は公式価格ページ上で確認できていないため<strong>「未確認」</strong>とし、推測値は載せません。</p>
 </section>
 
 <section class="section" style="padding-top:0;" aria-labelledby="spec-h">
@@ -142,19 +159,19 @@
 <section class="section" style="padding-top:0;" aria-labelledby="calc-h">
 <h2 class="section-title" id="calc-h" style="font-size:1.2rem;">コストの目安（当サイトの試算）</h2>
 <p class="section-sub">単価×トークン数で計算した当サイトの試算です（公式の見積もりではありません）。出力単価には思考トークンが含まれるため、thinking を多用すると出力側が増えます。</p>
-<div class="table-wrap"><table><thead><tr><th>使い方</th><th>〜2026年11月30日</th><th>2026年12月1日〜（予告）</th></tr></thead><tbody>
-<tr><td class="model-name">入力1M + 出力0.1M</td><td class="price">$3.00</td><td>$6.00</td></tr>
-<tr><td class="model-name">入力100K + 出力20K</td><td class="price">$0.40</td><td>$0.80</td></tr>
-<tr><td class="model-name">入力1M + 出力1M（long decode 級）</td><td class="price">$12.00</td><td>$24.00</td></tr>
-<tr><td class="model-name">キャッシュ読込1M（暗黙キャッシュ）</td><td class="price">$0.10</td><td>$0.20</td></tr>
+<div class="table-wrap"><table><thead><tr><th>使い方</th><th>試算（USD）</th></tr></thead><tbody>
+<tr><td class="model-name">入力1M + 出力0.1M</td><td class="price">$6.00</td></tr>
+<tr><td class="model-name">入力100K + 出力20K</td><td class="price">$0.80</td></tr>
+<tr><td class="model-name">入力1M + 出力1M（long decode 級）</td><td class="price">$24.00</td></tr>
+<tr><td class="model-name">キャッシュ読込1M（暗黙キャッシュ）</td><td class="price">$0.20</td></tr>
 </tbody></table></div>
-<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">※ 具体的なトークン数での試算は<a href="/calculator/">トークン計算機</a>で行えます。長い文脈を毎回使い回す場合は<a href="/glossary/prompt-cache/">プロンプトキャッシュ</a>の考え方も参照してください。</p>
+<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">自分のトークン数での試算は<a href="/calculator/">トークン計算機</a>、キャッシュ課金の仕組みは<a href="/glossary/prompt-cache/">プロンプトキャッシュ</a>を参照してください。</p>
 </section>
 
 <section class="section" style="padding-top:0;" aria-labelledby="unk-h">
 <h2 class="section-title" id="unk-h" style="font-size:1.2rem;">注意点と未確認事項</h2>
 <ul style="font-size:.88rem;color:var(--c-muted);padding-left:1.3em;line-height:1.9;">
-  <li><strong>12月1日以降の単価は「予告」です。</strong>公式価格欄の「starting December 1, 2026」によるもので、それまでは適用されません。当サイトでは導入価格と予告価格を表で分けて書いています。</li>
+  <li><strong>単価は2026年12月1日からの現行値です。</strong>公式の価格セルは「$2.00 through November 30, 2026. $4.00 starting December 1, 2026.」と期間を明記しており、11月30日までは導入価格でした。旧価格と現行価格を同じ表に並べず、本文は現行値のみで書いています。</li>
   <li><strong>明示キャッシュは使えません。</strong>暗黙キャッシュのみなので、キャッシュの作成・破棄を自分で制御する設計はできません。</li>
   <li><strong>無料枠はありません。</strong>試す場合は有料の API キーが必要です。</li>
   <li><strong>未確認:</strong> Batch / Priority 等の別モード単価、長文入力の追加料金の有無、公式ベンチマーク数値、日単位のリリース日。いずれも公式ページで確認できていないため、当サイトでは数値・日付を作りません。</li>

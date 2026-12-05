@@ -1,7 +1,34 @@
 {
- "updated": "2026-11-21",
+ "updated": "2026-12-03",
  "source": "各プロバイダ公式料金ページでfact確認済み（詳細は /pricing/ の出典欄）",
  "models": [
+  {
+   "name": "Gemini 4 Live Translate",
+   "provider": "google",
+   "label": "Google",
+   "input": 3.5,
+   "output": 21.0,
+   "note": "音声→音声の同時通訳専用。入力$3.50／出力$21.00（25トークン/秒換算で実効約$0.0368/分）",
+   "note_en": "Speech-to-speech translation only. $3.50 input / $21.00 output (25 tokens per second of audio, about $0.0368 per minute)"
+  },
+  {
+   "name": "Gemini 4 Live",
+   "provider": "google",
+   "label": "Google",
+   "input": 0.75,
+   "output": 4.5,
+   "note": "Live API の音声モデル。テキスト入出力は$0.75/$4.50、音声は入力$3.00／出力$12.00（分単位も入力$0.005／出力$0.018）",
+   "note_en": "Live API audio model. Text $0.75/$4.50; audio $3.00 input / $12.00 output (also $0.005 / $0.018 per minute)"
+  },
+  {
+   "name": "Claude Mythos 5.2",
+   "provider": "anthropic",
+   "label": "Anthropic",
+   "input": 8.0,
+   "output": 40.0,
+   "note": "審査済み組織のみ（Cyber Verification Program 等）。Fable 5.2 と同一仕様・同一料金で、キャッシュ読込$0.20／書込$10.00、fast modeは$16/$80",
+   "note_en": "Verified organizations only (e.g. the Cyber Verification Program). Same specs and rates as Fable 5.2; cache read $0.20, cache write $10.00, fast mode $16/$80"
+  },
   {
    "name": "GPT-6 Cyber",
    "provider": "openai",
@@ -19,15 +46,6 @@
    "output": 15.0,
    "note": "100万トークン全体にフラット単価（段階課金なし）。キャッシュ$0.15（暗黙キャッシュのみ・明示キャッシュ非対応）・無料枠なし",
    "note_en": "Flat rate across the full 1M tokens (no tiers). Cache $0.15 (implicit only; explicit caching not supported). No free tier"
-  },
-  {
-   "name": "GPT-6.2 Astra for Law",
-   "provider": "openai",
-   "label": "OpenAI",
-   "input": 8.0,
-   "output": 40.0,
-   "note": "法務向けモデル構成。Trusted Access Program 経由（ChatGPT Enterprise 顧客が申請・API 含む）。キャッシュ入力$0.40・キャッシュ書込 30分$10／12時間$20。プロモ価格は少なくとも2026-12-31まで",
-   "note_en": "Legal configuration. Available via the Trusted Access Program (ChatGPT Enterprise customers can request access, including through the API). Cached input $0.40, cache writes $10 (30m) / $20 (12h). Promotional rates through at least 2026-12-31"
   },
   {
    "name": "GPT-6.2 Sol",
@@ -53,8 +71,8 @@
    "label": "Alibaba",
    "input": 1.5,
    "output": 4.5,
-   "note": "1Mコンテキスト・最大入力991K・出力131K（thinking時262K）。暗黙キャッシュ$0.075、明示キャッシュ作成は5分$1.875／1時間$3.00",
-   "note_en": "1M context, up to 991K input, 131K output (262K when thinking). Implicit cache $0.075; explicit cache writes $1.875 (5 min) / $3.00 (1 hour)"
+   "note": "1Mコンテキスト・最大入力991K・出力128K（thinking時は最大入力983K・出力256K）。暗黙キャッシュ$0.075、明示キャッシュ作成は5分$1.875／1時間$3.00",
+   "note_en": "1M context, up to 991K input, 128K output (983K input / 256K output when thinking). Implicit cache $0.075; explicit cache writes $1.875 (5 min) / $3.00 (1 hour)"
   },
   {
    "name": "Muse Ember",
@@ -87,10 +105,10 @@
    "name": "Gemini 4 Carbon",
    "provider": "google",
    "label": "Google",
-   "input": 2.0,
-   "output": 10.0,
-   "note": "導入価格(〜2026-11-30)・通常$4/$20。キャッシュ$0.10→$0.20（暗黙のみ）。Batch非対応・無料枠なし",
-   "note_en": "Intro pricing (through 2026-11-30) · list $4/$20. Cache $0.10→$0.20 (implicit only). No Batch API, no free tier"
+   "input": 4.0,
+   "output": 20.0,
+   "note": "現行価格（2026-12-01から）。キャッシュ$0.20（暗黙のみ）。Batch API非対応・無料枠なし",
+   "note_en": "Current price from 2026-12-01. Cache $0.20 (implicit only). No Batch API, no free tier"
   },
   {
    "name": "GPT-6.1 Sol",
@@ -206,8 +224,8 @@
    "label": "OpenAI",
    "input": 10.0,
    "output": 50.0,
-   "note": "2026-09-03発表・最上位モデル・cache読込$1.00",
-   "note_en": "Flagship (2026-09-03) · cache read $1.00"
+   "note": "前世代フラッグシップ（2026-09-03発表・現行は GPT-6.2 Astra $8/$40）・Standard 入力$10/キャッシュ入力$1/出力$50・272K超は入力$20/出力$75",
+   "note_en": "Previous-generation flagship (released 2026-09-03; current flagship is GPT-6.2 Astra at $8/$40) · Standard $10 in / $1.00 cached / $50 out per 1M tokens; above 272K input $20 in / $75 out"
   },
   {
    "name": "GPT-6 Sol",
@@ -231,10 +249,10 @@
    "name": "GPT-5.6 Sol",
    "provider": "openai",
    "label": "OpenAI",
-   "input": 4.0,
-   "output": 20.0,
-   "note": "旧版（2026-09-22にGPT-6 Solへ後継）・cache読込$0.20",
-   "note_en": "Legacy — superseded by GPT-6 Sol on 2026-09-22 · cache read $0.20"
+   "input": 5.0,
+   "output": 30.0,
+   "note": "旧版（2026-09-22にGPT-6 Solへ後継）。プロモ価格$4/$20は2026-11-30で終了し、通常価格は入力$5.00 / 出力$30.00。キャッシュ入力$0.50・キャッシュ書込$6.25（公式モデルページで2026-12-03確認）。272K超は入力2倍/出力1.5倍。Batch/Flex/Fastの単価は現行表に行が無く未確認",
+   "note_en": "Legacy (superseded by GPT-6 Sol on 2026-09-22). The $4/$20 promo ended on 2026-11-30; list price is $5.00 input / $30.00 output. Cached input $0.50, cache writes $6.25 (verified on the model docs page 2026-12-03). Above 272K input: 2x input / 1.5x output. Batch/Flex/Fast rates unconfirmed (no row in the current table)"
   },
   {
    "name": "GPT-5.6 Terra",
@@ -294,10 +312,10 @@
    "name": "Gemini 4 Argon",
    "provider": "google",
    "label": "Google",
-   "input": 2.0,
-   "output": 10.0,
-   "note": "導入価格(〜2026-11-30)・通常$4/$20。キャッシュ$0.10→$0.20。無料枠なし",
-   "note_en": "Intro pricing (through 2026-11-30) · list $4/$20. Cache $0.10→$0.20. No free tier"
+   "input": 4.0,
+   "output": 20.0,
+   "note": "現行価格（2026-12-01から）。キャッシュ入力$0.20（暗黙キャッシュのみ）。無料枠なし",
+   "note_en": "Current price from 2026-12-01. Cached input $0.20 (implicit caching only). No free tier"
   },
   {
    "name": "Gemini 3.8 Flash",
@@ -341,8 +359,8 @@
    "label": "Google",
    "input": 0.3,
    "output": 2.5,
-   "note": "2026年7月GA",
-   "note_en": "GA July 2026"
+   "note": "2026年7月21日GA。音声入力も$0.30（同単価）",
+   "note_en": "GA July 21, 2026. Audio input at the same $0.30 rate"
   },
   {
    "name": "Gemini 3.1 Pro Preview",
@@ -386,8 +404,8 @@
    "label": "Google",
    "input": 0.3,
    "output": 2.5,
-   "note": "",
-   "note_en": ""
+   "note": "配布元は Gemini API（ai.google.dev の従量課金）。2026-12-01 以降、API リクエストは 3.5 Flash-Lite へ自動ルーティングされ、3.5 Flash-Lite の単価で課金される",
+   "note_en": "Priced on the Gemini API (ai.google.dev pay-as-you-go). Since 2026-12-01, API requests auto-route to 3.5 Flash-Lite and are billed at 3.5 Flash-Lite rates"
   },
   {
    "name": "Gemini 2.5 Flash-Lite",
@@ -395,8 +413,8 @@
    "label": "Google",
    "input": 0.1,
    "output": 0.4,
-   "note": "",
-   "note_en": ""
+   "note": "Gemini API（ai.google.dev の従量課金）では廃止日の告知なし。Gemini Enterprise Agent Platform では 2026-10-20 に廃止済み",
+   "note_en": "On the Gemini API (ai.google.dev pay-as-you-go) no shutdown date is announced. Retired on the Gemini Enterprise Agent Platform on 2026-10-20"
   },
   {
    "name": "DeepSeek V4.1 Flash",
@@ -533,5 +551,9 @@
    "note": "2026-10-12公開（muse-wonder-1.0）。キャッシュ入力 $0.20、1Mコンテキスト、長文プレミアムなし。Contributor モードの提供なし",
    "note_en": "Released 2026-10-12 (muse-wonder-1.0). $0.20 cache input, 1M context, no long-context surcharge, no Contributor mode"
   }
- ]
+ ],
+ "fx": {
+  "usd_jpy": 155,
+  "source": "facts.fx（サイト全体で固定）"
+ }
 }

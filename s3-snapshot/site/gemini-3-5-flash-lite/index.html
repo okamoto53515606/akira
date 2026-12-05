@@ -1,0 +1,229 @@
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini 3.5 Flash-Lite — 入力$0.30／出力$2.50・1Mコンテキストの高スループットモデル【料金・仕様・比較】 — LLM Data Hub</title>
+  <meta name="description" content="Google Gemini 3.5 Flash-Liteの料金（入力$0.30／出力$2.50・2026年7月21日GA）と仕様（1,048,576コンテキスト・65,536出力・テキスト/画像/動画/音声/PDF入力）、Gemini 3.1 Flash-Liteとの違い、Gemini 3.8 Flashとの比較、2026-12-01のGemini 2.5 Flash自動移行を一次情報ベースで解説。">
+  <link rel="canonical" href="https://llm.okamomedia.tokyo/gemini-3-5-flash-lite/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-gemini-3-5-flash-lite.png?v=20261205">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gemini 3.5 Flash-Lite の料金（入力$0.30／出力$2.50）・仕様・前世代との比較のまとめ">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-gemini-3-5-flash-lite.png?v=20261205">
+  <meta name="twitter:image:alt" content="Gemini 3.5 Flash-Lite の料金（入力$0.30／出力$2.50）・仕様・前世代との比較のまとめ">
+  <link rel="alternate" hreflang="ja" href="https://llm.okamomedia.tokyo/gemini-3-5-flash-lite/">
+  <link rel="alternate" hreflang="en" href="https://llm.okamomedia.tokyo/en/gemini-3-5-flash-lite/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/gemini-3-5-flash-lite/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.okamomedia.tokyo/gemini-3-5-flash-lite/">
+  <meta property="og:title" content="Gemini 3.5 Flash-Lite — 入力$0.30／出力$2.50・1Mコンテキストの高スループットモデル">
+  <meta property="og:description" content="Google Gemini 3.5 Flash-Liteの料金（$0.30/$2.50）・仕様・3.1 Flash-Liteとの違いを一次情報ベースで解説。">
+  <meta property="og:site_name" content="LLM Data Hub">
+  <meta property="og:updated_time" content="2026-11-29T00:00:00+09:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gemini 3.5 Flash-Lite — 入力$0.30／出力$2.50・1Mコンテキストの高スループットモデル【料金・仕様・比較】","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/gemini-3-5-flash-lite/","inLanguage":"ja"}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .hero-flashlite{background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f1117 100%);border-bottom:1px solid var(--c-border);padding:3rem 1rem 2.5rem;text-align:center}.hero-flashlite .price-flag{display:inline-block;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.3);color:var(--c-blue);font-size:.82rem;font-weight:700;padding:.3rem .8rem;border-radius:100px;margin-bottom:1rem}.hero-flashlite h1{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:.75rem}.hero-flashlite h1 span{color:var(--c-blue)}.hero-flashlite .lead{font-size:1.05rem;color:var(--c-muted);max-width:640px;margin:0 auto 1.5rem}.hero-flashlite .quick-stats{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}.hero-flashlite .stat{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);padding:.75rem 1.25rem;text-align:center}.hero-flashlite .stat .val{font-family:var(--font-mono);font-size:1.25rem;font-weight:700;color:var(--c-blue)}.hero-flashlite .stat .lbl{font-size:.75rem;color:var(--c-muted);margin-top:.15rem}
+    .compare-table th:first-child{width:200px}.compare-table td{text-align:center}.compare-table td:first-child{text-align:left;font-weight:600}.compare-table .winner{color:var(--c-green);font-weight:700}.compare-table .tie{color:var(--c-yellow)}
+    .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-bottom:1.5rem}.spec-item{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);padding:.9rem 1rem}.spec-item .spec-label{font-size:.75rem;color:var(--c-muted);font-weight:600;margin-bottom:.25rem}.spec-item .spec-value{font-family:var(--font-mono);font-size:1rem;font-weight:700}
+    .use-case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:1.5rem}.use-case-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);padding:1rem}.use-case-card .icon{font-size:1.5rem;margin-bottom:.5rem}.use-case-card h4{font-size:.92rem;font-weight:700;margin-bottom:.35rem}.use-case-card p{font-size:.82rem;color:var(--c-muted);line-height:1.5}
+    .thinking-note{background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-blue);border-radius:var(--r-md);padding:.8rem 1rem;margin:1rem 0;font-size:.84rem;color:var(--c-muted)}
+    @media(max-width:640px){.hero-flashlite .quick-stats{flex-direction:column;gap:.5rem}}
+  </style>
+</head>
+<body><header class="site-header"><div class="header-inner"><a href="/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="メインナビゲーション"><a href="/" class="nav-link">ホーム</a><a href="/pricing/" class="nav-link">料金比較</a><a href="/calculator/" class="nav-link">トークン計算機</a><a href="/timeline/" class="nav-link">リリース年表</a><a href="/china-ai/" class="nav-link">中国AI</a><a href="/multimodal/" class="nav-link">マルチモーダル</a><a href="/mai/" class="nav-link">MS AI (MAI)</a><a href="/glossary/" class="nav-link">用語説明</a></nav></div></header>
+<section class="hero-flashlite"><div class="container">
+  <p class="price-flag">⚡ Flash-Lite系の最新 — 入力 $0.30 / 出力 $2.50（USD / 1Mトークン）</p>
+  <h1>Gemini 3.5 <span>Flash-Lite</span></h1>
+  <p class="lead">2026年7月21日に一般提供（GA）された低遅延・低コストのマルチモーダルモデル。1,048,576トークンの入力と65,536トークンの出力、テキスト・画像・動画・音声・PDF入力に対応し、サブエージェントや文書パースなど「大量に回す処理」向けに作られています。<b>Gemini API では 2026-12-01 から、<code>gemini-2.5-flash</code> 宛のAPIリクエストが本モデルへ自動ルーティング</b>されます（Gemini Enterprise Agent Platform では 2.5 系は 2026-10-20 で終了済み）。</p>
+  <p style="margin:.7rem 0 0;"><span style="display:inline-block;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);color:var(--c-green);font-size:.78rem;font-weight:700;padding:.2rem .7rem;border-radius:100px;">状態: GA（Stable・<code>gemini-3.5-flash-lite</code>）／Flash-Lite系の最新</span></p>
+  <div class="quick-stats">
+    <div class="stat"><div class="val">$0.30</div><div class="lbl">入力 / 1M tokens</div></div>
+    <div class="stat"><div class="val">$2.50</div><div class="lbl">出力 / 1M tokens</div></div>
+    <div class="stat"><div class="val">1,048,576</div><div class="lbl">コンテキストウィンドウ</div></div>
+    <div class="stat"><div class="val">65,536</div><div class="lbl">最大出力トークン</div></div>
+  </div>
+</div></section>
+
+<main><div class="container">
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-11-29">2026年11月29日</time> | 出典: <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google AI 料金ページ</a> · <a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite" target="_blank" rel="noopener">Gemini 3.5 Flash-Lite モデルページ</a> · <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">リリースノート</a> | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a></div>
+
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-gemini-3-5-flash-lite.png?v=20261205" alt="Gemini 3.5 Flash-Lite の料金・仕様・前世代との関係を1枚にまとめた図" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"><figcaption style="font-size:.8rem;color:var(--c-muted);text-align:center;margin-top:.6rem;">Gemini 3.5 Flash-Lite の要点（単価・仕様・3.1 Flash-Liteとの関係）。</figcaption></figure>
+
+<div class="section" style="padding-top:1.25rem;padding-bottom:0;">
+<nav class="toc" aria-label="目次">
+  <strong>目次</strong>
+  <ol>
+    <li><a href="#pricing-h">料金（公式・2026-11-29確認）</a></li>
+    <li><a href="#spec-h">モデル仕様</a></li>
+    <li><a href="#position-h">位置づけ — 3.1 Flash-Liteの後継、ただし単価は上がった</a></li>
+    <li><a href="#compare-h">同じGoogle内での比較（3.1 Flash-Lite / 3.8 Flash / 2.5 Flash）</a></li>
+    <li><a href="#migration-h">Gemini API の Gemini 2.5 Flash からの自動移行（2026-12-01） — 何が変わるか</a></li>
+    <li><a href="#platform-h">配布元（platform）ごとの違い — 同じモデル名でも終了日が違う</a></li>
+    <li><a href="#usecase-h">こんな用途に最適</a></li>
+    <li><a href="#choice-h">Gemini シリーズの選び方（2026年11月）</a></li>
+    <li><a href="#sources-h">出典</a></li>
+  </ol>
+</nav>
+</div>
+
+<section class="section" style="padding-top:0;" aria-labelledby="pricing-h">
+<h2 class="section-title" id="pricing-h" style="font-size:1.2rem;">料金（公式・2026-11-29確認）</h2>
+<p class="section-sub">USD / 100万トークン、Standard（通常）料金。Batch・Flex・Priority の単価は公式ページのタブ切り替えでしか取得できなかったため、本ページでは Standard のみを掲載します。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>料金</th><th>備考</th></tr></thead><tbody>
+<tr><td class="model-name">入力</td><td class="price">$0.30</td><td>テキスト・画像・動画・音声が<b>同一単価</b>（PDFも入力可。単価表の明記はテキスト/画像/動画/音声）</td></tr>
+<tr><td class="model-name">出力</td><td class="price">$2.50</td><td>思考（thinking）トークンを含む</td></tr>
+<tr><td class="model-name">キャッシュ入力</td><td class="price">$0.03</td><td>別途、キャッシュ保存料 $1.00 / 1Mトークン / 時間</td></tr>
+<tr><td class="model-name">無料枠</td><td class="price">入力・出力とも無料</td><td>キャッシュは無料枠では利用不可。無料枠の入力は製品改善に利用される（有料枠は「No」）</td></tr>
+<tr><td class="model-name">Google検索グラウンディング</td><td class="price">月5,000リクエストまで無料</td><td>Gemini 3以降の全モデルで共有。超過後は $14 / 1,000リクエスト（1日1,500リクエスト上限）</td></tr>
+</tbody></table></div>
+<div class="thinking-note">💡 <b>音声入力が入力単価に含まれる</b>のが前世代との実務的な違いです。Gemini 3.1 Flash-Lite は音声だけ $0.50 / 1Mトークンでしたが、3.5 Flash-Lite は音声も $0.30。音声が多いワークロードでは、テキスト単価が上がっても入力側の実費は下がります（総額は出力トークン量にも左右されます）。</div>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="spec-h">
+<h2 class="section-title" id="spec-h" style="font-size:1.2rem;">モデル仕様</h2>
+<div class="spec-grid">
+  <div class="spec-item"><div class="spec-label">モデルID</div><div class="spec-value">gemini-3.5-flash-lite</div></div>
+  <div class="spec-item"><div class="spec-label">提供段階</div><div class="spec-value">GA（Stable）</div></div>
+  <div class="spec-item"><div class="spec-label">入力</div><div class="spec-value">テキスト / 画像 / 動画 / 音声 / PDF</div></div>
+  <div class="spec-item"><div class="spec-label">出力</div><div class="spec-value">テキスト</div></div>
+  <div class="spec-item"><div class="spec-label">入力トークン上限</div><div class="spec-value">1,048,576</div></div>
+  <div class="spec-item"><div class="spec-label">出力トークン上限</div><div class="spec-value">65,536</div></div>
+  <div class="spec-item"><div class="spec-label">コンテキストキャッシュ</div><div class="spec-value">対応</div></div>
+  <div class="spec-item"><div class="spec-label">思考（Thinking）</div><div class="spec-value">対応</div></div>
+  <div class="spec-item"><div class="spec-label">消費オプション</div><div class="spec-value">Standard / Batch / Flex / Priority</div></div>
+  <div class="spec-item"><div class="spec-label">非対応</div><div class="spec-value">音声生成・画像生成・Live API</div></div>
+</div>
+<p style="font-size:.9rem;color:var(--c-muted);">対応ツール: 関数呼び出し・コード実行・Computer use・構造化出力・URLコンテキスト・File Search・Google検索／Googleマップのグラウンディング。公式モデルページの説明は「Gemini 3.5 Flash-Lite is a low-latency, cost-effective multimodal model optimized for high-throughput, low-cost execution for subagent tasks and document parsing.（低遅延・低コストのマルチモーダルモデル。サブエージェントのタスクと文書パースに向けて、高スループット・低コストの実行に最適化）」。</p>
+<p class="source-note">出典: <a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite" target="_blank" rel="noopener">Gemini 3.5 Flash-Lite モデルページ</a>（2026-11-29取得）</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="position-h">
+<h2 class="section-title" id="position-h" style="font-size:1.2rem;">位置づけ — 3.1 Flash-Liteの後継、ただし単価は上がった</h2>
+<p class="section-sub">Gemini 3.1 Flash-Lite（2026年5月）の後継が3.5 Flash-Lite（2026年7月21日）。ただし<b>「新しくなって安くなった」わけではありません</b>。単価は上がり、代わりに音声入力の扱いとツール対応が改善しています。</p>
+<div class="table-wrap"><table class="compare-table"><thead><tr><th>項目</th><th>Gemini 3.1 Flash-Lite</th><th>Gemini 3.5 Flash-Lite</th></tr></thead><tbody>
+<tr><td>GA</td><td>2026年5月</td><td>2026年7月21日</td></tr>
+<tr><td>入力（テキスト・画像・動画）</td><td>$0.25</td><td>$0.30</td></tr>
+<tr><td>入力（音声）</td><td>$0.50</td><td><span class="winner">$0.30</span></td></tr>
+<tr><td>出力</td><td><span class="winner">$1.50</span></td><td>$2.50</td></tr>
+<tr><td>キャッシュ入力</td><td><span class="winner">$0.025</span></td><td>$0.03</td></tr>
+<tr><td>コンテキスト / 出力上限</td><td>1,048,576 / 65,536</td><td>1,048,576 / 65,536</td></tr>
+<tr><td>Computer use</td><td>—</td><td>対応</td></tr>
+<tr><td>世代</td><td>旧版（後継: 3.5 Flash-Lite）</td><td>Flash-Lite系の最新</td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;">数字で見ると、<b>出力単価は $1.50 → $2.50（+67%）</b>、テキスト入力は $0.25 → $0.30（+20%）。一方で<b>音声入力は $0.50 → $0.30（−40%）</b>で、しかも音声が入力単価に統合されました。つまり「テキスト中心の処理をとにかく安く」なら <a href="/gemini-3-1-flash-lite/">Gemini 3.1 Flash-Lite</a>、「音声・PDFを大量に食わせる」「Computer use を使う」なら 3.5 Flash-Lite が有利です。</p>
+<p style="font-size:.82rem;color:var(--c-muted);">※ 3.1 Flash-Lite の仕様・単価は当サイトの<a href="/gemini-3-1-flash-lite/">詳細ページ</a>（2026-11-28確認）に基づきます。</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="compare-h">
+<h2 class="section-title" id="compare-h" style="font-size:1.2rem;">同じGoogle内での比較（3.1 Flash-Lite / 3.8 Flash / 2.5 Flash）</h2>
+<p class="section-sub">USD / 1Mトークン、Standard料金。すべて2026-11-29に公式料金ページで確認。</p>
+<div class="table-wrap"><table><thead><tr><th>モデル</th><th>入力</th><th>出力</th><th>キャッシュ入力</th><th>状態と使いどころ</th></tr></thead><tbody>
+<tr><td class="model-name" style="border-left:3px solid var(--c-blue);padding-left:.7rem;">Gemini 3.5 Flash-Lite ⬅</td><td class="price">$0.30</td><td class="price">$2.50</td><td class="price">$0.03</td><td>GA。サブエージェント・文書パース・大量処理。音声も同単価</td></tr>
+<tr><td class="model-name"><a href="/gemini-3-1-flash-lite/">Gemini 3.1 Flash-Lite</a></td><td class="price">$0.25</td><td class="price">$1.50</td><td class="price">$0.025</td><td>旧版。テキスト中心なら今も最安</td></tr>
+<tr><td class="model-name"><a href="/gemini-3-8-flash/">Gemini 3.8 Flash</a></td><td class="price">$0.75</td><td class="price">$3.75</td><td class="price">$0.075</td><td>現行Flash。導入価格は2026-12-31まで。2027-01-01から入力$1.50・出力$7.50・キャッシュ$0.15</td></tr>
+<tr><td class="model-name">Gemini 2.5 Flash</td><td class="price">$0.30</td><td class="price">$2.50</td><td class="price">$0.03</td><td>旧版。テキストは3.5 Flash-Lite と同単価だが、音声入力は$1.00・音声キャッシュは$0.10。Gemini API では 2026-12-01 から 3.5 Flash-Lite へ自動ルーティング</td></tr>
+</tbody></table></div>
+<p style="font-size:.84rem;color:var(--c-muted);margin-top:.5rem;">💡 3.5 Flash-Lite は 3.8 Flash の<b>入力1/5・出力1/3</b>（導入価格比）。複雑な推論や長時間のエージェント作業は 3.8 Flash、定型処理を大量に回す層は 3.5 Flash-Lite という二段構えが公式の想定に沿います。</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="migration-h">
+<h2 class="section-title" id="migration-h" style="font-size:1.2rem;">Gemini API の Gemini 2.5 Flash からの自動移行（2026-12-01） — 何が変わるか</h2>
+<p>公式料金ページの Gemini 2.5 Flash の欄には、次の一文が入っています（逐語）。</p>
+<div class="tip-box" style="border-left-color:var(--c-blue);"><p style="font-family:var(--font-mono);font-size:.84rem;line-height:1.6;">“Effective December 1, 2026, all API requests to <code>gemini-2.5-flash</code> will automatically route to Gemini 3.5 Flash-Lite (<code>gemini-3.5-flash-lite</code>) and be billed at Gemini 3.5 Flash-Lite rates.”</p></div>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>Gemini 2.5 Flash</th><th>移行後（3.5 Flash-Lite）</th><th>影響</th></tr></thead><tbody>
+<tr><td class="model-name">テキスト入力</td><td class="price">$0.30</td><td class="price">$0.30</td><td>据え置き</td></tr>
+<tr><td class="model-name">音声入力</td><td class="price">$1.00</td><td class="price">$0.30</td><td><span class="winner">70%減</span></td></tr>
+<tr><td class="model-name">出力</td><td class="price">$2.50</td><td class="price">$2.50</td><td>据え置き</td></tr>
+<tr><td class="model-name">キャッシュ入力（音声）</td><td class="price">$0.10</td><td class="price">$0.03</td><td><span class="winner">70%減</span></td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;">単価ベースでは値上がりする項目はありません（テキストは据え置き、音声と音声キャッシュは減）。ただし<b>モデルそのものが変わる</b>ため、次の2点は事前に確認してください。</p>
+<ul style="font-size:.9rem;color:var(--c-muted);line-height:1.8;">
+  <li><b>出力の癖とトークン効率</b>: 同じプロンプトでも出力長が変わります。出力単価が同じでも、出力トークンが増えれば実費は増えます。</li>
+  <li><b>サンプリングパラメータ</b>: <code>temperature</code>・<code>top_p</code>・<code>top_k</code> は 2026-07-21 のリリースノートで非推奨（deprecated）と告知されています。既存コードで明示している場合は見直しが必要です。</li>
+</ul>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="platform-h">
+<h2 class="section-title" id="platform-h" style="font-size:1.2rem;">配布元（platform）ごとの違い — 同じモデル名でも終了日が違う</h2>
+<p>Gemini は配布元が2系統あり、<b>同じモデル名でも提供状況と終了日が違います</b>。系統名を書かずに「12/1 に 2.5 Flash が終わる」とだけ書くと、Gemini Enterprise Agent Platform では既に 2026-10-20 で終わっている事実と衝突します。下表は各社公式ページの逐語で裏取りした現在の扱いです（取得 2026-11-29）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>配布元</th><th>Gemini 2.5 Flash</th><th>Gemini 2.5 Flash-Lite</th><th>Gemini 3.5 Flash-Lite</th></tr></thead>
+<tbody>
+<tr><td class="model-name">Gemini API<br><span style="font-size:.78rem;color:var(--c-muted);font-weight:400;">ai.google.dev（Google AI Studio）</span></td>
+<td>2026-12-01 以降、<code>gemini-2.5-flash</code> 宛のリクエストは <code>gemini-3.5-flash-lite</code> へ自動ルーティング（3.5 Flash-Lite の単価で課金）。AI Studio では選択不可</td>
+<td>廃止日の告知なし（現行）</td>
+<td>廃止日の告知なし（現行）。2.5 Flash の自動ルーティング先</td></tr>
+<tr><td class="model-name">Gemini Enterprise Agent Platform<br><span style="font-size:.78rem;color:var(--c-muted);font-weight:400;">docs.cloud.google.com</span></td>
+<td>2026-10-20 に廃止済み（後継は 3.8 Flash または 3.5 Flash-Lite）。Gemini API の 2026-12-01 より先に終わっている</td>
+<td>2026-10-20 に廃止済み（後継は 3.8 Flash、3.5 Flash-Lite、Gemma 4）。この系統では既に利用不可</td>
+<td>提供中。廃止日は「2027-07-21 以降」</td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem;">読み方: <b>12/1 は Gemini API の話</b>です。Gemini Enterprise Agent Platform では 2.5 系が 2026-10-20 で先に終わっており、12/1 を待つ必要はありません。逆に Gemini API では 2.5 Flash-Lite にも 3.5 Flash-Lite にも廃止告知が出ていません。3.5 Flash-Lite はどちらの系統でも現行ですが、終了予定が公表されているのは Gemini Enterprise Agent Platform 側（2027-07-21 以降）だけです。なお表の「告知なし」は、Gemini API の廃止リストに該当する行が無いことを指します（提供の継続を約束するものではありません）。Enterprise 側の日付はライフサイクル表、Gemini API 側は廃止告知ページが出典です。</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="usecase-h">
+<h2 class="section-title" id="usecase-h" style="font-size:1.2rem;">こんな用途に最適</h2>
+<div class="use-case-grid">
+  <div class="use-case-card"><div class="icon">🧩</div><h4>サブエージェント・ルーティング</h4><p>公式が「subagent option」と明記。上位モデル（Gemini 4系・3.8 Flash）の配下で、下調べ・分類・要約を大量に回す層に向きます。</p></div>
+  <div class="use-case-card"><div class="icon">📄</div><h4>文書パース（PDF・画像）</h4><p>公式が「document parsing」を用途として挙げています。1Mコンテキストなので長い契約書やマニュアルを分割せずに渡せます。</p></div>
+  <div class="use-case-card"><div class="icon">🎧</div><h4>音声の文字起こし・要約</h4><p>音声入力が $0.30 でテキストと同単価。2.5 Flash（音声 $1.00）からの移行で入力コストの差が最も大きい領域です。出力（文字起こし結果）は $2.50 / 1Mトークンで別課金です。</p></div>
+  <div class="use-case-card"><div class="icon">🗂️</div><h4>大量の分類・抽出</h4><p>構造化出力（JSON）に対応。問い合わせの一次分類、レビューのタグ付けなど、件数で費用が決まる処理向け。</p></div>
+  <div class="use-case-card"><div class="icon">⚡</div><h4>スループット優先のバッチ</h4><p>Batch・Flex・Priority の3つの消費オプションに対応。夜間バッチはBatch、遅延に敏感な処理はPriorityと使い分けられます。</p></div>
+  <div class="use-case-card"><div class="icon">🧪</div><h4>コスト上限が厳しい試作</h4><p>無料枠（入力・出力とも無料）で検証を始められます。ただし無料枠の入力は製品改善に利用されるため、機密データは有料枠で扱ってください。</p></div>
+</div>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="choice-h">
+<h2 class="section-title" id="choice-h" style="font-size:1.2rem;">Gemini シリーズの選び方（2026年11月）</h2>
+<p class="section-sub">2026-11-29時点の公式料金ページの並びに基づく。USD / 1Mトークン、Standard料金。</p>
+<div class="table-wrap"><table><thead><tr><th>モデル</th><th>入力</th><th>出力</th><th>状態</th><th>選ぶべき場面</th></tr></thead><tbody>
+<tr><td class="model-name">Gemini 4 Argon / 4 Carbon</td><td class="price">$2.00</td><td class="price">$10.00</td><td>現行（最上位・最新世代）</td><td>最難関の推論・長時間のエージェント作業。2026-11-30まで。12-01から$4.00 / $20.00</td></tr>
+<tr><td class="model-name"><a href="/gemini-3-8-flash/">Gemini 3.8 Flash</a></td><td class="price">$0.75</td><td class="price">$3.75</td><td>現行（最新Flash）</td><td>速度と品質のバランス。2026-12-31まで、2027-01-01から$1.50 / $7.50</td></tr>
+<tr><td class="model-name" style="border-left:3px solid var(--c-blue);padding-left:.7rem;">Gemini 3.5 Flash-Lite ⬅</td><td class="price">$0.30</td><td class="price">$2.50</td><td>GA（Flash-Lite系の最新）</td><td>音声・PDFを含む大量処理、サブエージェント、Computer use。Gemini API で 2026-12-01 から 2.5 Flash の受け皿</td></tr>
+<tr><td class="model-name"><a href="/gemini-3-1-flash-lite/">Gemini 3.1 Flash-Lite</a></td><td class="price">$0.25</td><td class="price">$1.50</td><td>旧版（後継: 3.5 Flash-Lite）</td><td>テキスト中心で単価を最優先。品質要件が緩いバッチ系</td></tr>
+<tr><td class="model-name">Gemini 3.1 Pro Preview</td><td class="price">$2.00</td><td class="price">$12.00</td><td>プレビュー</td><td>200kトークン超の長文処理。新規ならGemini 4系を検討</td></tr>
+</tbody></table></div>
+<p style="font-size:.84rem;color:var(--c-muted);margin-top:.5rem;">💡 基本戦略: 大量処理は 3.5 Flash-Lite、テキストだけでよく単価を詰めるなら 3.1 Flash-Lite、品質が要る本番は 3.8 Flash、最難関は Gemini 4系へエスカレーション。<a href="/pricing/">料金比較の状態列</a>では Flash系が3.8まで進んでいる関係で3.5世代を「旧版」と表示していますが、Flash-Lite系の中では3.5が最新です。</p>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="sources-h">
+<h2 class="section-title" id="sources-h" style="font-size:1.2rem;">出典</h2>
+<ul style="font-size:.86rem;color:var(--c-muted);line-height:1.9;">
+  <li><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Google AI — Gemini Developer API 料金ページ</a>（2026-11-29取得）: 3.5 Flash-Lite の入力$0.30・出力$2.50・キャッシュ$0.03・保存$1.00/1Mトークン/時間、2.5 Flash の自動ルーティング記述、3.8 Flash・3.1 Flash-Lite の単価</li>
+  <li><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite" target="_blank" rel="noopener">Gemini 3.5 Flash-Lite モデルページ</a>（2026-11-29取得）: モデルID・入出力モダリティ・トークン上限・対応ツール・消費オプション</li>
+  <li><a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Gemini API リリースノート</a>（2026-11-29取得）: 2026年7月21日「Gemini 3.6 Flash and Gemini 3.5 Flash-Lite generally available (GA)」、同日のサンプリングパラメータ非推奨化</li>
+  <li><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite" target="_blank" rel="noopener">Gemini 3.1 Flash-Lite モデルページ</a>（当サイト<a href="/gemini-3-1-flash-lite/">詳細ページ</a>で2026-11-28確認）</li>
+
+  <li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions?hl=ja" target="_blank" rel="noopener">Gemini Enterprise Agent Platform — モデルのバージョンとライフサイクル</a>（2026-11-29取得）: 2.5 Flash・2.5 Flash-Lite の廃止日 2026 年 10 月 20 日、3.5 Flash-Lite の廃止日「2027 年 7 月 21 日以降」</li></ul>
+</section>
+
+<section class="section" style="padding-top:0;">
+<div style="background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-accent);border-radius:var(--r-lg);padding:1.5rem;text-align:center;">
+  <h3 style="font-size:1.1rem;margin-bottom:.75rem;">実際のコストを試算する</h3>
+  <p style="color:var(--c-muted);font-size:.9rem;margin-bottom:1rem;">Gemini 3.5 Flash-Liteを含む全モデルのトークンコストを一括計算。入力・出力トークン数を入れるだけ。</p>
+  <a href="/calculator/" style="display:inline-block;background:var(--c-accent);color:#fff;font-weight:600;padding:.65rem 1.5rem;border-radius:var(--r-md);">🧮 トークン計算機で試算する →</a>
+  <p style="margin-top:.8rem;font-size:.82rem;color:var(--c-muted);"><a href="/pricing/">📊 全モデル料金比較</a> · <a href="/gemini-3-1-flash-lite/">⚡ Gemini 3.1 Flash-Lite</a> · <a href="/gemini-3-8-flash/">🚀 Gemini 3.8 Flash</a> · <a href="/timeline/">📅 リリース年表</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">🔗 Google公式料金ページ</a></p>
+</div>
+</section>
+
+<div class="tip-box" style="border-left-color:var(--c-red);margin-bottom:2rem;">
+  <h3>⚠️ 免責事項</h3>
+  <ul>
+    <li>料金・仕様はGoogle AI公式ページ（ai.google.dev）を2026-11-29に確認したものです。予告なく変動します。契約前に必ず公式ページをご確認ください。</li>
+    <li>Batch・Flex・Priority の単価は本日時点で取得できていないため掲載していません（Standardのみ）。</li>
+    <li>Gemini API の 2.5 Flash 自動ルーティングは公式の予告であり、実施時期・挙動は変更される可能性があります。Gemini Enterprise Agent Platform の 2026-10-20 は予告ではなく実施済みの日付です。</li>
+    <li>本サイトは情報提供目的であり、特定プロバイダーの推薦・代理ではありません。</li>
+  </ul>
+</div>
+
+</div></main>
+
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong><img src="/logo.svg" class="footer-logo" alt="" width="16" height="16" aria-hidden="true"> LLM Data Hub</strong><p>運営: okamoちゃんねる</p><p><a href="/">ホーム</a> · <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/timeline/">年表</a> · <a href="/gpt-5-6-luna/">GPT-5.6 Luna</a></p></div><p class="footer-disclaimer">⚠️ 料金・仕様は予告なく変動します。契約前に必ず各社公式ページでご確認ください。本サイトは各社と提携していません。</p></div></footer>
+</body>
+</html>

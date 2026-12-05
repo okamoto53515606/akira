@@ -1,0 +1,76 @@
+{
+ "updated": "2026-12-03",
+ "results": [
+  {
+   "id": "azure-deepseek-v4-1-flash",
+   "label": "Azure（Microsoft Foundry）の DeepSeek V4.1 Flash",
+   "entries": [
+    {
+     "version": "2026-10-17",
+     "lifecycle": "Preview",
+     "context": "1000k",
+     "tokens": "128k output",
+     "input": "text",
+     "name": "DeepSeek-V4.1-Flash-1017"
+    },
+    {
+     "version": "2026-09-10",
+     "lifecycle": "Preview",
+     "context": "1000k",
+     "tokens": "128k output",
+     "input": "text",
+     "name": "DeepSeek-V4.1-Flash"
+    }
+   ],
+   "newest": {
+    "version": "2026-10-17",
+    "lifecycle": "Preview",
+    "context": "1000k",
+    "tokens": "128k output",
+    "input": "text",
+    "name": "DeepSeek-V4.1-Flash-1017"
+   },
+   "claims": {
+    "deepseek-v4-1-flash/index.html": {
+     "verdict": "ok",
+     "reason": "ページの記載（Version 2026-10-17）はカタログの最新（2026-10-17）と一致",
+     "versions": [
+      "2026-10-17",
+      "2026-09-10",
+      "2026-10-17",
+      "2026-09-10",
+      "2026-09-10",
+      "2026-10-17",
+      "2026-09-10",
+      "2026-09-10",
+      "2026-10-17",
+      "2026-09-10"
+     ]
+    },
+    "en/deepseek-v4-1-flash/index.html": {
+     "verdict": "ok",
+     "reason": "ページの記載（Version 2026-10-17）はカタログの最新（2026-10-17）と一致",
+     "versions": [
+      "2026-10-17",
+      "2026-09-10",
+      "2026-10-17",
+      "2026-09-10",
+      "2026-09-10",
+      "2026-10-17",
+      "2026-09-10",
+      "2026-09-10",
+      "2026-10-17",
+      "2026-09-10",
+      "2026-09-10",
+      "2026-10-17",
+      "2026-09-10"
+     ]
+    }
+   },
+   "verdict": "ok",
+   "reason": "deepseek-v4-1-flash/index.html: ページの記載（Version 2026-10-17）はカタログの最新（2026-10-17）と一致 / en/deepseek-v4-1-flash/index.html: ページの記載（Version 2026-10-17）はカタログの最新（2026-10-17）と一致",
+   "missing_pages": [],
+   "skipped": []
+  }
+ ]
+}

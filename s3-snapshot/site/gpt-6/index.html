@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GPT-6 Astra — OpenAI新世代フラッグシップ【料金・性能・提供状況】 — LLM Data Hub</title>
-  <meta name="description" content="OpenAI GPT-6 Astraの最新料金（$10/$50・キャッシュ読込$1.00・Long context・Fast mode）・仕様・性能・提供状況（Daybreak/Trusted Accessから順次展開）を一次情報ベースで解説。1.05Mコンテキスト・128K出力・Computer Use特化のフラッグシップ。">
+  <title>GPT-6.2 Astra — OpenAIの現行フラッグシップ【料金・性能・提供状況】 — LLM Data Hub</title>
+  <meta name="description" content="OpenAI GPT-6.2 Astra（gpt-6.2-astra）の料金は入力$8・出力$40・キャッシュ入力$0.40（USD/1Mトークン）。272K超は入力$16／出力$60。1.05Mコンテキスト・128K出力で、OpenAIが「迷ったらまずこれ」と案内する現行フラッグシップ。前世代GPT-6 Astra（$10/$50）からの変更点と選び方を一次情報で解説。">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/gpt-6/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og-image.png">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-gpt-6.png?v=20261205">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="LLM Data Hub — LLM API pricing, token costs and model data">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og-image.png">
-  <meta name="twitter:image:alt" content="LLM Data Hub — LLM API pricing, token costs and model data">
+  <meta property="og:image:alt" content="GPT-6 Astra の料金カード（入力$10・出力$50・1.05Mコンテキスト、2026-11-29時点）">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-gpt-6.png?v=20261205">
+  <meta name="twitter:image:alt" content="GPT-6 Astra の料金カード（入力$10・出力$50・1.05Mコンテキスト、2026-11-29時点）">
   <link rel="alternate" hreflang="ja" href="https://llm.okamomedia.tokyo/gpt-6/">
   <link rel="alternate" hreflang="en" href="https://llm.okamomedia.tokyo/en/gpt-6/">
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/gpt-6/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/gpt-6/">
-  <meta property="og:title" content="GPT-6 Astra — OpenAI新世代フラッグシップ【料金・性能・提供状況】">
-  <meta property="og:description" content="OpenAI GPT-6 Astraの最新料金（$10/$50）・性能・提供状況・競合比較を一次情報ベースで解説。">
+  <meta property="og:title" content="GPT-6.2 Astra — OpenAIの現行フラッグシップ【料金・性能・提供状況】">
+  <meta property="og:description" content="OpenAI GPT-6.2 Astraの料金（入力$8／出力$40・キャッシュ入力$0.40）・仕様・提供状況を一次情報で解説。前世代GPT-6 Astra（$10/$50）との違いも。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPT-6 Astra — OpenAI新世代フラッグシップ【料金・性能・提供状況】","datePublished":"2026-09-03","dateModified":"2026-09-15","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/gpt-6/","inLanguage":"ja"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPT-6.2 Astra — OpenAIの現行フラッグシップ【料金・性能・提供状況】","datePublished":"2026-09-03","dateModified":"2026-11-29","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/gpt-6/","inLanguage":"ja"}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
   <link rel="stylesheet" href="/assets/style.css">
@@ -41,93 +41,104 @@
 <header class="site-header"><div class="header-inner"><a href="/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="メインナビゲーション"><a href="/" class="nav-link">ホーム</a><a href="/pricing/" class="nav-link">料金比較</a><a href="/calculator/" class="nav-link">トークン計算機</a><a href="/timeline/" class="nav-link">リリース年表</a><a href="/china-ai/" class="nav-link">中国AI</a><a href="/multimodal/" class="nav-link">マルチモーダル</a><a href="/mai/" class="nav-link">MS AI (MAI)</a><a href="/glossary/" class="nav-link">用語説明</a></nav></div></header>
 
 <section class="hero-astra"><div class="container">
-  <p class="price-flag">✨ フラッグシップ — Standard $10/$50（2026-09-03 発表）</p>
-  <h1>GPT-6 <span>Astra</span></h1>
-  <p class="lead">OpenAIが「世界で最も知能が高く、アライメントされたモデル」と位置づける新世代フラッグシップ。<a href="/gpt-5-6-sol/" style="color:var(--c-blue);">GPT-5.6 Sol</a>の後継で、Computer Use・コーディング・サイバーセキュリティ・科学・専門業務で最高水準。</p>
+  <p class="price-flag">✨ 現行フラッグシップ — Standard $8/$40（2026-11-17 発表）／前世代は GPT-6 Astra $10/$50</p>
+  <h1>GPT-6.2 <span>Astra</span></h1>
+  <p class="lead">2026年11月17日発表の <strong>OpenAI 現行フラッグシップ</strong>。公式のモデル一覧は「迷ったらまず GPT-6.2 Astra を選べ」と案内しています。前世代の GPT-6 Astra から入力・出力とも20%安い <strong>$8／$40</strong>、キャッシュ済み入力は60%安い <strong>$0.40</strong>。1.05M コンテキスト・128K 出力という枠と、272K を超える入力の割増ルールは前世代と同じです。前世代の GPT-6 Astra（$10／$50）も API で引き続き使えます。</p>
   <div class="quick-stats">
-    <div class="stat"><div class="val">$10.00</div><div class="lbl">入力 / 1M tokens</div></div>
-    <div class="stat"><div class="val">$50.00</div><div class="lbl">出力 / 1M tokens</div></div>
+    <div class="stat"><div class="val">$8.00</div><div class="lbl">入力 / 1M tokens</div></div>
+    <div class="stat"><div class="val">$40.00</div><div class="lbl">出力 / 1M tokens</div></div>
     <div class="stat"><div class="val">1.05M</div><div class="lbl">コンテキストウィンドウ</div></div>
     <div class="stat"><div class="val">128K</div><div class="lbl">最大出力トークン</div></div>
   </div>
 </div></section>
 
 <main><div class="container">
-<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-09-15">2026年9月15日</time> | 出典: <a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener">OpenAI公式発表</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI Model Docs</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI料金ページ</a> | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/gpt-5-6-sol/">GPT-5.6 Sol</a></div>
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-gpt-6.png?v=20261205" alt="GPT-6.2 Astra の料金カード（入力$8・出力$40・1.05Mコンテキスト、2026-11-29時点）" width="1200" height="630" loading="eager" decoding="async" style="width:100%;height:auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-11-29">2026年11月29日</time> | 一次情報: <a href="https://developers.openai.com/api/docs/models/gpt-6-2-astra" target="_blank" rel="noopener">OpenAI — GPT-6.2 Astra モデルページ</a>・<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">API 料金ページ</a>（2026-11-29取得）</div>
 
-<!-- 提供状況 -->
 <div class="section" style="padding-top:1.25rem;padding-bottom:0;">
   <nav class="toc" aria-label="目次">
     <p class="toc-title">目次</p>
     <ol>
-      <li><a href="#avail-h">提供状況（段階的ロールアウト）</a></li>
-      <li><a href="#pricing-h">料金（Standard $10/$50・2026-09-04確認）</a></li>
-      <li><a href="#spec-h">モデル仕様</a></li>
-      <li><a href="#perf-h">性能 — 主要ベンチマークで新記録</a></li>
-      <li><a href="#compare-h">競合フラッグシップとの料金比較</a></li>
-      <li><a href="#usecase-h">こんな用途に最適</a></li>
-      <li><a href="#choice-h">OpenAI フラッグシップの選び方</a></li>
+      <li><a href="#pricing-h">料金（GPT-6.2 Astra と前世代の比較）</a></li>
+      <li><a href="#spec-h">モデル仕様（GPT-6.2 Astra）</a></li>
+      <li><a href="#perf-h">性能（GPT-6 Astra・発表時の公表値）</a></li>
+      <li><a href="#family-h">GPT-6 ファミリー比較と選び方</a></li>
+      <li><a href="#avail-h">提供状況と現在の位置づけ</a></li>
+      <li><a href="#notes-h">注意（5点）</a></li>
     </ol>
   </nav>
 </div>
-<section class="section" style="padding-top:0;" aria-labelledby="avail-h">
-<h2 class="section-title" id="avail-h" style="font-size:1.2rem;">提供状況（段階的ロールアウト）</h2>
-<div class="avail-note">
-  ⏳ <strong>2026-09-03時点は限定的な組織（Daybreak Access / Trusted Access Program）への展開が開始。</strong>OpenAI API・ChatGPT Plus/Pro/Business/Enterprise・Microsoft Azure・Amazon Bedrock へは「今後数日以内」に順次展開。Pro/Business/Enterprise には上位版 <strong>GPT-6 Astra Pro</strong> も提供。Enterprise はデフォルトで無効（管理者が有効化）。Zero Data Retention（対象API顧客）対応。
-  <br><br>✅ <strong>2026-09-15 追記: OpenAI の開発者向けモデルドキュメントに 1,050,000 コンテキスト・最大出力 128,000・$10/$50 が掲載されており、API 向けモデルとして提供されています（2026-09-15確認）。</strong>実際の利用可否やアクセス範囲はアカウント権限・gated access の条件に依存する場合があります。ChatGPT 各プランへの展開時期もプランごとに異なるため、公式の提供状況をご確認ください。
-</div>
-<p class="source-note">出典: <a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener">OpenAI公式発表（GPT-6 Astra: A new generation of intelligence）</a>（2026-09-04確認）</p>
-</section>
 
-<!-- 料金 -->
 <section class="section" style="padding-top:0;" aria-labelledby="pricing-h">
-<h2 class="section-title" id="pricing-h" style="font-size:1.2rem;">料金（Standard $10/$50・2026-09-04確認）</h2>
-<p class="section-sub">OpenAI公式モデルドキュメント（developers.openai.com）で裏取り済み。価格はすべてUSD/1Mトークン。</p>
-
-<div class="table-wrap"><table><thead><tr><th>区分</th><th>入力</th><th>キャッシュ入力</th><th>キャッシュ書込</th><th>出力</th><th>備考</th></tr></thead><tbody>
-<tr><td class="model-name">Standard（Short context）</td><td class="price">$10.00</td><td class="price">$1.00</td><td class="price">$12.50</td><td class="price">$50.00</td><td>入力≤272Kトークン。標準レート</td></tr>
-<tr><td class="model-name">Standard（Long context）</td><td class="price">$20.00</td><td class="price">$2.00</td><td class="price">$25.00</td><td class="price">$75.00</td><td>入力&gt;272Kトークン。入力2倍・出力1.5倍</td></tr>
-<tr><td class="model-name">Batch / Flex</td><td class="price">$5.00</td><td class="price">$0.50</td><td class="price">$6.25</td><td class="price">$25.00</td><td>Standardの50%オフ</td></tr>
-<tr><td class="model-name">Fast mode（Short context）</td><td class="price">$20.00</td><td class="price">$2.00</td><td class="price">$25.00</td><td class="price">$100.00</td><td>最大2倍の速度。Standardの2倍（Long context時はLong料金に倍率適用）</td></tr>
+<h2 class="section-title" id="pricing-h" style="font-size:1.2rem;">料金 — GPT-6.2 Astra（現行）と GPT-6 Astra（前世代）</h2>
+<p class="section-sub">2026年11月17日に発表された <strong>GPT-6.2 Astra</strong> は <strong>$8.00 / $40.00</strong>（入力／出力・1Mトークンあたり）。前世代の GPT-6 Astra は <strong>$10.00 / $50.00</strong> で、GPT-6.2 Astra は入出力とも20%安、キャッシュ済み入力は60%安（$1.00 → $0.40）になりました。OpenAI のモデル一覧も「まず GPT-6.2 Astra から検討せよ」と案内しています。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>モデル</th><th>入力</th><th>キャッシュ入力</th><th>出力</th><th>位置づけ</th></tr></thead>
+<tbody>
+<tr><td class="model-name" style="border-left:3px solid #a78bfa;padding-left:.7rem;">GPT-6.2 Astra ⬅</td><td class="price">$8.00</td><td class="price">$0.40</td><td class="price">$40.00</td><td><span class="st-cell st-cur">現行</span> 2026-11-17 発表</td></tr>
+<tr><td class="model-name">GPT-6 Astra <span style="font-weight:400;color:var(--c-muted);">（前世代）</span></td><td class="price">$10.00</td><td class="price">$1.00</td><td class="price">$50.00</td><td><span class="st-cell st-old">旧版</span> 2026-09-03 発表</td></tr>
 </tbody></table></div>
-
-<div class="price-history">
-  <strong>価格の位置づけ:</strong> GPT-6 Astra は <a href="/gpt-5-6-sol/">GPT-5.6 Sol</a>（プロモ $4/$20）の上位世代で、Sol と比べ入力2.5倍・出力2.5倍。キャッシュ読込は入力の10%（$1.00）、キャッシュ書込は入力の1.25倍（$12.50）。Long context は入力・キャッシュが2倍、出力が1.5倍。
+<p style="font-size:.82rem;color:var(--c-muted);">272Kトークン超の入力では、どちらのモデルも<strong>リクエスト全体</strong>が入力2倍・出力1.5倍で再計算されます。GPT-6.2 Astra は入力$16.00／キャッシュ入力$0.80／出力$60.00、GPT-6 Astra は入力$20.00／キャッシュ入力$2.00／出力$75.00。キャッシュ書込は GPT-6.2 Astra が30分 $10.00／12時間 $20.00、GPT-6 Astra が30分 $12.50／12時間 $25.00 です。</p>
+<h3 style="font-size:1rem;margin:1.5rem 0 .5rem;">前世代 GPT-6 Astra の処理モード別レート（参考）</h3>
+<div class="diagram">
+  <div class="dg-box"><b>標準（272K入力まで）</b>入力 $10.00<br>キャッシュ入力 $1.00<br>出力 $50.00</div>
+  <div class="dg-box"><b>長文（272K超）</b>入力 $20.00<br>キャッシュ入力 $2.00<br>出力 $75.00</div>
+  <div class="dg-box"><b>Fast mode</b>適用レートの2倍<br>入力 $20.00／出力 $100.00<br>（Fast＋長文はさらに2倍）</div>
+  <div class="diagram-note">272K超は「超えた分」ではなく<strong>リクエスト全体</strong>が入力2倍・キャッシュ入力2倍・出力1.5倍で再計算されます（公式料金ページの注記）。</div>
 </div>
-
-<div class="long-context-note" style="background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-yellow);border-radius:var(--r-md);padding:.8rem 1rem;margin:1rem 0;font-size:.84rem;color:var(--c-muted);">
-  ⚠️ <strong>Short/Long contextの境界: 入力272Kトークン</strong>。272Kトークンを超えるプロンプトはリクエスト全体にLong context料金が適用（入力・キャッシュ2倍、出力1.5倍）。
+<div class="table-wrap"><table>
+<thead><tr><th>処理モード</th><th>入力</th><th>キャッシュ入力</th><th>出力</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td class="model-name">Standard</td><td class="price">$10.00</td><td class="price">$1.00</td><td class="price">$50.00</td><td>基準レート。キャッシュ書込は30分 $12.50／12時間 $25.00</td></tr>
+<tr><td class="model-name">Batch</td><td class="price">$5.00</td><td class="price">$0.50</td><td class="price">$25.00</td><td>Standard の50%</td></tr>
+<tr><td class="model-name">Flex（ベータ）</td><td class="price">$5.00</td><td class="price">$0.50</td><td class="price">$25.00</td><td>Standard の50%。新モデルへの Flex 追加は終了</td></tr>
+<tr><td class="model-name">Fast</td><td class="price">$20.00</td><td class="price">$2.00</td><td class="price">$100.00</td><td>適用レートの2倍（同コンテキスト長で比較）</td></tr>
+<tr><td class="model-name">Ultrafast</td><td class="price">$60.00</td><td class="price">$6.00</td><td class="price">$300.00</td><td>適用レートの6倍</td></tr>
+</tbody></table></div>
+<p style="font-size:.82rem;color:var(--c-muted);">上表は <strong>GPT-6 Astra（前世代）</strong> の値です。キャッシュ書込は無キャッシュ入力の1.25倍、キャッシュ読み出しは入力の10%（$1.00）。Batch／Flex が Standard の50%、Fast が2倍、Ultrafast が6倍という整理です。</p>
+<h3 style="font-size:1rem;margin:1.5rem 0 .5rem;">出力単価の比較（1Mトークン）</h3>
+<div class="bars">
+<div class="bar-row"><span>GPT-6.2 Astra（現行・本ページの主役）</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="mono">$40.00</span></div>
+<div class="bar-row"><span>GPT-6 Astra（前世代）</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="mono">$50.00</span></div>
+<div class="bar-row"><span>GPT-6.2 Sol</span><span class="bar-track"><span class="bar-fill" style="width:20%"></span></span><span class="mono">$10.00</span></div>
+<div class="bar-row"><span>GPT-6.1 Sol</span><span class="bar-track"><span class="bar-fill" style="width:20%"></span></span><span class="mono">$10.00</span></div>
 </div>
-
-<p class="source-note">一次情報: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">GPT-6 Astra モデルドキュメント</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">developers.openai.com/api/docs/pricing</a>（2026-09-15確認）</p>
+<p class="source-note">出典: <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API 料金ページ</a>（2026-11-29取得）。1Mトークンあたり・USD・税別。</p>
 </section>
 
-<!-- 仕様 -->
 <section class="section" style="padding-top:0;" aria-labelledby="spec-h">
-<h2 class="section-title" id="spec-h" style="font-size:1.2rem;">モデル仕様</h2>
+<h2 class="section-title" id="spec-h" style="font-size:1.2rem;">モデル仕様 — GPT-6.2 Astra（現行）</h2>
 <div class="spec-grid">
-  <div class="spec-item"><div class="spec-label">発表</div><div class="spec-value">2026-09-03</div></div>
-  <div class="spec-item"><div class="spec-label">知識カットオフ</div><div class="spec-value">2026-04-30</div></div>
-  <div class="spec-item"><div class="spec-label">コンテキストウィンドウ</div><div class="spec-value">1,050,000</div></div>
-  <div class="spec-item"><div class="spec-label">最大出力</div><div class="spec-value">128,000</div></div>
-  <div class="spec-item"><div class="spec-label">入力モダリティ</div><div class="spec-value">テキスト + 画像</div></div>
-  <div class="spec-item"><div class="spec-label">出力モダリティ</div><div class="spec-value">テキスト</div></div>
-  <div class="spec-item"><div class="spec-label">推論エフォート</div><div class="spec-value">low〜max（5段階）</div></div>
-  <div class="spec-item"><div class="spec-label">ツール呼出</div><div class="spec-value">Function Calling ✓</div></div>
-  <div class="spec-item"><div class="spec-label">ファインチューニング</div><div class="spec-value">非対応</div></div>
-  <div class="spec-item"><div class="spec-label">モデルID</div><div class="spec-value" style="font-size:.85rem;">gpt-6-astra</div></div>
+<div class="spec-item"><div class="spec-label">モデルID</div><div class="spec-value">gpt-6.2-astra</div></div>
+<div class="spec-item"><div class="spec-label">コンテキストウィンドウ</div><div class="spec-value">1,050,000</div></div>
+<div class="spec-item"><div class="spec-label">最大出力トークン</div><div class="spec-value">128,000</div></div>
+<div class="spec-item"><div class="spec-label">知識カットオフ</div><div class="spec-value">2026-05-18</div></div>
+<div class="spec-item"><div class="spec-label">入力</div><div class="spec-value">テキスト・画像</div></div>
+<div class="spec-item"><div class="spec-label">出力</div><div class="spec-value">テキスト</div></div>
+<div class="spec-item"><div class="spec-label">推論エフォート</div><div class="spec-value">low / medium / high / xhigh / max</div></div>
+<div class="spec-item"><div class="spec-label">ツール</div><div class="spec-value">Functions・Web search・File search・Computer use</div></div>
 </div>
-<p class="source-note">出典: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI GPT-6 Astra Model Docs</a>（2026-09-04確認）。<code>reasoning.effort</code> は low / medium / high / xhigh / max をサポート。音声・動画は非対応（画像は入力のみ）。Responses API で Web search・File search・画像生成・Code interpreter・Hosted Shell・Apply Patch・Skills・Computer Use・MCP・Tool search をフルサポート。</p>
+<p class="source-note">出典: <a href="https://developers.openai.com/api/docs/models/gpt-6-2-astra" target="_blank" rel="noopener">OpenAI GPT-6.2 Astra モデルページ</a>（2026-11-29取得）。</p>
+<h3 style="font-size:1rem;margin:1.5rem 0 .5rem;">前世代 GPT-6 Astra の仕様</h3>
+<div class="spec-grid">
+<div class="spec-item"><div class="spec-label">モデルID</div><div class="spec-value">gpt-6-astra</div></div>
+<div class="spec-item"><div class="spec-label">コンテキストウィンドウ</div><div class="spec-value">1,050,000</div></div>
+<div class="spec-item"><div class="spec-label">最大出力トークン</div><div class="spec-value">128,000</div></div>
+<div class="spec-item"><div class="spec-label">知識カットオフ</div><div class="spec-value">2026-04-30</div></div>
+<div class="spec-item"><div class="spec-label">入力</div><div class="spec-value">テキスト・画像</div></div>
+<div class="spec-item"><div class="spec-label">提供クラウド</div><div class="spec-value">Bedrock / Google Cloud</div></div>
+</div>
+<p class="source-note">出典: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI モデルページ</a>（2026-11-29取得）。Amazon Bedrock のモデルIDは <code>openai.gpt-6-astra</code>、Google Cloud は private preview。</p>
 </section>
 
-<!-- 性能 -->
 <section class="section" style="padding-top:0;" aria-labelledby="perf-h">
-<h2 class="section-title" id="perf-h" style="font-size:1.2rem;">性能 — 主要ベンチマークで新記録</h2>
-<p class="section-sub">OpenAIはGPT-6 Astraを「Computer Use・ブラウジング・ソフトウェアエンジニアリング・サイバーセキュリティ・科学・専門業務で最高水準」と位置づけ。以下は公式発表（2026-09-03）の数値。</p>
+<h2 class="section-title" id="perf-h" style="font-size:1.2rem;">性能 — GPT-6 Astra（前世代）の発表時公表値</h2>
+<p class="section-sub">以下は <strong>前世代 GPT-6 Astra</strong> が 2026-09-03 の公式発表で公表した数値です。現行の GPT-6.2 Astra について当サイトが一次情報で確認できた公表値は HealthBench Professional（length-adjusted）の <strong>74.4%</strong>（GPT-6.2 Sol は 73.6%）で、その他のベンチマークは公式発表を参照してください。</p>
 <div class="tip-box">
   <ul>
     <li><strong>FrontierMath Tier 4 (v2): 97.6%</strong> — 数学の難問で新記録（GPT-5.6 Sol 83.0%、Claude Fable 5.1 87.8%）。</li>
-    <li><strong>ARC-AGI-3: 99.9%</strong> — OpenAIのProvider Adapterハーネスでの公表値（GPT-5.6 Sol 7.8%）。ARC Prizeの中立Standard harnessでは同じモデルが62.7%。同財団は「このベンチの飽和はAGIの証明ではない」と明記している。</li>
+    <li><strong>ARC-AGI-3: 99.9%</strong> — OpenAI の Provider Adapter ハーネスでの公表値（GPT-5.6 Sol 7.8%）。ARC Prize の中立 Standard ハーネスでは同じモデルが 62.7%。同財団は「このベンチの飽和は AGI の証明ではない」と明記しています。</li>
     <li><strong>ExploitBench: 100.0%</strong> — 脆弱性エクスプロイト開発で満点（Sol 78.5%）。</li>
     <li><strong>Terminal-Bench Science 0.1: 64.6%</strong> — 科学ワークフロー（Sol 22.4%、Claude Fable 5.1 52.6%）。</li>
     <li><strong>Agents' Last Exam: 59.3%</strong> — 複雑な専門タスク（Claude Opus 5 55.5%、Sol 53.6%）。</li>
@@ -137,74 +148,65 @@
     <li><strong>Artificial Analysis Intelligence Index v4.1.1: 61.2</strong> — 総合指標。</li>
   </ul>
 </div>
-<p style="font-size:.84rem;color:var(--c-muted);">OpenAIは多くのベンチマークを最大エフォート設定で評価。低コスト設定でも Sol の最高スコアを上回るケース（GPQA 94.9% vs 94.6%・推定APIコスト約37%減）があると説明しています。ベンチマーク数値は公表値であり、実使用感を保証するものではありません。</p>
-<p class="source-note">出典: <a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener">OpenAI公式発表（GPT-6 Astra）</a>（2026-09-04確認）</p>
-<p style="font-size:.86rem;color:var(--c-muted);">📘 この数値の読み方（同じベンチでも中立ハーネスでは62.7%、満点の意味、272Kトークン超の料金ルール）は <a href="/glossary/gpt-6-astra-benchmarks/">用語説明: GPT-6 Astra「ARC-AGI-3 99.9%・ExploitBench 100%」の読み方</a> で解説しています。</p>
+<p style="font-size:.84rem;color:var(--c-muted);">OpenAI は多くのベンチマークを最大エフォート設定で評価。低コスト設定でも Sol の最高スコアを上回るケース（GPQA 94.9% vs 94.6%・推定 API コスト約37%減）があると説明しています。数値は公表値であり、実使用感を保証するものではありません。</p>
+<p class="source-note">出典: <a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener">OpenAI 公式発表（GPT-6 Astra）</a>（2026-09-03公表）。</p>
+<p style="font-size:.86rem;color:var(--c-muted);">📘 この数値の読み方（同じベンチでも中立ハーネスでは 62.7%、満点の意味、272Kトークン超の料金ルール）は <a href="/glossary/gpt-6-astra-benchmarks/">用語説明: GPT-6 Astra「ARC-AGI-3 99.9%・ExploitBench 100%」の読み方</a> で解説しています。</p>
 </section>
 
-<!-- 競合比較 -->
-<section class="section" style="padding-top:0;" aria-labelledby="compare-h">
-<h2 class="section-title" id="compare-h" style="font-size:1.2rem;">競合フラッグシップとの料金比較</h2>
-<p class="section-sub">すべてUSD/1Mトークン（標準・Short context）。GPT-6 Astra は最上位ティアの料金帯。価格はすべて Standard（プロモ含む表記は備考参照）。</p>
-
-<div class="table-wrap compare-table"><table><thead><tr><th>モデル</th><th>提供元</th><th>入力</th><th>出力</th><th>Astraより</th><th>備考</th></tr></thead><tbody>
-<tr><td class="model-name">GPT-6 Astra</td><td>OpenAI</td><td class="price">$10.00</td><td class="price">$50.00</td><td>—</td><td>フラッグシップ（基準）</td></tr>
-<tr><td class="model-name"><a href="/claude-fable-5-1/">Claude Fable 5.1</a></td><td>Anthropic</td><td class="price">$10.00</td><td class="price">$50.00</td><td class="tie">同額</td><td>Mythosクラス。<a href="/claude-fable-5-1/">詳細ページ</a></td></tr>
-<tr><td class="model-name">Claude Opus 5</td><td>Anthropic</td><td class="price">$5.00</td><td class="price">$25.00</td><td class="winner">Opus安</td><td>Opusは入力50%安・出力50%安</td></tr>
-<tr><td class="model-name"><a href="/gpt-5-6-sol/">GPT-5.6 Sol</a></td><td>OpenAI</td><td class="price">$4.00</td><td class="price">$20.00</td><td class="winner">Sol安</td><td>プロモ価格（〜11/21）。前世代フラッグシップ</td></tr>
-<tr><td class="model-name">GPT-5.5</td><td>OpenAI</td><td class="price">$5.00</td><td class="price">$30.00</td><td class="winner">5.5安</td><td>旧フラッグシップ</td></tr>
-<tr><td class="model-name"><a href="/grok-4-6/">Grok 4.6</a></td><td>xAI</td><td class="price">$2.00</td><td class="price">$6.00</td><td class="winner">Grok安</td><td>絶対額で最安帯のフラッグシップ級</td></tr>
-<tr><td class="model-name"><a href="/gemini-3-8-flash/">Gemini 3.8 Flash</a></td><td>Google</td><td class="price">$0.75</td><td class="price">$3.75</td><td class="winner">Gemini安</td><td>Flash帯（異なるティア）。初回価格（〜12/31）</td></tr>
+<section class="section" style="padding-top:0;" aria-labelledby="family-h">
+<h2 class="section-title" id="family-h" style="font-size:1.2rem;">GPT-6 ファミリー比較と選び方</h2>
+<p class="section-sub">2026-11-29 時点で OpenAI の料金ページに標準レートが掲載されている GPT-6 系モデル。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>モデル</th><th>入力</th><th>キャッシュ入力</th><th>出力</th><th>位置づけ</th></tr></thead>
+<tbody>
+<tr><td class="model-name" style="border-left:3px solid #a78bfa;padding-left:.7rem;">GPT-6.2 Astra ⬅</td><td class="price">$8.00</td><td class="price">$0.40</td><td class="price">$40.00</td><td><span class="st-cell st-cur">現行</span> フラッグシップ（2026-11-17）</td></tr>
+<tr><td class="model-name">GPT-6 Astra</td><td class="price">$10.00</td><td class="price">$1.00</td><td class="price">$50.00</td><td><span class="st-cell st-old">旧版</span> 前世代フラッグシップ（2026-09-03）</td></tr>
+<tr><td class="model-name">GPT-6.2 Sol</td><td class="price">$2.00</td><td class="price">$0.10</td><td class="price">$10.00</td><td><span class="st-cell st-cur">現行</span> 汎用（2026-11-17）</td></tr>
+<tr><td class="model-name"><a href="/gpt-6-1-sol/">GPT-6.1 Sol</a></td><td class="price">$2.00</td><td class="price">$0.10</td><td class="price">$10.00</td><td><span class="st-cell st-old">旧版</span> 汎用（2026-09-29）</td></tr>
 </tbody></table></div>
-<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">※ GPT-6 Astra は最上位ティアの料金帯。コスト重視なら <a href="/gpt-5-6-sol/">Sol</a>（$4/$20・プロモ）や <a href="/gemini-3-8-flash/">Gemini 3.8 Flash</a>（$0.75/$3.75）が有力。OpenAIは「Astraはタスクあたりの出力トークンが少なく、タスク単価ベースでは割高に見えにくい」と説明していますが、公開データでは検証が限定的です。</p>
-<p class="source-note">出典: 各社公式料金ページ（2026-09-04確認）。詳細は<a href="/pricing/">料金比較ページ</a>を参照。</p>
+<p style="font-size:.88rem;margin-top:.75rem;">💡 <strong>選び方</strong>: まず汎用の <a href="/gpt-6-1-sol/">GPT-6.1 Sol</a> か GPT-6.2 Sol（$2／$10）で試し、届かない場合に <a href="/timeline/#gpt-6-2-astra-sol">GPT-6.2 Astra</a>（$8／$40）へ上げる。GPT-6 Astra は GPT-6.2 Astra より入力・出力とも25%高く（$10／$50 対 $8／$40）、キャッシュ入力は2.5倍（$1.00 対 $0.40）なので、新規に組み込むなら GPT-6.2 Astra が上位互換の選択になります。</p>
+<p style="font-size:.88rem;color:var(--c-muted);">📈 <strong>値動き</strong>: GPT-6 Astra の単価は 2026-09-03 の発表から $10/$50 のまま据え置き。2026-11-17 に後継の GPT-6.2 Astra が $8/$40 で登場し、フラッグシップの価格帯が1段下がりました。</p>
+<p style="font-size:.84rem;color:var(--c-muted);">なお GPT-5.6 Sol はプロモ価格（$4.00／$20.00）が 2026-11-30 まで適用されます（<a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">公式料金ページ</a>の注記）。他社モデルを含む全体比較は <a href="/pricing/">料金比較（全モデル）</a> を参照してください。</p>
 </section>
 
-<!-- ユースケース -->
-<section class="section" style="padding-top:0;" aria-labelledby="usecase-h">
-<h2 class="section-title" id="usecase-h" style="font-size:1.2rem;">こんな用途に最適</h2>
-<p class="section-sub">最上位の推論・Computer Use能力が求められる、失敗コストの高いワークロード向け。</p>
-<div class="use-case-grid">
-  <div class="use-case-card"><div class="icon">🖥️</div><h4>Computer Use / ブラウザ操作</h4><p>フォーム入力・CRM更新・カレンダー整理など、GUIを横断する自動化。OSWorld 72.6%。</p></div>
-  <div class="use-case-card"><div class="icon">💻</div><h4>ソフトウェアエンジニアリング</h4><p>Terminal-Bench 4.0で57.9%。Codexと組み合わせた長期コーディング・リファクタ。</p></div>
-  <div class="use-case-card"><div class="icon">🔬</div><h4>科学研究・数学</h4><p>FrontierMath 97.6%・GPQA 96.0%。素数ギャップ問題など未解決問題の解決を支援。</p></div>
-  <div class="use-case-card"><div class="icon">🛡️</div><h4>サイバーセキュリティ（防御）</h4><p>ExploitBench満点級。安全なコードレビュー・パッチング用途（高度な攻撃系タスクは拒否）。</p></div>
-  <div class="use-case-card"><div class="icon">📊</div><h4>専門業務・文書生成</h4><p>テンプレート準拠のスライド・スプレッドシート・文書。BenchCAD 95.9%。</p></div>
-  <div class="use-case-card"><div class="icon">🤖</div><h4>長期・自律エージェント</h4><p>MCP・Computer Use・ツール呼出を駆使したマルチステップ自動化。</p></div>
+<section class="section" style="padding-top:0;" aria-labelledby="avail-h">
+<h2 class="section-title" id="avail-h" style="font-size:1.2rem;">提供状況と現在の位置づけ</h2>
+<div class="avail-note">📌 <strong>2026-11-29 時点: 現行フラッグシップは GPT-6.2 Astra（$8／$40）</strong>。2026-11-17 発表で、前世代の GPT-6 Astra（$10／$50）から入出力とも20%安・キャッシュ入力は60%安です。GPT-6 Astra も API で引き続き利用でき、公式料金ページに Standard・Batch・Flex・Fast・Ultrafast の各レートが掲載されています。</div>
+<ul style="font-size:.88rem;line-height:1.85;">
+  <li>GPT-6.2 Astra は ChatGPT Work・Codex の Plus / Pro / Enterprise / Edu と API で同日提供（2026-11-17）。</li>
+  <li>前世代 GPT-6 Astra の提供先: Amazon Bedrock（<code>openai.gpt-6-astra</code>）／Google Cloud（private preview）。</li>
+  <li>料金ページのモデルID は <code>gpt-6-astra</code>。本サイトの<a href="/pricing/">料金比較</a>でも「旧版」として掲載しています。</li>
+  <li>後継の GPT-6.2 Astra は同じ 1.05M コンテキストで単価が20%安く、キャッシュ入力は60%安い（$1.00 → $0.40）。切り替えを検討する場合は<a href="/calculator/">トークン計算機</a>で差額を試算できます。</li>
+</ul>
+</section>
+
+<section class="section" style="padding-top:0;" aria-labelledby="notes-h">
+<h2 class="section-title" id="notes-h" style="font-size:1.2rem;">注意（5点）</h2>
+<div class="tip-box">
+  <ul>
+    <li><strong>272K 超はリクエスト全体が再計算</strong>。超えた分だけではなく、入力2倍・キャッシュ入力2倍・出力1.5倍が全トークンに適用されます。</li>
+    <li><strong>キャッシュは書込と読出で単価が違う</strong>。書込は入力の1.25倍（30分 $12.50／12時間 $25.00）、読出は入力の10%（$1.00）。</li>
+    <li><strong>モードで最大6倍の差</strong>。Batch／Flex は Standard の50%、Fast は2倍、Ultrafast は6倍。Flex は新モデルへの追加が終了しています。</li>
+    <li><strong>単価はモデルで違う</strong>。本ページ冒頭の表は GPT-6.2 Astra（$8／$40）、「処理モード別レート」は前世代 GPT-6 Astra（$10／$50）の値です。混同しないよう表ごとに見出しで断っています。</li>
+    <li><strong>ベンチマークは公表値</strong>。実際の使用感を保証するものではなく、本サイトは情報提供目的です。</li>
+  </ul>
 </div>
+<h3 style="font-size:1rem;margin:1.5rem 0 .5rem;">出典</h3>
+<ul style="font-size:.82rem;color:var(--c-muted);line-height:1.9;">
+  <li>OpenAI: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="nofollow noopener">GPT-6 Astra モデルページ</a>（取得日 2026-11-29）</li>
+  <li>OpenAI: <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="nofollow noopener">API 料金ページ</a>（取得日 2026-11-29）</li>
+  <li>OpenAI: <a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="nofollow noopener">GPT-6 Astra 発表</a>（2026-09-03公表・性能値の出典）</li>
+</ul>
 </section>
 
-<!-- 選び方 -->
-<section class="section" style="padding-top:0;" aria-labelledby="choice-h">
-<h2 class="section-title" id="choice-h" style="font-size:1.2rem;">OpenAI フラッグシップの選び方</h2>
-<div class="table-wrap"><table><thead><tr><th>モデル</th><th>入力</th><th>出力</th><th>選ぶべき場面</th></tr></thead><tbody>
-<tr><td class="model-name" style="border-left:3px solid #a78bfa;padding-left:.7rem;">GPT-6 Astra ⬅</td><td class="price">$10.00</td><td class="price">$50.00</td><td>最難関タスク・Computer Use・科学研究・失敗コストが高い業務</td></tr>
-<tr><td class="model-name"><a href="/gpt-5-6-sol/">GPT-5.6 Sol</a></td><td class="price">$4.00</td><td class="price">$20.00</td><td>高精度推論を低コストで（プロモ〜11/21）。コスパ最優先のフラッグシップ用途</td></tr>
-<tr><td class="model-name">GPT-5.6 Terra</td><td class="price">$2.00</td><td class="price">$12.00</td><td>標準的なコーディング・分析・本番エージェント</td></tr>
-<tr><td class="model-name"><a href="/gpt-5-6-luna/">GPT-5.6 Luna</a></td><td class="price">$0.20</td><td class="price">$1.20</td><td>高スループット・コスト重視・定型処理・1次レビュー</td></tr>
-</tbody></table></div>
-<p style="font-size:.84rem;color:var(--c-muted);margin-top:.5rem;">💡 基本戦略: <a href="/gpt-5-6-luna/">Luna</a>→Terra→<a href="/gpt-5-6-sol/">Sol</a>とエスカレーションし、GPT-6 Astra は最難関タスク・Computer Use・科学研究の最終手段として温存するのがコスト最適化の鉄則。</p>
-</section>
-
-<!-- CTA -->
 <section class="section" style="padding-top:0;">
 <div style="background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-accent);border-radius:var(--r-lg);padding:1.5rem;text-align:center;">
   <h3 style="font-size:1.1rem;margin-bottom:.75rem;">実際のコストを試算する</h3>
-  <p style="color:var(--c-muted);font-size:.9rem;margin-bottom:1rem;">GPT-6 Astra を含む全モデルのトークンコストを一括計算。入力・出力トークン数を入れるだけ。</p>
+  <p style="color:var(--c-muted);font-size:.9rem;margin-bottom:1rem;">GPT-6.2 Astra・GPT-6 Astra・GPT-6.2 Sol・GPT-6 Luna を含む全モデルのトークンコストを一括計算。入力・出力トークン数を入れるだけ。</p>
   <a href="/calculator/" style="display:inline-block;background:var(--c-accent);color:#fff;font-weight:600;padding:.65rem 1.5rem;border-radius:var(--r-md);">🧮 トークン計算機で試算する →</a>
-  <p style="margin-top:.8rem;font-size:.82rem;color:var(--c-muted);"><a href="/pricing/">📊 全モデル料金比較</a> · <a href="/gpt-5-6-sol/">⚡ GPT-5.6 Solと比較</a> · <a href="/timeline/">🗓️ リリース年表</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">🔗 OpenAI公式料金ページ</a> · <a href="/timeline/#gpt-6-cyber">🛡️ GPT-6 Cyber（2026-11-05・限定提供）</a></p>
+  <p style="margin-top:.8rem;font-size:.82rem;color:var(--c-muted);"><a href="/pricing/">📊 全モデル料金比較</a> · <a href="/gpt-6-1-sol/">⚡ GPT-6.1 Sol</a> · <a href="/gpt-6-1-terra/">GPT-6.1 Terra</a> · <a href="/timeline/">🗓️ リリース年表</a> · <a href="/timeline/#gpt-6-cyber">🛡️ GPT-6 Cyber（2026-11-05・限定提供）</a></p>
 </div>
 </section>
-
-<div class="tip-box" style="border-left-color:var(--c-red);margin-bottom:2rem;">
-  <h3>⚠️ 免責事項</h3>
-  <ul>
-    <li>料金はOpenAI公式ページ（developers.openai.com）を2026-09-04に確認したものです。予告なく変動します。契約前に必ず公式ページをご確認ください。</li>
-    <li>GPT-6 Astra は2026-09-03時点で限定的な組織への展開開始。API・ChatGPTプランへの一般展開は「今後数日以内」で、本ページ確認時点ではまだ広く利用できない可能性があります。</li>
-    <li>ベンチマーク数値はOpenAIの公表値であり、実際の使用感を保証するものではありません。</li>
-    <li>本サイトは情報提供目的であり、特定プロバイダーの推薦・代理ではありません。</li>
-  </ul>
-</div>
 
 </div></main>
 <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong><img src="/logo.svg" class="footer-logo" alt="" width="16" height="16" aria-hidden="true"> LLM Data Hub</strong><p>運営: okamoちゃんねる</p><p><a href="/">ホーム</a> · <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/timeline/">年表</a> · <a href="/gpt-5-6-sol/">GPT-5.6 Sol</a> · <a href="/gpt-5-6-luna/">GPT-5.6 Luna</a></p></div><p class="footer-disclaimer">⚠️ 料金・仕様は予告なく変動します。契約前に必ず各社公式ページでご確認ください。本サイトは各社と提携していません。</p></div></footer>

@@ -1,0 +1,19 @@
+{
+ "_note": "構造ゲートの明示許可。理由は各エントリの why に書く（ゲートは sections / cards のみ読む）。2026-11-29: okamo 明示指示で /gemini-3-5-flash-lite/ 日英に『配布元（platform）ごとの扱いの違い』表を独立セクションとして新設（8→9）。既存の自動移行セクションは Gemini API 側の説明に専念させ、系統の対比は別ブロックにした。",
+ "gemini-3-5-flash-lite/index.html": {
+  "sections": 9,
+  "why": "okamo指示: 配布元別の扱い表を1つ追加"
+ },
+ "en/gemini-3-5-flash-lite/index.html": {
+  "sections": 9,
+  "why": "ja と同一の表を英語版にも追加"
+ },
+ "qwen-3-8-flash/index.html": {
+  "sections": 7,
+  "why": "2026-12-01: ヒーローの『2026-11-14 追記』バナーを廃止し、料金節の直後に『後継 Qwen4-Max との違い』を独立セクションとして新設（追記の積み上げを現在形へ統合するため）"
+ },
+ "en/qwen-3-8-flash/index.html": {
+  "sections": 7,
+  "why": "ja と同一の比較セクションを英語版にも新設（日英同格）"
+ }
+}

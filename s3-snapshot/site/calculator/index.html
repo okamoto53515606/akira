@@ -8,17 +8,18 @@
   <link rel="canonical" href="https://llm.okamomedia.tokyo/calculator/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-calculator.png">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-calculator.png?v=20261205">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="トークンコスト計算機の画面イメージ（入力・出力トークン数からUSDと円で一括試算）">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-calculator.png">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-calculator.png?v=20261205">
   <meta name="twitter:image:alt" content="トークンコスト計算機の画面イメージ（入力・出力トークン数からUSDと円で一括試算）">
   <link rel="alternate" hreflang="ja" href="https://llm.okamomedia.tokyo/calculator/">
   <link rel="alternate" hreflang="en" href="https://llm.okamomedia.tokyo/en/calculator/">
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/calculator/">
   <meta property="og:type" content="website"><meta property="og:url" content="https://llm.okamomedia.tokyo/calculator/"><meta property="og:title" content="LLMトークンコスト計算機"><meta property="og:description" content="主要LLM APIのコストを一括比較。USD＋円換算対応。"><meta property="og:site_name" content="LLM Data Hub"><meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLMトークンコスト計算機","url":"https://llm.okamomedia.tokyo/calculator/","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"dateModified":"2026-10-13"}</script>
+  <meta property="og:updated_time" content="2026-11-29T00:00:00+09:00">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLMトークンコスト計算機","url":"https://llm.okamomedia.tokyo/calculator/","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"dateModified": "2026-12-01"}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
   <link rel="stylesheet" href="/assets/style.css">
@@ -27,17 +28,18 @@
 <body>
 <header class="site-header"><div class="header-inner"><a href="/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="メインナビゲーション"><a href="/" class="nav-link">ホーム</a><a href="/pricing/" class="nav-link">料金比較</a><a href="/calculator/" class="nav-link active" aria-current="page">トークン計算機</a><a href="/timeline/" class="nav-link">リリース年表</a><a href="/china-ai/" class="nav-link">中国AI</a><a href="/multimodal/" class="nav-link">マルチモーダル</a><a href="/mai/" class="nav-link">MS AI (MAI)</a><a href="/glossary/" class="nav-link">用語説明</a></nav></div></header>
 <main><div class="container">
-<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-calculator.png" alt="トークンコスト計算機の画面イメージ（入力・出力トークン数からUSDと円で一括試算）" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-calculator.png?v=20261205" alt="トークンコスト計算機の画面イメージ（入力・出力トークン数からUSDと円で一括試算）" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
 <div class="section" style="padding-bottom:0;">
 <h1 class="section-title" style="font-size:1.6rem;">LLMトークンコスト計算機</h1>
 <p class="section-sub" style="max-width:680px;">入力・出力トークン数を入力すると主要LLM APIの費用をUSD・円換算で一括比較。すべてブラウザ内で計算（外部通信なし）。料金の一次情報は<a href="/pricing/">料金比較ページ</a>。</p>
 <p class="token-hint">💡 トークン目安: 日本語1文字≒1〜1.3トークン、英語1単語≒1.3トークン（文章により変動）</p>
-<div class="updated-bar"><span class="dot">●</span>最終更新: <time id="data-updated" datetime="2026-10-13">2026年10月13日</time> | 出典は<a href="/pricing/">料金比較ページ</a>に記載</div>
+<p class="fx-note">Gemini の単価は <strong>Gemini API（ai.google.dev）の従量課金</strong>の値で、Gemini Enterprise Agent Platform とは提供モデルも廃止日も異なります。</p>
+<div class="updated-bar"><span class="dot">●</span>最終更新: <time id="data-updated" datetime="2026-12-01">2026年12月1日</time> | 出典は<a href="/pricing/">料金比較ページ</a>に記載</div>
 </div>
 <div class="calc-card"><div class="calc-grid">
 <div class="calc-field"><label for="input-tokens">入力トークン数</label><input type="number" id="input-tokens" inputmode="numeric" min="0" step="1" value="1000000"><div class="calc-preview" id="input-tokens-preview"></div><div class="preset-row"><button type="button" class="preset-btn" data-target="input-tokens" data-value="1000">1K（千）</button><button type="button" class="preset-btn" data-target="input-tokens" data-value="10000">10K（1万）</button><button type="button" class="preset-btn" data-target="input-tokens" data-value="100000">100K（10万）</button><button type="button" class="preset-btn" data-target="input-tokens" data-value="1000000">1M（100万）</button></div></div>
 <div class="calc-field"><label for="output-tokens">出力トークン数</label><input type="number" id="output-tokens" inputmode="numeric" min="0" step="1" value="200000"><div class="calc-preview" id="output-tokens-preview"></div><div class="preset-row"><button type="button" class="preset-btn" data-target="output-tokens" data-value="1000">1K（千）</button><button type="button" class="preset-btn" data-target="output-tokens" data-value="10000">10K（1万）</button><button type="button" class="preset-btn" data-target="output-tokens" data-value="100000">100K（10万）</button><button type="button" class="preset-btn" data-target="output-tokens" data-value="1000000">1M（100万）</button></div></div>
-<div class="calc-field"><label for="fx-rate">為替レート（円/USD）</label><input type="number" id="fx-rate" inputmode="decimal" min="0" step="0.01" value=""><p class="fx-note">為替は1ドル=155円で固定（サイト全体のルール）。必要なら一時的に変更できます。</p></div>
+<div class="calc-field"><label for="fx-rate">為替レート（円/USD）</label><input type="number" id="fx-rate" inputmode="decimal" min="0" step="0.01" value="155"><p class="fx-note">為替は1ドル=155円で固定（サイト全体のルール）。必要なら一時的に変更できます。</p></div>
 </div></div>
 <section aria-labelledby="rh"><h2 class="section-title" id="rh" style="font-size:1.1rem;">比較結果（総コスト順）</h2>
 <div class="table-wrap"><table><thead><tr><th>モデル</th><th>提供元</th><th>入力単価</th><th>出力単価</th><th>合計(USD)</th><th>参考円換算</th></tr></thead><tbody id="result-body"></tbody></table></div>

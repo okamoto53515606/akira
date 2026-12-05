@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DeepSeek V4.1 Flash のAzureデプロイ手順と料金【az CLI実測・$0.15/$0.60】 — LLM Data Hub</title>
-  <meta name="description" content="DeepSeek V4.1 Flash（現行版 DeepSeek-V4.1-Flash-1017）の料金・スペック・ベンチマークと、Microsoft Foundry（Azure）での az CLI デプロイ実測（capacity 20＝20RPM/20,000TPM、つまずき付き）、Web検索/Fetch/OCR/音声API、VS Code GitHub Copilot Chat の導入手順、FAQ を一次情報でまとめました。オフピーク$0.15/$0.60・ピーク$0.30/$1.20・cache hit $0.003（2026-11-17 再確認）。2026年11月17日更新。">
+  <meta name="description" content="DeepSeek V4.1 Flash（現行版 DeepSeek-V4.1-Flash-1017）の料金・スペック・ベンチマークと、Microsoft Foundry（Azure）のカタログ（2026-10-17／09-10）と az CLI デプロイ実測（capacity 20＝20RPM/20,000TPM、つまずき付き）、Web検索/Fetch/OCR/音声API、VS Code GitHub Copilot Chat の導入手順、FAQ を一次情報でまとめました。オフピーク$0.15/$0.60・ピーク$0.30/$1.20・cache hit $0.003。2026年11月28日更新。">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/deepseek-v4-1-flash/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-deepseek-v4-1-flash.png?v=20261117">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-deepseek-v4-1-flash.png?v=20261205">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DeepSeek V4.1 Flash: オフピーク入力$0.15・出力$0.60、現行版 V4.1-Flash-1017">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-deepseek-v4-1-flash.png?v=20261117">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-deepseek-v4-1-flash.png?v=20261205">
   <meta name="twitter:image:alt" content="DeepSeek V4.1 Flash: オフピーク入力$0.15・出力$0.60、現行版 V4.1-Flash-1017">
   <link rel="alternate" hreflang="ja" href="https://llm.okamomedia.tokyo/deepseek-v4-1-flash/">
   <link rel="alternate" hreflang="en" href="https://llm.okamomedia.tokyo/en/deepseek-v4-1-flash/">
@@ -22,7 +22,7 @@
   <meta property="og:type"        content="article">
   <meta property="og:url"         content="https://llm.okamomedia.tokyo/deepseek-v4-1-flash/">
   <meta property="og:title"       content="DeepSeek V4.1 Flash を Azure で使う — 料金・az CLIデプロイ実測・ベンチマーク・Copilot 導入">
-  <meta property="og:description" content="現行版は DeepSeek-V4.1-Flash-1017（2026-10-17）。料金はオフピーク入力$0.15／出力$0.60（ピークは倍）で V4 Pro より大幅に安く、1Mコンテキスト・384K出力・画像入力に対応。Microsoft Foundry（Azure）での az CLI デプロイ実測（2026-09-28・capacityの実数とつまずき付き）と、Web検索/Fetch/OCR/音声APIの料金も掲載。">
+  <meta property="og:description" content="現行版は DeepSeek-V4.1-Flash-1017（2026-10-17）。料金はオフピーク入力$0.15／出力$0.60（ピークは倍）で V4 Pro より大幅に安く、1Mコンテキスト・384K出力・画像入力に対応。Microsoft Foundry（Azure）での az CLI デプロイ実測（2026-09-28・capacityの実数とつまずき付き）と、Azure カタログの2エントリ（Version 2026-10-17／2026-09-10）、Web検索/Fetch/OCR/音声APIの料金も掲載。">
   <meta property="og:site_name"   content="LLM Data Hub">
   <meta name="twitter:card"       content="summary_large_image">
 
@@ -33,7 +33,7 @@
     "@type": "TechArticle",
     "headline": "DeepSeek V4.1 Flash 実践ガイド — 料金・ベンチマーク・Azure AI Foundry／GitHub Copilot 導入手順",
     "datePublished": "2026-09-11",
-    "dateModified": "2026-11-17",
+    "dateModified": "2026-11-28",
     "author": { "@type": "Organization", "name": "okamoちゃんねる" },
     "publisher": { "@type": "Organization", "name": "okamoちゃんねる" },
     "url": "https://llm.okamomedia.tokyo/deepseek-v4-1-flash/",
@@ -103,7 +103,7 @@
 
   <main>
     <div class="container">
-<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-deepseek-v4-1-flash.png?v=20261117" alt="このページの内容を1枚にまとめた画像" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-deepseek-v4-1-flash.png?v=20261205" alt="このページの内容を1枚にまとめた画像" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
 
 
       <div class="section" style="padding-bottom:0;">
@@ -118,8 +118,8 @@
 
         <div class="updated-bar">
           <span class="dot">●</span>
-          最終更新: <time datetime="2026-11-17">2026年11月17日</time>
-          &ensp;|&ensp; 一次情報を最終確認: 2026-11-17（<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">公式料金ページ</a>・<a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a>・<a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">Microsoft Foundry モデルカタログ</a>）
+          最終更新: <time datetime="2026-11-28">2026年11月28日</time>
+          &ensp;|&ensp; 一次情報を最終確認: 2026-11-28（<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">公式料金ページ</a>・<a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a>・Microsoft Foundry モデルカタログ <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1017</a> / <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">DeepSeek-V4.1-Flash</a>）
         </div>
       </div>
 
@@ -150,7 +150,7 @@
 <p class="section-sub"><code>deepseek-flash</code> が指すのは <strong>DeepSeek-V4.1-Flash-1017</strong>（2026-10-17 版）です。料金とAPIの呼び方は 2026-09-10 のリリース時から変わっていません。</p>
 <div class="key-box">
   <ul>
-    <li><strong>モデル名は <code>deepseek-flash</code> のまま。</strong>公式の逐語は「DeepSeek V4.1 Flash has been upgraded to DeepSeek-V4.1-Flash-1017. … The API calling method and pricing remain unchanged — simply use deepseek-flash to access the latest model.」</li>
+    <li><strong>モデル名は <code>deepseek-flash</code> ひとつで、1017 を指します。</strong>公式の逐語は「DeepSeek V4.1 Flash has been upgraded to DeepSeek-V4.1-Flash-1017. … The API calling method and pricing remain unchanged — simply use deepseek-flash to access the latest model.」</li>
     <li><strong>性能が上がり、実行時間と出力長は短くなりました。</strong>公式は「タスク実行時間と出力長を削減し、低コスト・高速で完了できる」と明記しています。DeepSeek Harness は <strong>0.2.1-rc.1 以降</strong>が推奨です。数値は<a href="#bench-heading">公式ベンチマーク</a>にまとめました。</li>
     <li><strong>2026-11-13 にアプリ向けAPIが一通り開放されました。</strong>Web検索・Deep thinking search・ファイル入力（PDF/Office/画像）・URL読み取り・モデルセーフティが既存APIのパラメータで使え、単体APIとして Search / Fetch / OCR / ASR / TTS も提供されています。</li>
   </ul>
@@ -172,7 +172,7 @@
 <tr><td class="model-name">Text to Speech（TTS）</td><td>10,000 文字</td><td class="price">$0.45<br><small>（期間限定50%オフ $0.225）</small></td></tr>
 <tr><td class="model-name">Speech to Text（ASR）</td><td>音声1時間</td><td class="price">$0.116<br><small>（期間限定50%オフ $0.058）</small></td></tr>
 </tbody></table></div>
-<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">※ トークン課金とは別建てです。Search / Fetch は「成功したリクエスト」単位で、APIを直接叩いてもモデルがツールとして使っても同じ単価。トークン単価（Flash: キャッシュヒット $0.003／ミス $0.15／出力 $0.60、いずれもオフピーク）は 2026-11-17 の再取得でも変化なしでした。</p>
+<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">※ トークン課金とは別建てです。Search / Fetch は「成功したリクエスト」単位で、APIを直接叩いてもモデルがツールとして使っても同じ単価。トークン単価（Flash: キャッシュヒット $0.003／ミス $0.15／出力 $0.60、いずれもオフピーク）は 2026-11-28 時点の公式料金ページの値です。</p>
 
 <h3 style="font-size:1rem;margin:1.6rem 0 .5rem;">Search / Fetch のエンドポイント</h3>
 <div class="table-wrap"><table><thead><tr><th>項目</th><th>公式ドキュメントの記載</th></tr></thead><tbody>
@@ -182,7 +182,7 @@
 <tr><td class="model-name">Search の制約</td><td>query は1〜128文字（空白のみ不可）、count は1〜50（既定10）、need_content の既定は false</td></tr>
 <tr><td class="model-name">Fetch の制約</td><td>url は8192文字以内の HTTP/HTTPS。取得は対象サイトの可用性・アクセス方針に依存（逐語: “Fetching is subject to the target site's availability and access policies.”）</td></tr>
 </tbody></table></div>
-<p style="font-size:.78rem;color:var(--c-muted);">出典: <a href="https://api-docs.deepseek.com/guides/search" target="_blank" rel="noopener">Search &amp; Fetch</a>・<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing</a>・<a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a>（2026-11-17 取得）。</p>
+<p style="font-size:.78rem;color:var(--c-muted);">出典: <a href="https://api-docs.deepseek.com/guides/search" target="_blank" rel="noopener">Search &amp; Fetch</a>・<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing</a>・<a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a>（2026-11-28 取得）。</p>
 </section>
 
 <section class="section" style="padding-top:1.5rem;" aria-labelledby="key-heading">
@@ -191,17 +191,17 @@
           <ul>
             <li><strong>現行の主力は V4.1 Flash（現行版 <code>DeepSeek-V4.1-Flash-1017</code>）。</strong>モデルID（APIリクエストで指定する文字列）は <code>deepseek-flash</code>（VS Code 側の表示・選択肢は拡張機能の更新により異なる場合があります）。コンテキスト1M・最大出力384K・ネイティブ画像入力対応。</li>
             <li><strong>料金は V4 Pro より大幅に安い。</strong>入力（cache miss）オフピーク $0.15 / ピーク $0.30、出力 オフピーク $0.60 / ピーク $1.20（USD・1Mトークンあたり）。参考として V4 Pro は入力オフピーク $0.66 / 出力オフピーク $1.98 です。</li>
-            <li><strong>V4 Pro（<code>deepseek-v4-pro</code>／現行版 <code>DeepSeek-V4-Pro-0813</code>）も提供中です。</strong>専用の料金体系のままで、V4.1 Flash への統合はされていません。<code>deepseek-v4-pro</code> を指すコードは書き換え不要です（<a href="#pro-heading">後述</a>）。</li>
+            <li><strong>V4 Pro（<code>deepseek-v4-pro</code>／現行版 <code>DeepSeek-V4-Pro-0813</code>）も提供中です。</strong>専用の料金体系を持ち、V4.1 Flash の価格体系とは別建てです。<code>deepseek-v4-pro</code> を指すコードは書き換え不要です（<a href="#pro-heading">後述</a>）。</li>
           </ul>
         </div>
       </section>
 
       <!-- ===== 料金 ===== -->
       <section class="section" style="padding-top:0;" aria-labelledby="price-heading">
-        <h2 class="section-title" id="price-heading" style="font-size:1.2rem;">公式料金（2026-11-17 再確認）</h2>
+        <h2 class="section-title" id="price-heading" style="font-size:1.2rem;">公式料金（2026-11-28 確認）</h2>
         <p class="section-sub">単位は USD / 1Mトークン。オフピークはピークの半額です。</p>
 
-        <div class="screenshot-note">✅ api-docs.deepseek.com の Models &amp; Pricing を直接確認（<strong>2026-11-17 に再取得し、単価・ピーク時間帯・レガシー名の注記が変わっていないことを確認</strong>）。</div>
+        <div class="screenshot-note">✅ api-docs.deepseek.com の Models &amp; Pricing を直接確認（<strong>2026-11-28 取得。単価・ピーク時間帯・レガシー名の注記</strong>）。</div>
 
         <div class="table-wrap">
           <table class="peak-table">
@@ -234,7 +234,7 @@
           </table>
         </div>
 
-        <p style="font-size:.78rem;color:var(--c-muted);">⏰ <strong>ピーク時間帯</strong>: 01:00-04:00 UTC と 06:00-10:00 UTC の <strong>月〜金のみ（中国の祝日を除く）</strong>（<strong>日本時間 10:00-13:00 / 15:00-19:00</strong>／北京時間 09:00-12:00 / 14:00-18:00）。<strong>土日と中国の祝日は終日オフピーク</strong>です。ピーク/オフピーク制は 2026-08-16 16:00 UTC 発効で、公式料金ページの注記（2）に「月〜金（中国の祝日を除く）」と記載されています。一次情報: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">api-docs.deepseek.com</a>（2026-11-17 再確認）。</p>
+        <p style="font-size:.78rem;color:var(--c-muted);">⏰ <strong>ピーク時間帯</strong>: 01:00-04:00 UTC と 06:00-10:00 UTC の <strong>月〜金のみ（中国の祝日を除く）</strong>（<strong>日本時間 10:00-13:00 / 15:00-19:00</strong>／北京時間 09:00-12:00 / 14:00-18:00）。<strong>土日と中国の祝日は終日オフピーク</strong>です。ピーク/オフピーク制は 2026-08-16 16:00 UTC 発効で、公式料金ページの注記（2）に「月〜金（中国の祝日を除く）」と記載されています。一次情報: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">api-docs.deepseek.com</a>（2026-11-28 再確認）。</p>
 
         <p style="font-size:.86rem;color:var(--c-muted);margin-top:.8rem;">コスト試算は <a href="/calculator/">トークン計算機</a>で、V4.1 Flash のオフピーク／ピーク両方が選べます。他社モデルとの比較は <a href="/pricing/#dh">料金比較（DeepSeek）</a>を参照してください。</p>
       </section>
@@ -260,14 +260,14 @@
             <thead><tr><th>モデル名</th><th>状態</th><th>実挙動</th></tr></thead>
             <tbody>
               <tr><td class="model-name"><code>deepseek-flash</code></td><td>現行</td><td><code>DeepSeek-V4.1-Flash-1017</code>。ネイティブ Vision 対応・低単価。新規実装の第一候補</td></tr>
-              <tr><td class="model-name"><code>deepseek-v4-pro</code></td><td><strong>提供中</strong></td><td><code>DeepSeek-V4-Pro-0813</code>。V4 Pro 専用の料金で課金。Vision 非対応・同時実行数 500</td></tr>
-              <tr><td class="model-name"><code>deepseek-v4-flash</code></td><td>退役済み</td><td>互換のため一時的に受理。V4.1 Flash が処理し Flash 価格で課金</td></tr>
-              <tr><td class="model-name"><code>deepseek-v4-flash-vision-exp</code></td><td>退役済み</td><td>同上（旧 Vision 実験版も V4.1 Flash へ統合）</td></tr>
+              <tr><td class="model-name"><code>deepseek-v4-pro</code></td><td>現行</td><td><code>DeepSeek-V4-Pro-0813</code>。V4 Pro 専用の料金で課金。Vision 非対応・同時実行数 500</td></tr>
+              <tr><td class="model-name"><code>deepseek-v4-flash</code></td><td>終了</td><td>互換のため一時的に受理。V4.1 Flash が処理し Flash 価格で課金</td></tr>
+              <tr><td class="model-name"><code>deepseek-v4-flash-vision-exp</code></td><td>終了</td><td>同上（旧 Vision 実験版も V4.1 Flash へ統合）</td></tr>
               <tr><td class="model-name"><code>deepseek-chat</code> / <code>deepseek-reasoner</code></td><td>終了</td><td>旧エイリアスは 2026-07-24 に終了</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:.78rem;color:var(--c-muted);">出典: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing の注記(1)(2)</a>・<a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a>（2026-11-17 取得）。V4 Pro の位置づけは<a href="/deepseek-v4-pro/">V4 Pro のまとめ</a>に記載しています。</p>
+        <p style="font-size:.78rem;color:var(--c-muted);">出典: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing の注記(1)(2)</a>・<a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a>（2026-11-28 取得）。V4 Pro の位置づけは<a href="/deepseek-v4-pro/">V4 Pro のまとめ</a>に記載しています。</p>
       </section>
 
       <!-- ===== スペック ===== -->
@@ -279,7 +279,7 @@
             <thead><tr><th>項目</th><th>V4.1 Flash（<code>deepseek-flash</code>）</th></tr></thead>
             <tbody>
               <tr><td class="model-name">モデルバージョン</td><td><code>DeepSeek-V4.1-Flash-1017</code>（公式の MODEL VERSION・2026-10-17）</td></tr>
-              <tr><td class="model-name">Azure のカタログ</td><td><code>DeepSeek-V4.1-Flash</code> / Version <code>2026-09-10</code>（Preview・1000k context・128k output）※本家の 1017 より前の版</td></tr>
+              <tr><td class="model-name">Azure のカタログ</td><td>2エントリ併載 — <code>DeepSeek-V4.1-Flash-1017</code> / Version <code>2026-10-17</code> と <code>DeepSeek-V4.1-Flash</code> / Version <code>2026-09-10</code>（いずれも Preview・1000k context・128k output・Input type <code>text</code>）。<a href="#azure-catalog-entries">一覧</a></td></tr>
               <tr><td class="model-name">コンテキスト長</td><td>1M トークン</td></tr>
               <tr><td class="model-name">最大出力</td><td>384K トークン（公式表記 MAXIMUM: 384K）</td></tr>
               <tr><td class="model-name">thinking mode</td><td>non-thinking / thinking の両対応（<strong>thinking が既定</strong>）</td></tr>
@@ -293,7 +293,7 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:.78rem;color:var(--c-muted);">出典: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">api-docs.deepseek.com Models &amp; Pricing</a>（2026-11-17 取得）。同時実行数の詳細は公式の Rate Limit &amp; Isolation を参照してください。</p>
+        <p style="font-size:.78rem;color:var(--c-muted);">出典: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">api-docs.deepseek.com Models &amp; Pricing</a>（2026-11-28 取得）。同時実行数の詳細は公式の Rate Limit &amp; Isolation を参照してください。</p>
       </section>
 
       <!-- ===== ベンチマーク ===== -->
@@ -345,25 +345,39 @@
           </div>
         </div>
 
-        <p style="font-size:.86rem;color:var(--c-muted);">💡 モデル名をコードから直接指定する場合は <code>deepseek-flash</code> を使います。既存コードが <code>deepseek-v4-pro</code> を指している場合も、そのまま動き続けます（V4 Pro は 2026-09-14 以降も提供継続。詳細は<a href="#pro-heading">上記</a>）。</p>
+        <p style="font-size:.86rem;color:var(--c-muted);">💡 モデル名をコードから直接指定する場合は <code>deepseek-flash</code> を使います。既存コードが <code>deepseek-v4-pro</code> を指していても、書き換えずに動き続けます（V4 Pro は 2026-09-14 以降も提供継続。詳細は<a href="#pro-heading">上記</a>）。</p>
         <p style="font-size:.78rem;color:var(--c-muted);">運営者の導入記録（2026-07-04・V4 Pro 時点のもの）: <a href="https://github.com/okamoto53515606/akira/blob/main/docs/deepseek-v4-pro-guide.md" target="_blank" rel="noopener">okamoちゃんねるの導入手順メモ</a></p>
       </section>
 
       <!-- ===== Azure AI Foundry で動かす ===== -->
       <section class="section" style="padding-top:0;" aria-labelledby="azure-heading">
         <h2 class="section-title" id="azure-heading" style="font-size:1.2rem;">Azure AI Foundry（Microsoft Foundry）で動かす — DeepSeek-V4.1-Flash を CLI でデプロイ（2026-09-28 実測）</h2>
-          <p class="section-sub" style="font-size:.92rem;">Azure の DeepSeek 料金タブに V4.1-Flash の行はなく、配布は <strong>Microsoft Foundry のモデルカタログ（Direct from Azure）</strong>からです。カタログの掲載は <strong>Version <code>2026-09-10</code></strong>（Preview）で、DeepSeek 本家の <code>V4.1-Flash-1017</code> より前の版です（下記の手順は 2026-09-28 実測）。</p>
+          <p class="section-sub" style="font-size:.92rem;">配布元は <strong>Microsoft Foundry のモデルカタログ（Direct from Azure）</strong>で、カタログには <strong><code>DeepSeek-V4.1-Flash-1017</code>（Version <code>2026-10-17</code>）と <code>DeepSeek-V4.1-Flash</code>（Version <code>2026-09-10</code>）の2エントリが併載</strong>されています（下記の手順は 2026-09-28 実測）。</p>
         <p class="section-sub">
           DeepSeek 自社 API だけでなく、Microsoft Azure の <strong>Azure AI Foundry（Microsoft Foundry）</strong> 経由でも DeepSeek 系モデルを使えます。
           2026年9月28日の実測では、<strong><code>DeepSeek-V4.1-Flash</code>（カタログの version は <code>2026-09-10</code>）を <code>az</code> CLI でデプロイし、OpenAI 互換エンドポイントから応答を取得するところまで通りました</strong>。ここでは ①提供状況 ②デプロイ ③クォータ（capacity）の決め方 ④疎通確認 ⑤つまずきどころ の順に、実際に実行したコマンドで示します。
         </p>
 
+        <h3 style="font-size:1rem;margin:1.5rem 0 .6rem;" id="azure-catalog-entries">モデルカタログの2エントリ（Direct from Azure）</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <caption style="display:none;">Microsoft Foundry モデルカタログの DeepSeek-V4.1-Flash 系エントリ</caption>
+            <thead><tr><th>カタログのモデル名</th><th>Version</th><th>状態</th><th>コンテキスト</th><th>トークン上限</th></tr></thead>
+            <tbody>
+              <tr><td class="model-name"><code>DeepSeek-V4.1-Flash-1017</code></td><td><code>2026-10-17</code></td><td>Preview</td><td>1000k</td><td>128k output</td></tr>
+              <tr><td class="model-name"><code>DeepSeek-V4.1-Flash</code></td><td><code>2026-09-10</code></td><td>Preview</td><td>1000k</td><td>128k output</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.78rem;color:var(--c-muted);">両エントリとも Type: Chat completion ／ Input type <code>text</code> ／ Output type <code>text</code>。デプロイは <code>--model-name</code> と <code>--model-version</code> の組み合わせで選び、受け付ける値は <code>list-models</code> の戻り値で確認します。カタログの 1017 のページには “DeepSeek-V4.1-Flash-1017 is a minor update to DeepSeek-V4.1-Flash” と記載されています。<br>Version 列はカタログの版の識別子で、DeepSeek 本家のリリース日（2026-09-10 の初回リリース／2026-10-17 の 1017 アップデート告知）とは別の項目として扱っています。出典: <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1017</a>・<a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">DeepSeek-V4.1-Flash</a>（2026-11-28 取得）。</p>
+
         <div class="screenshot-note">
-          ℹ️ <strong>Azure 側の掲載状況（2026-11-17 にモデルカタログを確認）</strong>
+          ℹ️ <strong>Azure 側の掲載状況（2026-11-28 にモデルカタログを確認）</strong>
           <ul style="margin:.5rem 0 0;padding-left:1.2em;">
-            <li><strong>モデルカタログ</strong>: <code>DeepSeek-V4.1-Flash</code> が「Direct from Azure」で掲載。<strong>Version 2026-09-10 / Chat completion / Lifecycle: Preview / Context window 1000k / Token limits 128k output</strong>。入力の表記は <code>text</code> ですが、DeepSeek 本家は画像入力対応を明記しており、<strong>カタログの記載と食い違います</strong>。</li>
-            <li><strong>版が本家より古い</strong>: 本家の現行版は <code>V4.1-Flash-1017</code>（2026-10-17）ですが、<strong>カタログの版は 2026-09-10 のまま</strong>です。新しい版を前提にしないでください。</li>
-            <li><strong>料金ページ</strong>: DeepSeek タブに V4.1-Flash の行はありません（掲載は V4 Pro / V4 Flash / V4 Flash 0731 / V3.1）。価格は Foundry ブログの告知値を参照し、契約前にポータルで確認してください。</li>
+            <li><strong>モデルカタログ</strong>: 2エントリが併載。どちらも「Direct from Azure」で、Lifecycle は Preview、Context window 1000k / Token limits 128k output、Input type は <code>text</code>。</li>
+            <li><strong>どちらを使うか</strong>: 1017 は 2026-10-17 の Version、<code>DeepSeek-V4.1-Flash</code> は 2026-09-10 の Version。デプロイ時に <code>--model-name</code> と <code>--model-version</code> で明示します。</li>
+            <li><strong>入力の型</strong>: カタログの表記は <code>text</code> で、DeepSeek 本家が明記する画像入力とは食い違います。</li>
+            <li><strong>料金ページ</strong>: Azure の DeepSeek タブの掲載は V4 Pro / V4 Flash / V4 Flash 0731 / V3.1。V4.1-Flash の価格は Foundry ブログの告知値を参照し、契約前にポータルで確認してください。</li>
           </ul>
           → <strong>「ドキュメントに無いから使えない」と決めつけず、自分のアカウントで <code>list-models</code> を叩いて実物を確認する</strong>のが確実です（STEP 3）。
         </div>
@@ -428,7 +442,7 @@ az provider show --namespace Microsoft.CognitiveServices --query registrationSta
   --yes</code></pre>
 
         <h3 style="font-size:1rem;margin:1.5rem 0 .6rem;">STEP 3 — DeepSeek-V4.1-Flash をデプロイ</h3>
-        <p style="font-size:.86rem;color:var(--c-muted);">まず利用可能なモデルとバージョンを確認し、その値でデプロイします。<strong>この「実物を確認してからデプロイ」が、ドキュメントが遅れている時期でも安全に進めるコツです。</strong></p>
+        <p style="font-size:.86rem;color:var(--c-muted);">まず利用可能なモデルとバージョンを確認し、その値でデプロイします。<strong>この「実物を確認してからデプロイ」が、カタログに複数の版が並ぶときに取り違えないコツです。</strong></p>
         <pre class="cmd"><code># デプロイ可能な DeepSeek 系モデルとバージョンを確認
 az cognitiveservices account list-models \
   -n "&lt;ACCOUNT_NAME&gt;" -g "&lt;RESOURCE_GROUP&gt;" \
@@ -450,7 +464,7 @@ az cognitiveservices account list-deployments \
   -n "&lt;ACCOUNT_NAME&gt;" -g "&lt;RESOURCE_GROUP&gt;" \
   --query "[].{name:name,model:properties.model.name,version:properties.model.version,sku:sku}" -o json</code></pre>
         <p style="font-size:.8rem;color:var(--c-muted);">
-          💡 2026-09-28 の実測では <code>list-models</code> に <code>DeepSeek-V4.1-Flash</code>（version <code>2026-09-10</code>、format <code>DeepSeek</code>）が返り、そのままデプロイできました。バージョン文字列は環境で違うことがあるため、<strong>記事の値をそのまま貼らず、<code>list-models</code> の戻り値を使ってください</strong>。
+          💡 2026-09-28 の実測では <code>list-models</code> に <code>DeepSeek-V4.1-Flash</code>（version <code>2026-09-10</code>、format <code>DeepSeek</code>）が返り、その値を指定してデプロイできました。バージョン文字列は環境で違うことがあるため、<strong>記事の値を貼らず、<code>list-models</code> の戻り値を使ってください</strong>。カタログには <code>DeepSeek-V4.1-Flash-1017</code>（2026-10-17）と <code>DeepSeek-V4.1-Flash</code>（2026-09-10）の2エントリが並ぶので、<code>--model-name</code> と <code>--model-version</code> の両方を明示します。
         </p>
 
         <div class="warn-box">
@@ -500,14 +514,14 @@ export DEPLOYMENT_NAME="&lt;DEPLOYMENT_NAME&gt;"</code></pre>
   }'</code></pre>
         <p style="font-size:.84rem;color:var(--c-muted);">
           ✅ 応答 JSON が返れば疎通完了です。<code>model</code> にデプロイ名を渡している点に注意してください（モデル名 <code>DeepSeek-V4.1-Flash</code> を渡すと 404 などになることがあります）。
-          <code>-D -</code> を付けると<strong>レート制限ヘッダ（<code>x-ratelimit-limit-requests</code> / <code>x-ratelimit-limit-tokens</code>）がそのまま見える</strong>ので、capacity が意図どおり効いているか確認できます。環境変数にキーを置きたくない場合は <code>-H "api-key: &lt;API_KEY&gt;"</code> を直接指定します。
+          <code>-D -</code> を付けると<strong>レート制限ヘッダ（<code>x-ratelimit-limit-requests</code> / <code>x-ratelimit-limit-tokens</code>）が応答ヘッダに現れる</strong>ので、capacity が意図どおり効いているか確認できます。環境変数にキーを置きたくない場合は <code>-H "api-key: &lt;API_KEY&gt;"</code> を直接指定します。
           Entra ID（旧 Azure AD）で認証する場合は、公式チュートリアルにあるとおり <code>DefaultAzureCredential</code> 等でスコープ <code>https://ai.azure.com/.default</code> のトークンを取得する方式も使えます。
         </p>
 
         <div class="warn-box">
           <h2 id="sec-12">⚠️ Azure 経由で固有のつまずきどころ</h2>
           <ul>
-            <li><strong>DeepSeek 固有の <code>thinking</code> パラメータは Azure 側では通りません。</strong>実測では <code>{"thinking": {"type": "enabled"}}</code> を含めると <strong>HTTP 400</strong> が返り、<code>reasoning_effort</code> だけが受け付けられました。自社 API のコードをそのまま流用するときは、この2行を必ず見直してください。</li>
+            <li><strong>DeepSeek 固有の <code>thinking</code> パラメータは Azure 側では通りません。</strong>実測では <code>{"thinking": {"type": "enabled"}}</code> を含めると <strong>HTTP 400</strong> が返り、<code>reasoning_effort</code> だけが受け付けられました。自社 API のコードを流用するときは、この2行を必ず見直してください。</li>
             <li>Foundry ブログの説明では、このモデルの推論努力は<strong>「1〜100 の連続値」</strong>で制御するとされています（自社 API は <code>low</code> / <code>high</code> / <code>max</code> の3段階）。<strong>パラメータの体系が違う</strong>ので、移行時はいったん小さく試してください。</li>
             <li>モデルカタログのカード表記は <strong>Context window 1000k / Token limits 128k output</strong> です。DeepSeek 側が公表している最大出力 384K と食い違うため、<strong>実際の上限は自分のアカウントで確認</strong>してください。</li>
             <li>モデル名・バージョンは環境依存です。記事の値で固定せず <code>list-models</code> を使ってください。</li>
@@ -553,12 +567,12 @@ The subscription is not registered to use namespace 'Microsoft.CognitiveServices
           💰 <strong>Azure 経由の料金（Microsoft の告知値）</strong>:
           Foundry ブログ（2026-09-25 更新）の表では、<strong>Direct from Azure（Global Standard）が入力 $0.30 / 出力 $1.20 / cached input $0.006</strong>、
           <strong>Fireworks on Foundry（Standard Global）が入力 $0.37 / 出力 $1.50 / cached input $0.007</strong>（いずれも USD / 1Mトークン）。
-          Direct from Azure の値は DeepSeek 自社 API の<strong>ピーク単価と同じ水準</strong>です。ただし <strong>Azure の料金ページには V4.1-Flash の行がありません（DeepSeek タブの掲載は V4 Pro / V4 Flash / V4 Flash 0731 / V3.1）</strong>ため、契約前に
+          Direct from Azure の値は DeepSeek 自社 API の<strong>ピーク単価と同じ水準</strong>です。ただし <strong>Azure の料金ページ（DeepSeek タブ）の掲載は V4 Pro / V4 Flash / V4 Flash 0731 / V3.1</strong>なので、V4.1-Flash の価格は契約前に
           <a href="https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/deepseek/" target="_blank" rel="noopener">Azure の Foundry Models 料金ページ</a>または Azure ポータルで必ずご確認ください。
         </div>
 
         <p style="font-size:.78rem;color:var(--c-muted);">
-          出典: <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">Microsoft Foundry モデルカタログ — DeepSeek-V4.1-Flash</a>（Version 2026-09-10 / Preview / Context window 1000k・2026-11-17 確認）、
+          出典: Microsoft Foundry モデルカタログ — <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1017</a>（Version 2026-10-17）・<a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">DeepSeek-V4.1-Flash</a>（Version 2026-09-10）（いずれも Preview / Context window 1000k / 128k output・2026-11-28 確認）、
           <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/deepseek-v4-1-flash-is-coming-to-microsoft-foundry/4556431" target="_blank" rel="noopener">Foundry ブログ — DeepSeek-V4.1-Flash is coming to Microsoft Foundry</a>（2026-09-25 更新／2経路と料金表）、
           <a href="https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest" target="_blank" rel="noopener">az cognitiveservices account deployment</a>（ms.date 2026-09-01）、
           <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/quotas-limits" target="_blank" rel="noopener">Foundry Models quotas and limits</a>（TPM/RPM の考え方・429）、
@@ -574,27 +588,27 @@ The subscription is not registered to use namespace 'Microsoft.CognitiveServices
         <p style="font-size:.88rem;color:var(--c-muted);">A. 1Mトークンあたり、入力（cache miss）がオフピーク $0.15・ピーク $0.30、入力（cache hit）がオフピーク $0.003・ピーク $0.006、出力がオフピーク $0.60・ピーク $1.20 です。ピークは平日の 01:00-04:00 UTC と 06:00-10:00 UTC（日本時間 10:00-13:00 / 15:00-19:00）で、土日は終日オフピーク。オフピークはピークの半額です。</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. 9月14日以降に <code>deepseek-v4-pro</code> を使うとどうなりますか？</h3>
-        <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>引き続き使えます。</strong>DeepSeek は「ユーザーの要望を受け、2026-09-14 以降も V4 Pro の API サービス提供を継続し、課金方法は変更しない」と告知しました。以前の「9/14 以降は V4.1 Flash へルーティング」という予告は<strong>撤回済み</strong>です。コードや API キーの書き換えは不要です。</p>
+        <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>引き続き使えます。</strong>DeepSeek は「ユーザーの要望を受け、2026-09-14 以降も V4 Pro の API サービス提供を継続し、課金方法は変更しない」と告知しました。「9/14 以降は V4.1 Flash へルーティングする」という予告は<strong>撤回済み</strong>です。コードや API キーの書き換えは不要です。</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. DeepSeek V4.1 Pro はいつリリースされますか？</h3>
-        <p style="font-size:.88rem;color:var(--c-muted);">A. 2026-11-17 時点で公式に発表はありません。公式料金ページに載っているモデルは <code>deepseek-flash</code>（V4.1-Flash-1017）と <code>deepseek-v4-pro</code>（V4-Pro-0813）の2つです。発表があれば本ページを更新します。</p>
+        <p style="font-size:.88rem;color:var(--c-muted);">A. 2026-11-28 時点で公式に発表はありません。公式料金ページに載っているモデルは <code>deepseek-flash</code>（V4.1-Flash-1017）と <code>deepseek-v4-pro</code>（V4-Pro-0813）の2つです。発表があれば本ページを更新します。</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. 画像を読めますか？</h3>
         <p style="font-size:.88rem;color:var(--c-muted);">A. はい。V4.1 Flash は新アーキテクチャ世代でネイティブのマルチモーダル視覚理解に対応し、公式の機能表でも Vision が「✓」です（旧 V4 Pro は非対応）。画像を含むモデル横断の比較は <a href="/multimodal/">マルチモーダル対応LLM一覧</a>を参照してください。</p>
 
-        <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. <code>deepseek-v4-flash</code> のままでも動きますか？</h3>
+        <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. <code>deepseek-v4-flash</code> でも動きますか？</h3>
         <p style="font-size:.88rem;color:var(--c-muted);">A. 一時的な互換のために受理されますが、対応する旧モデルは退役済みで、リクエストは V4.1 Flash が処理し V4.1 Flash の価格で課金されます。新規実装では <code>deepseek-flash</code> を指定してください。</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. コンテキスト長と最大出力は？</h3>
         <p style="font-size:.88rem;color:var(--c-muted);">A. コンテキスト長 1M トークン、最大出力 384K トークンです。thinking mode は non-thinking と thinking の両方に対応し、thinking が既定です。</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. Azure（Microsoft Foundry）でも DeepSeek V4.1 Flash を使えますか？</h3>
-        <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>使えます。</strong>2026-09-28 の実測で、<code>DeepSeek-V4.1-Flash</code>（カタログの version は <code>2026-09-10</code>）を <code>az cognitiveservices account deployment create</code> でデプロイし、OpenAI 互換エンドポイントから応答を取得できました。ただし <strong>Preview（public preview）</strong>で、<strong>カタログの版は 2026-09-10 のまま</strong>（本家の現行版は 1017）、Azure の料金ページには V4.1-Flash の行がありません。手順と capacity の実数値は<a href="#azure-heading">Azure の節</a>にまとめています。</p>
+        <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>使えます。</strong>2026-09-28 の実測で、<code>DeepSeek-V4.1-Flash</code>（カタログ Version <code>2026-09-10</code>）を <code>az cognitiveservices account deployment create</code> でデプロイし、OpenAI 互換エンドポイントから応答を取得できました。カタログには <code>DeepSeek-V4.1-Flash-1017</code>（Version <code>2026-10-17</code>）と <code>DeepSeek-V4.1-Flash</code>（Version <code>2026-09-10</code>）の2エントリが併載され、どちらも <strong>Preview（public preview）</strong>です。Azure の料金ページ（DeepSeek タブ）の掲載は V4 Pro / V4 Flash / V4 Flash 0731 / V3.1 なので、V4.1-Flash の価格は Foundry ブログの告知値を参照し、契約前にポータルで確認してください。手順と capacity の実数値は<a href="#azure-heading">Azure の節</a>にまとめています。</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. Azure 経由の料金はいくらですか？</h3>
-        <p style="font-size:.88rem;color:var(--c-muted);">A. Microsoft の Foundry ブログ（2026-09-25 更新）の表では、<strong>Direct from Azure が入力 $0.30 / 出力 $1.20 / cached input $0.006</strong>、<strong>Fireworks on Foundry が入力 $0.37 / 出力 $1.50 / cached input $0.007</strong>（USD / 1Mトークン）。Direct from Azure は DeepSeek 自社 API の<strong>ピーク単価と同水準</strong>で、自社 API のような時間帯割引はありません。Azure の料金ページに V4.1-Flash の行がまだ無いため、契約前にポータルで確認してください。</p>
+        <p style="font-size:.88rem;color:var(--c-muted);">A. Microsoft の Foundry ブログ（2026-09-25 更新）の表では、<strong>Direct from Azure が入力 $0.30 / 出力 $1.20 / cached input $0.006</strong>、<strong>Fireworks on Foundry が入力 $0.37 / 出力 $1.50 / cached input $0.007</strong>（USD / 1Mトークン）。Direct from Azure は DeepSeek 自社 API の<strong>ピーク単価と同水準</strong>で、自社 API のような時間帯割引はありません。Azure の料金ページ（DeepSeek タブ）の掲載は V4 Pro / V4 Flash / V4 Flash 0731 / V3.1 なので、契約前にポータルで確認してください。</p>
 
-        <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. Azure に移すとコードはそのまま動きますか？</h3>
+        <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. Azure に移すとコードは書き換えずに動きますか？</h3>
         <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>概ね動きますが、2点だけ直しが必要です。</strong>① DeepSeek 固有の <code>thinking</code> パラメータは Azure 側では 400 になり、<code>reasoning_effort</code> のみ受け付けます（2026-09-28 実測）。② 思考の強さの体系が違い、Foundry ブログは「1〜100 の連続値」と説明しています（自社 API は <code>low</code>/<code>high</code>/<code>max</code>）。エンドポイントは OpenAI 互換（<code>/openai/v1</code>）なので、この2点以外はほぼ置き換えで済みます。</p>
       </section>
 
@@ -602,10 +616,10 @@ The subscription is not registered to use namespace 'Microsoft.CognitiveServices
       <section class="section" style="padding-top:0;">
         <h2 class="section-title" style="font-size:1.1rem;" id="sec-15">出典</h2>
         <ul style="font-size:.84rem;color:var(--c-muted);padding-left:1.1em;">
-          <li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek API Docs — Models &amp; Pricing</a>（料金・スペック・注記／2026-11-17 取得）</li>
+          <li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek API Docs — Models &amp; Pricing</a>（料金・スペック・注記／2026-11-28 取得）</li>
           <li><a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">DeepSeek API Docs — Change Log</a>（2026-11-13 アプリ向けAPI一式／2026-10-17 V4.1-Flash-1017／2026-09-10 リリース・ベンチマーク）</li>
           <li><a href="https://api-docs.deepseek.com/news/news260910" target="_blank" rel="noopener">DeepSeek 公式ニュース（news260910）</a></li>
-          <li>Microsoft Foundry — <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">モデルカタログ（DeepSeek-V4.1-Flash）</a>・<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/deepseek-v4-1-flash-is-coming-to-microsoft-foundry/4556431" target="_blank" rel="noopener">Foundry ブログ（2026-09-25 更新）</a>・<a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/quotas-limits" target="_blank" rel="noopener">Foundry Models quotas and limits</a>・<a href="https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest" target="_blank" rel="noopener">az cognitiveservices account deployment</a>・<a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy" target="_blank" rel="noopener">Data, privacy, and security</a>（Azure 節／2026-11-17 取得）</li>
+          <li>Microsoft Foundry — <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">モデルカタログ（DeepSeek-V4.1-Flash）</a>・<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/deepseek-v4-1-flash-is-coming-to-microsoft-foundry/4556431" target="_blank" rel="noopener">Foundry ブログ（2026-09-25 更新）</a>・<a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/quotas-limits" target="_blank" rel="noopener">Foundry Models quotas and limits</a>・<a href="https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest" target="_blank" rel="noopener">az cognitiveservices account deployment</a>・<a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy" target="_blank" rel="noopener">Data, privacy, and security</a>（Azure 節／2026-11-28 取得）</li>
           <li>関連ページ: <a href="/pricing/#dh">料金比較（DeepSeek）</a>・<a href="/calculator/">トークン計算機</a>・<a href="/deepseek-v4-pro/">V4 Pro 提供継続のまとめ</a>・<a href="/multimodal/">マルチモーダル対応一覧</a>・<a href="/timeline/">リリース年表</a></li>
         </ul>
       </section>
@@ -613,10 +627,10 @@ The subscription is not registered to use namespace 'Microsoft.CognitiveServices
       <div class="tip-box" style="border-left-color: var(--c-red); margin-bottom:2rem;">
         <h3>⚠️ 免責事項</h3>
         <ul>
-          <li>本ページの料金・スペック・ベンチマークは DeepSeek 公式ページ（api-docs.deepseek.com）の 2026-11-17 再取得内容に基づきます（単価は前回から変動なし）。料金・モデルの提供状況は予告なく変動することがあります。契約・本番利用前に必ず公式ページをご確認ください。</li>
+          <li>本ページの料金・スペック・ベンチマークは DeepSeek 公式ページ（api-docs.deepseek.com）の 2026-11-28 時点の内容に基づきます。料金・モデルの提供状況は予告なく変動することがあります。契約・本番利用前に必ず公式ページをご確認ください。</li>
           <li>ベンチマーク値は提供元の公表値であり、当サイトが再計測・検証したものではありません。</li>
           <li>導入手順は運営者の環境（2026年7月時点の V4 Pro での記録）に基づきます。拡張機能の仕様変更により表示が異なる場合があります。</li>
-          <li>Azure AI Foundry の節は、Microsoft の公式ページ（モデルカタログ・Foundry ブログ・Microsoft Learn）と、運営者が 2026-09-28 に実測した <code>az</code> コマンド列・応答に基づきます。Azure 側は Preview のため、SKU・クォータ・料金・パラメータが予告なく変わることがあります。とくに <strong>Azure の料金ページには V4.1-Flash の行がまだ無い</strong>ため、契約前に Azure ポータルで必ずご確認ください。</li>
+          <li>Azure AI Foundry の節は、Microsoft の公式ページ（モデルカタログ・Foundry ブログ・Microsoft Learn）と、運営者が 2026-09-28 に実測した <code>az</code> コマンド列・応答に基づきます。Azure 側は Preview のため、SKU・クォータ・料金・パラメータが予告なく変わることがあります。とくに <strong>Azure の料金ページ（DeepSeek タブ）の掲載は V4 Pro / V4 Flash / V4 Flash 0731 / V3.1</strong>なので、V4.1-Flash の価格は契約前に Azure ポータルで必ずご確認ください。</li>
           <li>本サイトは特定プロバイダーの推薦・代理ではありません。DeepSeek は DeepSeek の商標です。GitHub、GitHub Copilot は GitHub, Inc. の商標または登録商標です。</li>
         </ul>
       </div>

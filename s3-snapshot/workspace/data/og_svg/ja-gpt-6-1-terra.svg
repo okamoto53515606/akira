@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <title>OpenAI GPT-6.1 Terra / 入力 $1.00 / 出力 $5.00 / キャッシュ入力 $0.05（入力の5%） / 1,050,000コンテキスト・128,000出力 / 272,000トークン超はリクエスト全体が入力2倍</title>
+  <desc>llm.okamomedia.tokyo/gpt-6-1-terra/</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#09111c"/>
+    <stop offset="1" stop-color="#102030"/>
+  </linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#0f766e"/>
+  <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">OpenAI GPT-6.1 Terra</text>
+  <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
+  <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">入力 $1.00 / 出力 $5.00</text>
+  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
+  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">キャッシュ入力 $0.05（入力の5%）</text>
+  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
+  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">1,050,000コンテキスト・128,000出力</text>
+  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
+  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">272,000トークン超はリクエスト全体が入力2倍</text>
+  <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/gpt-6-1-terra/</text>
+</svg>

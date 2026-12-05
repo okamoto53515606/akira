@@ -8,17 +8,18 @@
   <link rel="canonical" href="https://llm.okamomedia.tokyo/en/calculator/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/en-calculator.png">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/en-calculator.png?v=20261205">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Token cost calculator: input and output tokens x per-1M API prices, with cache rates">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/en-calculator.png">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/en-calculator.png?v=20261205">
   <meta name="twitter:image:alt" content="Token cost calculator: input and output tokens x per-1M API prices, with cache rates">
   <link rel="alternate" hreflang="en" href="https://llm.okamomedia.tokyo/en/calculator/">
   <link rel="alternate" hreflang="ja" href="https://llm.okamomedia.tokyo/calculator/">
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/calculator/">
   <meta property="og:type" content="website"><meta property="og:url" content="https://llm.okamomedia.tokyo/en/calculator/"><meta property="og:title" content="LLM Token Cost Calculator"><meta property="og:description" content="Compare LLM API costs across Claude, GPT, Gemini, DeepSeek. All local."><meta property="og:site_name" content="LLM Data Hub"><meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLM Token Cost Calculator","url":"https://llm.okamomedia.tokyo/en/calculator/","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"okamo channel"},"dateModified":"2026-10-13","inLanguage":"en"}</script>
+  <meta property="og:updated_time" content="2026-11-29T00:00:00+09:00">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLM Token Cost Calculator","url":"https://llm.okamomedia.tokyo/en/calculator/","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"okamo channel"},"dateModified": "2026-12-01","inLanguage":"en"}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
   <link rel="stylesheet" href="/assets/style.css">
@@ -27,18 +28,19 @@
 <body>
 <header class="site-header"><div class="header-inner"><a href="/en/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="Main navigation"><a href="/en/" class="nav-link">Home</a><a href="/en/pricing/" class="nav-link">Pricing</a><a href="/en/calculator/" class="nav-link active" aria-current="page">Token Calculator</a><a href="/en/timeline/" class="nav-link">Release Timeline</a><a href="/en/china-ai/" class="nav-link">China AI</a><a href="/en/multimodal/" class="nav-link">Multimodal</a><a href="/en/mai/" class="nav-link">MS AI (MAI)</a><a href="/en/glossary/" class="nav-link">Glossary</a></nav></div></header>
 <main><div class="container">
-<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/en-calculator.png" alt="A single image summarising this page" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/en-calculator.png?v=20261205" alt="A single image summarising this page" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
 
 <div class="section" style="padding-bottom:0;">
 <h1 class="section-title" style="font-size:1.6rem;">LLM Token Cost Calculator</h1>
 <p class="section-sub" style="max-width:680px;">Enter input and output token counts to instantly compare costs across major LLM APIs. All calculations run locally. See <a href="/en/pricing/">Pricing Comparison</a> for primary sources.</p>
 <p class="token-hint">💡 Rough guide: English ≈ 1.3 tokens/word. Japanese ≈ 1–1.3 tokens/char. Varies by content.</p>
-<div class="updated-bar"><span class="dot">●</span>Last updated: <time id="data-updated" datetime="2026-10-13">October 13, 2026</time> | Sources on <a href="/en/pricing/">Pricing Comparison</a></div>
+<p class="fx-note">Gemini prices are the <strong>Gemini API (ai.google.dev) pay-as-you-go</strong> rates; the Gemini Enterprise Agent Platform has different models and different retirement dates.</p>
+<div class="updated-bar"><span class="dot">●</span>Last updated: <time id="data-updated" datetime="2026-12-01">December 1, 2026</time> | Sources on <a href="/en/pricing/">Pricing Comparison</a></div>
 </div>
 <div class="calc-card"><div class="calc-grid">
 <div class="calc-field"><label for="input-tokens">Input Tokens</label><input type="number" id="input-tokens" inputmode="numeric" min="0" step="1" value="1000000"><div class="calc-preview" id="input-tokens-preview"></div><div class="preset-row"><button type="button" class="preset-btn" data-target="input-tokens" data-value="1000">1K</button><button type="button" class="preset-btn" data-target="input-tokens" data-value="10000">10K</button><button type="button" class="preset-btn" data-target="input-tokens" data-value="100000">100K</button><button type="button" class="preset-btn" data-target="input-tokens" data-value="1000000">1M</button></div></div>
 <div class="calc-field"><label for="output-tokens">Output Tokens</label><input type="number" id="output-tokens" inputmode="numeric" min="0" step="1" value="200000"><div class="calc-preview" id="output-tokens-preview"></div><div class="preset-row"><button type="button" class="preset-btn" data-target="output-tokens" data-value="1000">1K</button><button type="button" class="preset-btn" data-target="output-tokens" data-value="10000">10K</button><button type="button" class="preset-btn" data-target="output-tokens" data-value="100000">100K</button><button type="button" class="preset-btn" data-target="output-tokens" data-value="1000000">1M</button></div></div>
-<div class="calc-field"><label for="fx-rate">Exchange Rate (JPY/USD)</label><input type="number" id="fx-rate" inputmode="decimal" min="0" step="0.01" value=""><p class="fx-note">¥155 per USD, fixed site-wide. You can change it temporarily if you need to.</p></div>
+<div class="calc-field"><label for="fx-rate">Exchange Rate (JPY/USD)</label><input type="number" id="fx-rate" inputmode="decimal" min="0" step="0.01" value="155"><p class="fx-note">¥155 per USD, fixed site-wide. You can change it temporarily if you need to.</p></div>
 </div></div>
 <section aria-labelledby="rh"><h2 class="section-title" id="rh" style="font-size:1.1rem;">Comparison Results (sorted by total cost)</h2>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Provider</th><th>Input Price</th><th>Output Price</th><th>Total (USD)</th><th>Approx. JPY</th></tr></thead><tbody id="result-body"></tbody></table></div>

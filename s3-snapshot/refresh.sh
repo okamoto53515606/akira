@@ -11,7 +11,9 @@ REGION="${AWS_REGION:-us-east-1}"
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 aws --region "$REGION" s3 sync s3://akira-llm-site/ "$DIR/site/" --delete --quiet
-aws --region "$REGION" s3 sync s3://akira-workspace/ "$DIR/workspace/" --exclude "cache/*" --quiet
+# cache/ は他社ページ本文、trace/ は実行ごとに数百ファイル増えるので取り込まない（2026-12-05）
+aws --region "$REGION" s3 sync s3://akira-workspace/ "$DIR/workspace/" \
+    --exclude "cache/*" --exclude "trace/*" --quiet
 
 echo "更新しました: $(date -Iseconds)"
 echo "  site/      $(find "$DIR/site" -type f | wc -l) files / $(du -sh "$DIR/site" | cut -f1)"

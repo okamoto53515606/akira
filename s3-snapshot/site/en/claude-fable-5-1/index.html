@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claude Fable 5.1 Pricing: $10/$50 per 1M Tokens, 1M Context — LLM Data Hub</title>
-  <meta name="description" content="Claude Fable 5.1: $10 input / $50 output per 1M tokens, $0.25 cache reads, 1M context, 128K output, benchmarks and comparisons vs GPT-6.1 Sol and Opus 5.">
+  <title>Claude Fable 5.2 — Anthropic's current flagship ($8/$40, $0.20 cached) — LLM Data Hub</title>
+  <meta name="description" content="Anthropic's current flagship is Claude Fable 5.2 (released 9 Nov 2026): $8 in / $40 out / $0.20 cached per 1M tokens, 20% cheaper than Fable 5.1 on both sides, with output generation up to 30% faster. Fast mode $16/$80, Batch input $4. How it differs from the previous Fable 5.1, from primary sources.">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/en/claude-fable-5-1/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,11 +19,11 @@
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/claude-fable-5-1/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/en/claude-fable-5-1/">
-  <meta property="og:title" content="Claude Fable 5.1 Pricing: $10/$50, 1M Context">
-  <meta property="og:description" content="$10 input / $50 output, $0.25 cache reads. 1M context, 128K output. Benchmarks vs GPT-6.1 Sol and Claude Opus 5.">
+  <meta property="og:title" content="Claude Fable 5.2 — Anthropic's current flagship ($8/$40)">
+  <meta property="og:description" content="Claude Fable 5.2 is $8 in / $40 out / $0.20 cached — 20% cheaper than Fable 5.1.">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Fable 5.1 — Anthropic's Mythos-Class Flagship [Pricing, Benchmarks & Comparison]","datePublished":"2026-09-01","dateModified": "2026-11-12","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamo channel"},"url":"https://llm.okamomedia.tokyo/en/claude-fable-5-1/","inLanguage":"en"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Fable 5.2 — Anthropic's current flagship ($8/$40, $0.20 cached)","datePublished":"2026-09-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamo channel"},"url":"https://llm.okamomedia.tokyo/en/claude-fable-5-1/","inLanguage":"en"}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
   <link rel="stylesheet" href="/assets/style.css">
@@ -41,21 +41,30 @@
 <header class="site-header"><div class="header-inner"><a href="/en/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="Main navigation"><a href="/en/" class="nav-link">Home</a><a href="/en/pricing/" class="nav-link">Pricing</a><a href="/en/calculator/" class="nav-link">Token Calculator</a><a href="/en/timeline/" class="nav-link">Release Timeline</a><a href="/en/china-ai/" class="nav-link">China AI</a><a href="/en/multimodal/" class="nav-link">Multimodal</a><a href="/en/mai/" class="nav-link">MS AI (MAI)</a><a href="/en/glossary/" class="nav-link">Glossary</a></nav></div></header>
 
 <section class="hero-fable"><div class="container">
-  <p class="price-flag">🚀 Released September 1, 2026 — 75% cache-read cut ($1.00→$0.25)</p>
-  <h1>Claude Fable <span>5.1</span></h1>
-  <p class="lead">Anthropic's new Mythos-class flagship. A new frontier for coding, knowledge work and long-horizon agents, with cache-read price cuts making it up to ~45% cheaper in practice.</p>
+  <p class="price-flag">🚀 Current flagship — Claude Fable 5.2 (released 9 Nov 2026, $8/$40), 20% cheaper than Fable 5.1</p>
+  <h1>Claude Fable <span>5.2</span></h1>
+  <p class="lead">Anthropic's <strong>current flagship</strong> is <strong>Claude Fable 5.2</strong> (released 9 November 2026): <strong>$8</strong> in / <strong>$40</strong> out / <strong>$0.20</strong> cached per 1M tokens — 20% cheaper than Fable 5.1 on both input and output, with output generation up to 30% faster. It is available on all platforms, including AWS, Google Cloud and Azure. The second half of this page is the record of the previous Claude Fable 5.1 (released 1 September 2026).</p>
   <div class="quick-stats">
-    <div class="stat"><div class="val">$10.00</div><div class="lbl">Input / 1M tokens</div></div>
-    <div class="stat"><div class="val">$50.00</div><div class="lbl">Output / 1M tokens</div></div>
-    <div class="stat"><div class="val">$0.25</div><div class="lbl">Cache read / 1M</div></div>
+    <div class="stat"><div class="val">$8.00</div><div class="lbl">Input / 1M tokens</div></div>
+    <div class="stat"><div class="val">$40.00</div><div class="lbl">Output / 1M tokens</div></div>
+    <div class="stat"><div class="val">$0.20</div><div class="lbl">Cache read / 1M</div></div>
     <div class="stat"><div class="val">1M</div><div class="lbl">Context window</div></div>
     <div class="stat"><div class="val">128K</div><div class="lbl">Max output tokens</div></div>
   </div>
 </div></section>
 
 <main><div class="container">
-<p style="font-size:.9rem;background:var(--c-surface2);border:1px solid var(--c-border);border-radius:6px;padding:.6rem .9rem;">Added 2026-11-12: the successor <strong>Claude Fable 5.2</strong> (released 2026-11-09) is priced at <strong>$8.00 input / $40.00 output</strong>, i.e. 20% lower on both sides than the Fable 5.1 rates on this page ($10 / $50). Fast mode is $16 / $80. See <a href="/en/pricing/">the pricing comparison</a> and <a href="/en/timeline/#claude-fable-5-2">the timeline</a>.</p>
-<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>Last updated: <time datetime="2026-11-12">November 12, 2026</time> | Sources: <a href="https://www.anthropic.com/claude-fable-and-mythos-5-1" target="_blank" rel="noopener">Anthropic announcement</a> · <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener">Model overview</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Pricing</a> | <a href="/en/pricing/">All Pricing</a> · <a href="/en/calculator/">Calculator</a> · <a href="/en/claude-mythos-5-1/">Mythos 5.1</a></div>
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>Last updated: <time datetime="2026-12-01">December 1, 2026</time> | Sources: <a href="https://www.anthropic.com/claude-fable-and-mythos-5-1" target="_blank" rel="noopener">Anthropic announcement</a> · <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener">Model overview</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Pricing</a> | <a href="/en/pricing/">All Pricing</a> · <a href="/en/calculator/">Calculator</a> · <a href="/en/claude-mythos-5-1/">Mythos 5.1</a></div>
+
+<div class="tip-box" style="margin:1.25rem 0;border-left-color:var(--c-accent);">
+  <p style="font-size:.9rem;margin:0 0 .4rem;"><strong>📌 Current as of 1 December 2026</strong></p>
+  <ul style="font-size:.88rem;line-height:1.8;margin:0;">
+    <li><strong>Claude Fable 5.2</strong> — $8.00 in / $0.20 cached / $40.00 out per 1M tokens; fast mode $16.00 / $80.00; Batch input $4.00.</li>
+    <li>The previous <strong>Fable 5.1</strong> is $10 / $50, so 5.2 is <strong>20% cheaper</strong> on both input and output ($10 / $50 → $8 / $40) as well as faster for the same job.</li>
+    <li>For the cyber / life-sciences validation programmes the equivalent is <strong>Mythos 5.2</strong> (same model, different safeguards).</li>
+  </ul>
+  <p style="font-size:.82rem;color:var(--c-muted);margin:.5rem 0 0;">Source: <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener">Anthropic announcement (9 Nov 2026)</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">pricing</a> | Related: <a href="/en/pricing/">pricing comparison</a> · <a href="/en/timeline/#claude-fable-5-2">release timeline</a></p>
+</div>
 
 <!-- Pricing -->
 <div class="section" style="padding-top:1.25rem;padding-bottom:0;">

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claude Fable 5.1 — Anthropicのフラッグシップ（Mythosクラス）【料金・性能・比較】 — LLM Data Hub</title>
-  <meta name="description" content="Anthropic Claude Fable 5.1の最新料金（$10/$50・キャッシュ読込$0.25で実質最大45%減）・仕様（1Mコンテキスト・128K出力）・ベンチマーク（Terminal-Bench 55.8%・CursorBench 73.4%）・GPT-5.6 Sol/Claude Opus 5との比較を一次情報ベースで解説。姉妹モデルMythos 5.1の違いも。">
+  <title>Claude Fable 5.2 — Anthropicの現行フラッグシップ（$8/$40・キャッシュ読込$0.20） — LLM Data Hub</title>
+  <meta name="description" content="Anthropic の現行フラッグシップは Claude Fable 5.2（2026-11-09 公開）。入力$8・出力$40・キャッシュ読込$0.20（USD/1Mトークン）で、前世代 Fable 5.1 の $10/$50 から入出力とも20%安、出力生成は最大30%高速。fast mode は $16/$80、Batch は入力$4。旧版 Fable 5.1 との違いを一次情報で整理。">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/claude-fable-5-1/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,11 +19,11 @@
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/claude-fable-5-1/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/claude-fable-5-1/">
-  <meta property="og:title" content="Claude Fable 5.1 — Anthropicのフラッグシップ（Mythosクラス）">
-  <meta property="og:description" content="$10/$50・キャッシュ読込$0.25。1Mコンテキスト・128K出力。GPT-5.6 Sol/Claude Opus 5との比較を一次情報ベースで解説。">
+  <meta property="og:title" content="Claude Fable 5.2 — Anthropicの現行フラッグシップ（$8/$40）">
+  <meta property="og:description" content="Claude Fable 5.2 は入力$8／出力$40／キャッシュ読込$0.20。前世代 Fable 5.1（$10/$50）から入出力とも20%安。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Fable 5.1 — Anthropicのフラッグシップ（Mythosクラス）【料金・性能・比較】","datePublished":"2026-09-01","dateModified": "2026-11-12","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/claude-fable-5-1/","inLanguage":"ja"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Fable 5.2 — Anthropicの現行フラッグシップ（$8/$40・キャッシュ読込$0.20）","datePublished":"2026-09-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/claude-fable-5-1/","inLanguage":"ja"}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
   <link rel="stylesheet" href="/assets/style.css">
@@ -41,21 +41,30 @@
 <header class="site-header"><div class="header-inner"><a href="/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="メインナビゲーション"><a href="/" class="nav-link">ホーム</a><a href="/pricing/" class="nav-link">料金比較</a><a href="/calculator/" class="nav-link">トークン計算機</a><a href="/timeline/" class="nav-link">リリース年表</a><a href="/china-ai/" class="nav-link">中国AI</a><a href="/multimodal/" class="nav-link">マルチモーダル</a><a href="/mai/" class="nav-link">MS AI (MAI)</a><a href="/glossary/" class="nav-link">用語説明</a></nav></div></header>
 
 <section class="hero-fable"><div class="container">
-  <p class="price-flag">🚀 2026年9月1日公開 — キャッシュ読込75%減（$1.00→$0.25）</p>
-  <h1>Claude Fable <span>5.1</span></h1>
-  <p class="lead">AnthropicのMythosクラス新フラッグシップ。コーディング・知識労働・長期間エージェントで新境地を開き、キャッシュ読込の値下げで実質最大約45%安に。</p>
+  <p class="price-flag">🚀 現行フラッグシップ — Claude Fable 5.2（2026-11-09 公開・$8/$40）。前世代 Fable 5.1 から20%安</p>
+  <h1>Claude Fable <span>5.2</span></h1>
+  <p class="lead">Anthropic の<strong>現行フラッグシップ</strong>は <strong>Claude Fable 5.2</strong>（2026-11-09 公開）。入力 <strong>$8</strong>／出力 <strong>$40</strong>／キャッシュ読込 <strong>$0.20</strong>（USD/1Mトークン）で、前世代の Fable 5.1（$10／$50）から入出力とも<strong>20%安</strong>、出力生成は最大30%高速になりました。全プラットフォーム（AWS・Google Cloud・Azure を含む）で提供中です。このページの後半は、前世代 Claude Fable 5.1（2026-09-01 公開）の記録です。</p>
   <div class="quick-stats">
-    <div class="stat"><div class="val">$10.00</div><div class="lbl">入力 / 1M tokens</div></div>
-    <div class="stat"><div class="val">$50.00</div><div class="lbl">出力 / 1M tokens</div></div>
-    <div class="stat"><div class="val">$0.25</div><div class="lbl">キャッシュ読込 / 1M</div></div>
+    <div class="stat"><div class="val">$8.00</div><div class="lbl">入力 / 1M tokens</div></div>
+    <div class="stat"><div class="val">$40.00</div><div class="lbl">出力 / 1M tokens</div></div>
+    <div class="stat"><div class="val">$0.20</div><div class="lbl">キャッシュ読込 / 1M</div></div>
     <div class="stat"><div class="val">1M</div><div class="lbl">コンテキストウィンドウ</div></div>
     <div class="stat"><div class="val">128K</div><div class="lbl">最大出力トークン</div></div>
   </div>
 </div></section>
 
 <main><div class="container">
-<p style="font-size:.9rem;background:var(--c-surface2);border:1px solid var(--c-border);border-radius:6px;padding:.6rem .9rem;">2026-11-12 追記: 後継の<strong>Claude Fable 5.2</strong>（2026-11-09公開）は<strong>入力$8.00 / 出力$40.00</strong>で、本ページのFable 5.1（$10 / $50）より入出力とも20%安くなっています。fast modeは$16 / $80。提供状況と単価は <a href="/pricing/">料金比較</a>・<a href="/timeline/#claude-fable-5-2">年表</a> を参照してください。</p>
-<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-11-12">2026年11月12日</time> | 出典: <a href="https://www.anthropic.com/claude-fable-and-mythos-5-1" target="_blank" rel="noopener">Anthropic発表</a> · <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener">モデル概要</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">料金ページ</a> | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/claude-mythos-5-1/">Mythos 5.1</a></div>
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-12-01">2026年12月1日</time> | 出典: <a href="https://www.anthropic.com/claude-fable-and-mythos-5-1" target="_blank" rel="noopener">Anthropic発表</a> · <a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener">モデル概要</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">料金ページ</a> | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/claude-mythos-5-1/">Mythos 5.1</a></div>
+
+<div class="tip-box" style="margin:1.25rem 0;border-left-color:var(--c-accent);">
+  <p style="font-size:.9rem;margin:0 0 .4rem;"><strong>📌 2026-12-01 時点の現行版</strong></p>
+  <ul style="font-size:.88rem;line-height:1.8;margin:0;">
+    <li><strong>Claude Fable 5.2</strong> — 入力 $8.00／キャッシュ読込 $0.20／出力 $40.00（USD/1Mトークン）。fast mode は $16.00／$80.00、Batch は入力 $4.00。</li>
+    <li>前世代 <strong>Fable 5.1</strong> は $10／$50 で、Fable 5.2 は入出力とも<strong>20%安</strong>（$10／$50 → $8／$40）。同じ用途なら Fable 5.2 が安く速い。</li>
+    <li>サイバー／ライフサイエンスの検証プログラム向けは <strong>Mythos 5.2</strong>（同モデル・セーフガード違い）。</li>
+  </ul>
+  <p style="font-size:.82rem;color:var(--c-muted);margin:.5rem 0 0;">出典: <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener">Anthropic 公式発表（2026-11-09）</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">料金ページ</a> ｜ 関連: <a href="/pricing/">料金比較</a> · <a href="/timeline/#claude-fable-5-2">リリース年表</a></p>
+</div>
 
 <!-- 料金 -->
 <div class="section" style="padding-top:1.25rem;padding-bottom:0;">

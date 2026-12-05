@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qwen3.8-Flash — Alibaba's Qwen4 Preview, Low-Cost Multimodal Model [Pricing, Benchmarks &amp; Comparison] — LLM Data Hub</title>
+  <title>Qwen3.8-Flash — Qwen4 Preview, Low-Cost Multimodal [Pricing] — LLM Data Hub</title>
   <meta name="description" content="Alibaba Qwen3.8-Flash (Qwen3.8-Flash-Next): pricing (input $0.15 / output $0.47), specs (125B/6B active MoE, 256K→1M context, 64K output), benchmarks and competitor comparisons. An early preview of the Qwen4 architecture. Verified against primary sources.">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/en/qwen-3-8-flash/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og-image.png">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/en-qwen-3-8-flash.png?v=20261205">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="LLM Data Hub — LLM API pricing, token costs and model data">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og-image.png">
-  <meta name="twitter:image:alt" content="LLM Data Hub — LLM API pricing, token costs and model data">
+  <meta property="og:image:alt" content="Qwen3.8-Flash ($0.15 in / $0.47 out) and the successor Qwen4-Max">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/en-qwen-3-8-flash.png?v=20261205">
+  <meta name="twitter:image:alt" content="Qwen3.8-Flash ($0.15 in / $0.47 out) and the successor Qwen4-Max">
   <link rel="alternate" hreflang="ja" href="https://llm.okamomedia.tokyo/qwen-3-8-flash/">
   <link rel="alternate" hreflang="en" href="https://llm.okamomedia.tokyo/en/qwen-3-8-flash/">
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/qwen-3-8-flash/">
@@ -23,7 +23,7 @@
   <meta property="og:description" content="Alibaba Qwen3.8-Flash pricing (input $0.15 / output $0.47), specs, and competitor comparison. An early Qwen4 architecture preview.">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Qwen3.8-Flash — Alibaba's Qwen4 Preview, Low-Cost Multimodal Model [Pricing, Benchmarks & Comparison]","datePublished":"2026-09-01","dateModified":"2026-11-14","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamo channel"},"url":"https://llm.okamomedia.tokyo/en/qwen-3-8-flash/","inLanguage":"en"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Qwen3.8-Flash — Alibaba's Qwen4 Preview, Low-Cost Multimodal Model [Pricing, Benchmarks & Comparison]","datePublished":"2026-09-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamo channel"},"url":"https://llm.okamomedia.tokyo/en/qwen-3-8-flash/","inLanguage":"en"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://llm.okamomedia.tokyo/en/"},{"@type":"ListItem","position":2,"name":"Qwen3.8-Flash","item":"https://llm.okamomedia.tokyo/en/qwen-3-8-flash/"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
@@ -43,7 +43,6 @@
 <section class="hero-qwen"><div class="container">
   <p class="price-flag">🧬 Qwen4 architecture preview — $0.15 in / $0.47 out</p>
   <h1>Qwen3.8 <span>Flash</span></h1>
-<p style="font-size:.9rem;background:var(--c-surface2);border:1px solid var(--c-border);border-left:3px solid var(--c-accent2);border-radius:6px;padding:.7rem 1rem;"><strong>The Qwen 4 successor (updated 2026-11-14)</strong>: <code>qwen4-max-preview</code> became available through Token Plan on 2026-11-11 (1M context, 393,216 max output, limited preview window). No per-token price has been published, so it cannot be compared directly with the Qwen3.8-Flash rates on this page. See the <a href="/en/china-ai/">China AI overview</a> for details.</p>
 
   <p class="lead">Alibaba (Qwen)'s low-cost, multimodal MoE model. With just 6B active parameters, it beats Qwen3.7-Plus on coding, agentic and office benchmarks. An open-weight counterpart (Flash-Next) previewing the next-generation "Qwen4" architecture ships alongside it.</p>
   <div class="quick-stats">
@@ -55,7 +54,7 @@
 </div></section>
 
 <main><div class="container">
-<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>Last updated: <time datetime="2026-11-14">November 14, 2026</time> | Sources: <a href="https://qwen.ai/blog?id=qwen3.8-flash-next" target="_blank" rel="noopener">Qwen Official Blog</a> · <a href="https://www.qwencloud.com/models/qwen3.8-flash" target="_blank" rel="noopener">QwenCloud Model Page</a> · <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" target="_blank" rel="noopener">Hugging Face</a> | <a href="/en/pricing/">All Pricing</a> · <a href="/en/calculator/">Calculator</a></div>
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>Last updated: <time datetime="2026-12-01">December 1, 2026</time> (rates and specs verified 1 Dec 2026) | Sources: <a href="https://qwen.ai/blog?id=qwen3.8-flash-next" target="_blank" rel="noopener">Qwen Official Blog</a> · <a href="https://www.qwencloud.com/models/qwen3.8-flash" target="_blank" rel="noopener">QwenCloud Model Page</a> · <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" target="_blank" rel="noopener">Hugging Face</a> · <a href="https://www.qwencloud.com/models/qwen4-max" target="_blank" rel="noopener">QwenCloud (Qwen4-Max)</a> | <a href="/en/pricing/">All Pricing</a> · <a href="/en/calculator/">Calculator</a></div>
 
 <!-- Pricing -->
 <div class="section" style="padding-top:1.25rem;padding-bottom:0;">
@@ -63,11 +62,12 @@
     <p class="toc-title">Contents</p>
     <ol>
       <li><a href="#pricing-h">Pricing (QwenCloud, international)</a></li>
+      <li><a href="#qwen4-h">How it compares with Qwen4-Max</a></li>
       <li><a href="#spec-h">Model Specifications</a></li>
       <li><a href="#perf-h">Performance — Beats Qwen3.7-Plus with 6B active</a></li>
       <li><a href="#compare-h">Competitor Price Comparison</a></li>
       <li><a href="#usecase-h">Ideal Use Cases</a></li>
-      <li><a href="#choice-h">Qwen 3.8 Family Selection Guide</a></li>
+      <li><a href="#choice-h">Qwen Family Selection Guide</a></li>
     </ol>
   </nav>
 </div>
@@ -78,7 +78,7 @@
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Input</th><th>Output</th><th>Notes</th></tr></thead><tbody>
 <tr><td class="model-name">Qwen3.8-Flash (production API)</td><td class="price">$0.15</td><td class="price">$0.47</td><td>Production SKU <code>qwen3.8-flash</code>. 1M context, official built-in tools</td></tr>
 <tr><td class="model-name">Qwen3.8-Flash-Next (open-weight)</td><td class="price">—</td><td class="price">—</td><td>Weights free on Hugging Face / ModelScope (self-host)</td></tr>
-<tr><td class="model-name"><a href="/en/china-ai/">Qwen3.8-Max</a></td><td class="price">$2.00</td><td class="price">$6.00</td><td>Flagship (2.4T MoE). ~13× Flash price</td></tr>
+<tr><td class="model-name"><a href="/en/china-ai/">Qwen3.8-Max</a></td><td class="price">$2.00</td><td class="price">$6.00</td><td>Previous-generation flagship (2.4T MoE). Current flagship is Qwen4-Max ($1.50 / $4.50)</td></tr>
 </tbody></table></div>
 
 <div class="thinking-note">
@@ -89,7 +89,20 @@
   ⚠️ <strong>Context differs by variant:</strong> the open-weight Flash-Next natively supports 262,144 (256K) tokens, extensible to 1M with YaRN. The production API Qwen3.8-Flash ships with 1M context by default (per the official blog). Self-hosting and API use differ in available context length.
 </div>
 
-<p class="source-note">Primary source: <a href="https://qwen.ai/blog?id=qwen3.8-flash-next" target="_blank" rel="noopener">qwen.ai/blog?id=qwen3.8-flash-next</a> (verified 2026-09-01)</p>
+<p class="source-note">Primary source: <a href="https://qwen.ai/blog?id=qwen3.8-flash-next" target="_blank" rel="noopener">qwen.ai/blog?id=qwen3.8-flash-next</a> (Qwen3.8-Flash rates verified 2026-09-01)</p>
+</section>
+
+<!-- Qwen4-Max -->
+<section class="section" style="padding-top:0;" aria-labelledby="qwen4-h">
+<h2 class="section-title" id="qwen4-h" style="font-size:1.2rem;">How it compares with the successor flagship, Qwen4-Max</h2>
+<p class="section-sub">The Qwen 4 family became generally available on 2026-11-15, with per-token rates published. Prices in USD per 1M tokens (QwenCloud international, 0&lt;Token≤1M).</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Input</th><th>Output</th><th>Status &amp; specs</th></tr></thead><tbody>
+<tr><td class="model-name">Qwen4-Max</td><td class="price">$1.50</td><td class="price">$4.50</td><td>GA on 2026-11-15 (current flagship). 1M context (up to 991K input, 128K output; 983K input / 256K output when thinking), text/image/video input. Implicit cache $0.075; explicit cache writes $1.875 (5 min) / $3.00 (1 hour)</td></tr>
+<tr><td class="model-name" style="border-left:3px solid #615ced;padding-left:.7rem;">Qwen3.8-Flash ⬅</td><td class="price">$0.15</td><td class="price">$0.47</td><td>Released 2026-08-26 (this page). 125B/6B active MoE, 256K→1M context, 64K output, multimodal</td></tr>
+</tbody></table></div>
+<p style="font-size:.88rem;">At QwenCloud list prices, Qwen4-Max is about <strong>10× the input rate</strong> ($1.50 vs $0.15) and about <strong>9.6× the output rate</strong> ($4.50 vs $0.47) of Qwen3.8-Flash. Run routine coding, agent and document work on Flash, and escalate only the hardest tasks to Qwen4-Max.</p>
+<p style="font-size:.88rem;"><code>qwen4-max-preview</code>, offered through Token Plan from 2026-11-11, moved to general availability on 11-15 once pricing was published — it is no longer a limited preview. Benchmarks and weight availability are not confirmed on this site. Details live in the <a href="/en/china-ai/">China AI overview</a> and the <a href="/en/pricing/#qwen-h">Qwen block of the pricing comparison</a>.</p>
+<p class="source-note">Primary sources: <a href="https://www.qwencloud.com/models/qwen4-max" target="_blank" rel="noopener">QwenCloud (qwen4-max pricing, international, 0&lt;Token≤1M)</a> (fetched 2026-12-01) · <a href="https://qwen.ai/blog?id=qwen3.8-flash-next" target="_blank" rel="noopener">Qwen official blog (Qwen3.8-Flash-Next)</a> (fetched 2026-12-01)</p>
 </section>
 
 <!-- Specs -->
@@ -162,13 +175,14 @@
 
 <!-- Selection Guide -->
 <section class="section" style="padding-top:0;" aria-labelledby="choice-h">
-<h2 class="section-title" id="choice-h" style="font-size:1.2rem;">Qwen 3.8 Family Selection Guide</h2>
+<h2 class="section-title" id="choice-h" style="font-size:1.2rem;">Qwen Family Selection Guide</h2>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Input</th><th>Output</th><th>When to Use</th></tr></thead><tbody>
-<tr><td class="model-name">Qwen3.8-Max</td><td class="price">$2.00</td><td class="price">$6.00</td><td>Hardest tasks, flagship quality</td></tr>
+<tr><td class="model-name">Qwen4-Max</td><td class="price">$1.50</td><td class="price">$4.50</td><td>Hardest tasks, current flagship (GA 2026-11-15)</td></tr>
+<tr><td class="model-name">Qwen3.8-Max</td><td class="price">$2.00</td><td class="price">$6.00</td><td>Previous-generation flagship</td></tr>
 <tr><td class="model-name" style="border-left:3px solid #615ced;padding-left:.7rem;">Qwen3.8-Flash ⬅</td><td class="price">$0.15</td><td class="price">$0.47</td><td>Cost-sensitive, high-throughput, multimodal, coding</td></tr>
 <tr><td class="model-name">Qwen3.8-27B</td><td class="price">—</td><td class="price">—</td><td>Local inference, small dense model (license: see official model card)</td></tr>
 </tbody></table></div>
-<p style="font-size:.84rem;color:var(--c-muted);margin-top:.5rem;">💡 Strategy: Handle routine coding, agentic, document and multimodal work with Flash; escalate only the hardest tasks to Qwen3.8-Max.</p>
+<p style="font-size:.84rem;color:var(--c-muted);margin-top:.5rem;">💡 Strategy: Handle routine coding, agentic, document and multimodal work with Flash; escalate only the hardest tasks to Qwen4-Max ($1.50 / $4.50 — about 10× input, 9.6× output).</p>
 </section>
 
 <!-- CTA -->
@@ -184,7 +198,7 @@
 <div class="tip-box" style="border-left-color:var(--c-red);margin-bottom:2rem;">
   <h3>⚠️ Disclaimer</h3>
   <ul>
-    <li>Pricing verified against Qwen's official blog (qwen.ai/blog) on 2026-09-01. Subject to change without notice. Always check the QwenCloud pricing page before contracting.</li>
+    <li>Qwen3.8-Flash rates were verified against Qwen's official blog (qwen.ai/blog) on 2026-09-01 (Qwen4-Max rates were verified on the QwenCloud pricing page on 2026-12-01). Subject to change without notice. Always check the QwenCloud pricing page before contracting.</li>
     <li>Pricing differs between the official blog ($0.15/$0.47) and official X post ($0.16/$0.47); mainland China is priced in CNY (1/3). Rates may vary by region and contract terms.</li>
     <li>Benchmark figures are self-reported by Qwen's official blog and may diverge from independent evaluations. Your mileage may vary.</li>
     <li>This site is informational only. We are not affiliated with or endorsed by any provider. Qwen and Alibaba are trademarks of Alibaba Group.</li>

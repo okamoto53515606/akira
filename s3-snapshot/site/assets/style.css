@@ -388,6 +388,9 @@ html[lang="en"] body {
 .st-cur { color:var(--c-muted); font-weight:500; }
 .st-old { color:#b45309; }
 .st-sun { color:#b91c1c; }
+.st-ret { color:#b91c1c; }
+.st-lim { color:#7c3aed; }
+.st-pre { color:#0369a1; }
 
 /* 長いページの目次（h2から機械生成。2026-11-15） */
 /* 下余白は目次側で持つ（2026-11-17）。目次の直後のセクションが

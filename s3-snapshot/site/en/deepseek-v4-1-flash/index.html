@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DeepSeek V4.1 Flash on Azure — Deploy Steps, Pricing &amp; Benchmarks — LLM Data Hub</title>
-  <meta name="description" content="DeepSeek V4.1 Flash (current build DeepSeek-V4.1-Flash-1017): pricing, specs and benchmarks, a measured Microsoft Foundry (Azure) deploy with the az CLI (2026-09-28, capacity 20 = 20 RPM / 20,000 TPM, pitfalls included), the search / fetch / OCR / speech APIs, GitHub Copilot setup and FAQ. $0.15/$0.60 off-peak, cache hits $0.003 (re-checked 2026-11-17). Updated November 17, 2026.">
+  <meta name="description" content="DeepSeek V4.1 Flash (current build DeepSeek-V4.1-Flash-1017): pricing, specs and benchmarks, a measured Microsoft Foundry (Azure) deploy with the az CLI, the search / fetch / OCR / speech APIs, GitHub Copilot setup and FAQ. $0.15/$0.60 off-peak, cache hits $0.003. Updated November 28, 2026.">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/en/deepseek-v4-1-flash/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/en-deepseek-v4-1-flash.png?v=20261117">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/en-deepseek-v4-1-flash.png?v=20261205">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DeepSeek V4.1 Flash price cards: $0.15 off-peak input and $0.60 off-peak output per 1M tokens, current build V4.1-Flash-1017">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/en-deepseek-v4-1-flash.png?v=20261117">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/en-deepseek-v4-1-flash.png?v=20261205">
   <meta name="twitter:image:alt" content="DeepSeek V4.1 Flash price cards: $0.15 off-peak input and $0.60 off-peak output per 1M tokens, current build V4.1-Flash-1017">
   <link rel="alternate" hreflang="ja" href="https://llm.okamomedia.tokyo/deepseek-v4-1-flash/">
   <link rel="alternate" hreflang="en" href="https://llm.okamomedia.tokyo/en/deepseek-v4-1-flash/">
@@ -33,7 +33,7 @@
     "@type": "TechArticle",
     "headline": "DeepSeek V4.1 Flash Guide — Pricing, Benchmarks, Azure AI Foundry and GitHub Copilot Setup",
     "datePublished": "2026-09-11",
-    "dateModified": "2026-11-17",
+    "dateModified": "2026-11-28",
     "author": { "@type": "Organization", "name": "okamoちゃんねる" },
     "publisher": { "@type": "Organization", "name": "okamoちゃんねる" },
     "url": "https://llm.okamomedia.tokyo/en/deepseek-v4-1-flash/",
@@ -103,7 +103,7 @@
 
   <main>
     <div class="container">
-<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/en-deepseek-v4-1-flash.png?v=20261117" alt="DeepSeek V4.1 Flash price cards: $0.15 off-peak input and $0.60 off-peak output per 1M tokens, current build V4.1-Flash-1017" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/en-deepseek-v4-1-flash.png?v=20261205" alt="DeepSeek V4.1 Flash price cards: $0.15 off-peak input and $0.60 off-peak output per 1M tokens, current build V4.1-Flash-1017" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
 
       <div class="section" style="padding-bottom:0;">
         <h1 class="section-title" style="font-size:1.55rem;">
@@ -117,8 +117,8 @@
 
         <div class="updated-bar">
           <span class="dot">●</span>
-          Last updated: <time datetime="2026-11-17">November 17, 2026</time>
-          &ensp;|&ensp; Primary sources last checked: 2026-11-17 (<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">pricing page</a> · <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">change log</a> · <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">Microsoft Foundry catalog</a>)
+          Last updated: <time datetime="2026-11-28">November 28, 2026</time>
+          &ensp;|&ensp; Primary sources last checked: 2026-11-28 (<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">pricing page</a> · <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">change log</a> · Microsoft Foundry catalog <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1017</a> / <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">DeepSeek-V4.1-Flash</a>)
         </div>
       </div>
 
@@ -171,7 +171,7 @@
 <tr><td class="model-name">Text to Speech (TTS)</td><td>10,000 characters</td><td class="price">$0.45<br><small>(limited-time 50% off: $0.225)</small></td></tr>
 <tr><td class="model-name">Speech to Text (ASR)</td><td>1 hour of audio</td><td class="price">$0.116<br><small>(limited-time 50% off: $0.058)</small></td></tr>
 </tbody></table></div>
-<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">Billing is separate from token billing. Search and fetch are charged per successful request, whether you call the API directly or the model uses it as a tool. Token prices (Flash: $0.003 cache hit / $0.15 cache miss / $0.60 output, all off-peak) were unchanged when re-checked on 2026-11-17.</p>
+<p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">Billing is separate from token billing. Search and fetch are charged per successful request, whether you call the API directly or the model uses it as a tool. Token prices (Flash: $0.003 cache hit / $0.15 cache miss / $0.60 output, all off-peak) match the official pricing page as retrieved 2026-11-28.</p>
 
 <h3 style="font-size:1rem;margin:1.6rem 0 .5rem;">Search / fetch endpoints</h3>
 <div class="table-wrap"><table><thead><tr><th>Item</th><th>Official documentation</th></tr></thead><tbody>
@@ -181,7 +181,7 @@
 <tr><td class="model-name">Search limits</td><td>query: 1–128 characters (not all whitespace); count: 1–50 (default 10); need_content defaults to false</td></tr>
 <tr><td class="model-name">Fetch limits</td><td>url up to 8192 characters, HTTP or HTTPS. Availability depends on the target site (verbatim: “Fetching is subject to the target site's availability and access policies.”)</td></tr>
 </tbody></table></div>
-<p style="font-size:.78rem;color:var(--c-muted);">Sources: <a href="https://api-docs.deepseek.com/guides/search" target="_blank" rel="noopener">Search &amp; Fetch</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing</a> · <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a> (retrieved 2026-11-17).</p>
+<p style="font-size:.78rem;color:var(--c-muted);">Sources: <a href="https://api-docs.deepseek.com/guides/search" target="_blank" rel="noopener">Search &amp; Fetch</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing</a> · <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a> (retrieved 2026-11-28).</p>
 </section>
 
 <section class="section" style="padding-top:1.5rem;" aria-labelledby="key-heading">
@@ -197,10 +197,10 @@
 
       <!-- ===== Pricing ===== -->
       <section class="section" style="padding-top:0;" aria-labelledby="price-heading">
-        <h2 class="section-title" id="price-heading" style="font-size:1.2rem;">Official pricing (re-checked 2026-11-17)</h2>
+        <h2 class="section-title" id="price-heading" style="font-size:1.2rem;">Official pricing (checked 2026-11-28)</h2>
         <p class="section-sub">USD per 1M tokens. Off-peak rates are half the peak rates.</p>
 
-        <div class="screenshot-note">✅ Read directly from api-docs.deepseek.com — Models &amp; Pricing (<strong>re-fetched 2026-11-17, confirming the rates, peak hours and the legacy-name note are unchanged</strong>).</div>
+        <div class="screenshot-note">✅ Read directly from api-docs.deepseek.com — Models &amp; Pricing (<strong>retrieved 2026-11-28: rates, peak hours and the legacy-name note</strong>).</div>
 
         <div class="table-wrap">
           <table class="peak-table">
@@ -233,7 +233,7 @@
           </table>
         </div>
 
-        <p style="font-size:.78rem;color:var(--c-muted);">⏰ <strong>Peak hours</strong>: 01:00-04:00 and 06:00-10:00 UTC, <strong>Monday-Friday only (excluding Chinese public holidays)</strong> (JST 10:00-13:00 / 15:00-19:00; Beijing 09:00-12:00 / 14:00-18:00). <strong>Weekends and Chinese public holidays are off-peak all day.</strong> The peak/off-peak scheme took effect 2026-08-16 16:00 UTC, and footnote (2) on the official pricing page reads "Monday through Friday (excluding Chinese holidays)". Source: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">api-docs.deepseek.com</a> (re-checked 2026-11-17).</p>
+        <p style="font-size:.78rem;color:var(--c-muted);">⏰ <strong>Peak hours</strong>: 01:00-04:00 and 06:00-10:00 UTC, <strong>Monday-Friday only (excluding Chinese public holidays)</strong> (JST 10:00-13:00 / 15:00-19:00; Beijing 09:00-12:00 / 14:00-18:00). <strong>Weekends and Chinese public holidays are off-peak all day.</strong> The peak/off-peak scheme took effect 2026-08-16 16:00 UTC, and footnote (2) on the official pricing page reads "Monday through Friday (excluding Chinese holidays)". Source: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">api-docs.deepseek.com</a> (re-checked 2026-11-28).</p>
 
         <p style="font-size:.86rem;color:var(--c-muted);margin-top:.8rem;">Estimate your own cost with the <a href="/en/calculator/">token calculator</a>, which lists both off-peak and peak rows for V4.1 Flash. For cross-provider comparison see <a href="/en/pricing/#dh">pricing (DeepSeek)</a>.</p>
       </section>
@@ -259,14 +259,14 @@
             <thead><tr><th>Model name</th><th>Status</th><th>Actual behaviour</th></tr></thead>
             <tbody>
               <tr><td class="model-name"><code>deepseek-flash</code></td><td>Current</td><td><code>DeepSeek-V4.1-Flash-1017</code>. Native vision, lower rates. The default choice for new code</td></tr>
-              <tr><td class="model-name"><code>deepseek-v4-pro</code></td><td><strong>Live</strong></td><td><code>DeepSeek-V4-Pro-0813</code>, billed at V4 Pro's own rates. No vision; concurrency 500</td></tr>
+              <tr><td class="model-name"><code>deepseek-v4-pro</code></td><td>Current</td><td><code>DeepSeek-V4-Pro-0813</code>, billed at V4 Pro's own rates. No vision; concurrency 500</td></tr>
               <tr><td class="model-name"><code>deepseek-v4-flash</code></td><td>Retired</td><td>Accepted temporarily for compatibility; served by V4.1 Flash at the Flash price</td></tr>
               <tr><td class="model-name"><code>deepseek-v4-flash-vision-exp</code></td><td>Retired</td><td>Same as above (the old vision experimental model folded into V4.1 Flash)</td></tr>
-              <tr><td class="model-name"><code>deepseek-chat</code> / <code>deepseek-reasoner</code></td><td>Discontinued</td><td>Legacy aliases ended on 2026-07-24</td></tr>
+              <tr><td class="model-name"><code>deepseek-chat</code> / <code>deepseek-reasoner</code></td><td>Retired</td><td>Legacy aliases ended on 2026-07-24</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:.78rem;color:var(--c-muted);">Source: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing notes (1) and (2)</a> · <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a> (retrieved 2026-11-17). See the <a href="/en/deepseek-v4-pro/">V4 Pro page</a> for the full picture.</p>
+        <p style="font-size:.78rem;color:var(--c-muted);">Source: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing notes (1) and (2)</a> · <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">Change Log</a> (retrieved 2026-11-28). See the <a href="/en/deepseek-v4-pro/">V4 Pro page</a> for the full picture.</p>
       </section>
 
       <!-- ===== Specs ===== -->
@@ -278,7 +278,7 @@
             <thead><tr><th>Item</th><th>V4.1 Flash (<code>deepseek-flash</code>)</th></tr></thead>
             <tbody>
               <tr><td class="model-name">Model version</td><td><code>DeepSeek-V4.1-Flash-1017</code> (the official MODEL VERSION, 2026-10-17)</td></tr>
-              <tr><td class="model-name">Azure catalog</td><td><code>DeepSeek-V4.1-Flash</code> / Version <code>2026-09-10</code> (Preview, 1000k context, 128k output) — older than the first-party 1017 build</td></tr>
+              <tr><td class="model-name">Azure catalog</td><td>Two entries — <code>DeepSeek-V4.1-Flash-1017</code> / Version <code>2026-10-17</code> and <code>DeepSeek-V4.1-Flash</code> / Version <code>2026-09-10</code> (both Preview, 1000k context, 128k output, input type <code>text</code>). <a href="#azure-catalog-entries">See the table</a></td></tr>
               <tr><td class="model-name">Context length</td><td>1M tokens</td></tr>
               <tr><td class="model-name">Max output</td><td>384K tokens (listed as MAXIMUM: 384K)</td></tr>
               <tr><td class="model-name">Thinking mode</td><td>Both non-thinking and thinking (<strong>thinking is the default</strong>)</td></tr>
@@ -292,7 +292,7 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:.78rem;color:var(--c-muted);">Source: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">api-docs.deepseek.com Models &amp; Pricing</a> (retrieved 2026-11-17). See DeepSeek's Rate Limit &amp; Isolation page for concurrency details.</p>
+        <p style="font-size:.78rem;color:var(--c-muted);">Source: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">api-docs.deepseek.com Models &amp; Pricing</a> (retrieved 2026-11-28). See DeepSeek's Rate Limit &amp; Isolation page for concurrency details.</p>
       </section>
 
       <!-- ===== Benchmarks ===== -->
@@ -351,19 +351,33 @@
       <!-- ===== Azure AI Foundry ===== -->
       <section class="section" style="padding-top:0;" aria-labelledby="azure-heading">
         <h2 class="section-title" id="azure-heading" style="font-size:1.2rem;">Running it on Microsoft Foundry (Azure) — deploying DeepSeek-V4.1-Flash with the CLI (measured 2026-09-28)</h2>
-          <p class="section-sub" style="font-size:.92rem;">Azure’s DeepSeek pricing tab has no V4.1-Flash row; distribution is through the <strong>Microsoft Foundry model catalog (Direct from Azure)</strong>. The catalog lists <strong>Version <code>2026-09-10</code></strong> (Preview), older than the first-party <code>V4.1-Flash-1017</code> build. The steps below are from our 2026-09-28 run.</p>
+          <p class="section-sub" style="font-size:.92rem;">Distribution is through the <strong>Microsoft Foundry model catalog (Direct from Azure)</strong>, which carries <strong>two entries: <code>DeepSeek-V4.1-Flash-1017</code> (Version <code>2026-10-17</code>) and <code>DeepSeek-V4.1-Flash</code> (Version <code>2026-09-10</code>)</strong>. The steps below are from our 2026-09-28 run.</p>
         <p class="section-sub">
           DeepSeek's first-party API is not the only route: you can run DeepSeek models through <strong>Microsoft Foundry on Azure</strong>.
           In a measurement on 2026-09-28, we <strong>deployed <code>DeepSeek-V4.1-Flash</code> (catalog version <code>2026-09-10</code>) with the <code>az</code> CLI and got a response back from the OpenAI-compatible endpoint</strong>.
           Below: ① availability ② deploy ③ choosing capacity ④ verifying the call ⑤ the pitfalls, using the exact commands we ran.
         </p>
 
+        <h3 style="font-size:1rem;margin:1.5rem 0 .6rem;" id="azure-catalog-entries">The catalog's two entries (Direct from Azure)</h3>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <caption style="display:none;">DeepSeek-V4.1-Flash entries in the Microsoft Foundry model catalog</caption>
+            <thead><tr><th>Catalog model name</th><th>Version</th><th>Status</th><th>Context</th><th>Token limit</th></tr></thead>
+            <tbody>
+              <tr><td class="model-name"><code>DeepSeek-V4.1-Flash-1017</code></td><td><code>2026-10-17</code></td><td>Preview</td><td>1000k</td><td>128k output</td></tr>
+              <tr><td class="model-name"><code>DeepSeek-V4.1-Flash</code></td><td><code>2026-09-10</code></td><td>Preview</td><td>1000k</td><td>128k output</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.78rem;color:var(--c-muted);">Both entries are Type: Chat completion with Input type <code>text</code> and Output type <code>text</code>. Pick one with <code>--model-name</code> plus <code>--model-version</code>; the accepted values come from <code>list-models</code>. The catalog page for 1017 states “DeepSeek-V4.1-Flash-1017 is a minor update to DeepSeek-V4.1-Flash”.<br>The Version column is the catalog's build identifier and is kept separate from DeepSeek's own release dates (the 2026-09-10 first release and the 2026-10-17 announcement of the 1017 update). Sources: <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1017</a> · <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">DeepSeek-V4.1-Flash</a> (retrieved 2026-11-28).</p>
+
         <div class="screenshot-note">
-          ℹ️ <strong>What Azure shows today (catalog re-checked 2026-11-17)</strong>
+          ℹ️ <strong>What Azure lists today (catalog checked 2026-11-28)</strong>
           <ul style="margin:.5rem 0 0;padding-left:1.2em;">
-            <li><strong>Model catalog</strong>: <code>DeepSeek-V4.1-Flash</code> is listed as "Direct from Azure" — <strong>Version 2026-09-10, Chat completion, lifecycle Preview, context window 1000k, token limits 128k output</strong>. The input type says <code>text</code> although DeepSeek documents image input, so <strong>the catalog and the vendor disagree</strong>.</li>
-            <li><strong>Behind the first party</strong>: DeepSeek's current build is <code>V4.1-Flash-1017</code> (2026-10-17) while <strong>the catalog still points at 2026-09-10</strong>. Don't assume the newer build is available on Azure.</li>
-            <li><strong>Pricing page</strong>: the DeepSeek tab has no V4.1-Flash row (V4 Pro / V4 Flash / V4 Flash 0731 / V3.1). Use the Foundry blog's announced prices and confirm in the portal before contracting.</li>
+            <li><strong>Model catalog</strong>: two entries, both "Direct from Azure", both lifecycle Preview, context window 1000k, token limits 128k output, input type <code>text</code>.</li>
+            <li><strong>Which one to deploy</strong>: 1017 carries Version 2026-10-17 and <code>DeepSeek-V4.1-Flash</code> carries Version 2026-09-10. Name both <code>--model-name</code> and <code>--model-version</code> when you deploy.</li>
+            <li><strong>Input type</strong>: the catalog says <code>text</code>, which conflicts with the image input DeepSeek documents.</li>
+            <li><strong>Pricing page</strong>: the DeepSeek tab lists V4 Pro / V4 Flash / V4 Flash 0731 / V3.1. Use the Foundry blog's announced V4.1-Flash prices and confirm in the portal before contracting.</li>
           </ul>
           → Don't conclude "it isn't available because the docs don't list it" — <strong>run <code>list-models</code> against your own account and check the real thing</strong> (Step 3).
         </div>
@@ -428,7 +442,7 @@ az provider show --namespace Microsoft.CognitiveServices --query registrationSta
   --yes</code></pre>
 
         <h3 style="font-size:1rem;margin:1.5rem 0 .6rem;">Step 3 — Deploy DeepSeek-V4.1-Flash</h3>
-        <p style="font-size:.86rem;color:var(--c-muted);">List the models actually available to your account, then deploy with those values. <strong>Checking the real thing first is how you stay safe while the docs lag behind.</strong></p>
+        <p style="font-size:.86rem;color:var(--c-muted);">List the models actually available to your account, then deploy with those values. <strong>Checking the real thing first is how you tell the catalog's two entries apart.</strong></p>
         <pre class="cmd"><code># List deployable DeepSeek models and their versions
 az cognitiveservices account list-models \
   -n "&lt;ACCOUNT_NAME&gt;" -g "&lt;RESOURCE_GROUP&gt;" \
@@ -451,7 +465,7 @@ az cognitiveservices account list-deployments \
   --query "[].{name:name,model:properties.model.name,version:properties.model.version,sku:sku}" -o json</code></pre>
         <p style="font-size:.8rem;color:var(--c-muted);">
           💡 On 2026-09-28, <code>list-models</code> returned <code>DeepSeek-V4.1-Flash</code> (version <code>2026-09-10</code>, format <code>DeepSeek</code>) and the deployment went through with those values.
-          Version strings can differ by environment, so <strong>don't paste the value from this article — use what <code>list-models</code> returns</strong>.
+          Version strings can differ by environment, so <strong>don't paste the value from this article — use what <code>list-models</code> returns</strong>. The catalog carries <code>DeepSeek-V4.1-Flash-1017</code> (2026-10-17) and <code>DeepSeek-V4.1-Flash</code> (2026-09-10), so name both <code>--model-name</code> and <code>--model-version</code>.
         </p>
 
         <div class="warn-box">
@@ -556,17 +570,17 @@ The subscription is not registered to use namespace 'Microsoft.CognitiveServices
           In the Foundry blog's table (updated 2026-09-25), <strong>Direct from Azure (Global Standard) is input $0.30 / output $1.20 / cached input $0.006</strong>, and
           <strong>Fireworks on Foundry (Standard Global) is input $0.37 / output $1.50 / cached input $0.007</strong> (USD per 1M tokens).
           The Direct from Azure figures match DeepSeek's <strong>peak rates</strong> — there is no off-peak discount.
-          Because <strong>Azure's pricing page has no V4.1-Flash row</strong> (the DeepSeek tab lists V4 Pro / V4 Flash / V4 Flash 0731 / V3.1), please confirm in
+          Because <strong>the DeepSeek tab of Azure's pricing page lists V4 Pro / V4 Flash / V4 Flash 0731 / V3.1</strong>, please confirm the V4.1-Flash price in
           <a href="https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/deepseek/" target="_blank" rel="noopener">Azure's Foundry Models pricing page</a> or the Azure portal before you commit.
         </div>
 
         <p style="font-size:.78rem;color:var(--c-muted);">
-          Sources: <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">Microsoft Foundry model catalog — DeepSeek-V4.1-Flash</a> (version 2026-09-10, Preview, context window 1000k; checked 2026-11-17),
+          Sources: Microsoft Foundry model catalog — <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1017</a> (Version 2026-10-17) and <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">DeepSeek-V4.1-Flash</a> (Version 2026-09-10) — both Preview, context window 1000k, 128k output; checked 2026-11-28)
           <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/deepseek-v4-1-flash-is-coming-to-microsoft-foundry/4556431" target="_blank" rel="noopener">Foundry blog — DeepSeek-V4.1-Flash is coming to Microsoft Foundry</a> (updated 2026-09-25; two paths and the price table),
           <a href="https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest" target="_blank" rel="noopener">az cognitiveservices account deployment</a> (ms.date 2026-09-01),
           <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/quotas-limits" target="_blank" rel="noopener">Foundry Models quotas and limits</a> (TPM/RPM and 429 behaviour),
           <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types" target="_blank" rel="noopener">Deployment types</a> and <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy" target="_blank" rel="noopener">Data, privacy, and security</a> (data location and training).
-          The command sequence and capacity figures were <strong>measured by the operator (okamoちゃんねる) on 2026-09-28</strong>, and the model catalog was re-checked on 2026-11-17.
+          The command sequence and capacity figures were <strong>measured by the operator (okamoちゃんねる) on 2026-09-28</strong>, and the model catalog was checked on 2026-11-28.
         </p>
       </section>
 
@@ -581,7 +595,7 @@ The subscription is not registered to use namespace 'Microsoft.CognitiveServices
         <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>It keeps working.</strong> DeepSeek states that, in response to user demand, it will continue providing API services for DeepSeek V4 Pro after September 14, 2026, with billing unchanged. The earlier announcement that requests would route to V4.1 Flash from 9/14 has been <strong>withdrawn</strong>. No code or API-key change is required.</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. When will DeepSeek V4.1 Pro be released?</h3>
-        <p style="font-size:.88rem;color:var(--c-muted);">A. Nothing had been announced as of 2026-11-17. The official pricing page lists exactly two models: <code>deepseek-flash</code> (V4.1-Flash-1017) and <code>deepseek-v4-pro</code> (V4-Pro-0813). This page will be updated when an announcement appears.</p>
+        <p style="font-size:.88rem;color:var(--c-muted);">A. Nothing had been announced as of 2026-11-28. The official pricing page lists exactly two models: <code>deepseek-flash</code> (V4.1-Flash-1017) and <code>deepseek-v4-pro</code> (V4-Pro-0813). This page will be updated when an announcement appears.</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. Can it read images?</h3>
         <p style="font-size:.88rem;color:var(--c-muted);">A. Yes. V4.1 Flash is built on the new architecture family with native multimodal visual understanding, and the official feature table marks Vision as supported (V4 Pro did not). For a cross-model view of image, audio, video and PDF support, see the <a href="/en/multimodal/">multimodal LLM guide</a>.</p>
@@ -593,10 +607,10 @@ The subscription is not registered to use namespace 'Microsoft.CognitiveServices
         <p style="font-size:.88rem;color:var(--c-muted);">A. 1M-token context and 384K-token maximum output. Thinking mode supports both non-thinking and thinking, with thinking as the default.</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. Can I run DeepSeek V4.1 Flash on Azure (Microsoft Foundry)?</h3>
-        <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>Yes.</strong> In a measurement on 2026-09-28 we deployed <code>DeepSeek-V4.1-Flash</code> (catalog version <code>2026-09-10</code>) with <code>az cognitiveservices account deployment create</code> and got responses from the OpenAI-compatible endpoint. It is <strong>Preview (public preview)</strong>, <strong>the catalog still points at 2026-09-10</strong> while the first party is on 1017, and the pricing page has no V4.1-Flash row. The full walkthrough, including real capacity figures, is in the <a href="#azure-heading">Microsoft Foundry section</a>.</p>
+        <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>Yes.</strong> In a measurement on 2026-09-28 we deployed <code>DeepSeek-V4.1-Flash</code> (catalog Version <code>2026-09-10</code>) with <code>az cognitiveservices account deployment create</code> and got responses from the OpenAI-compatible endpoint. The catalog carries two entries, <code>DeepSeek-V4.1-Flash-1017</code> (Version <code>2026-10-17</code>) and <code>DeepSeek-V4.1-Flash</code> (Version <code>2026-09-10</code>), both <strong>Preview (public preview)</strong>. The DeepSeek tab of Azure’s pricing page lists V4 Pro / V4 Flash / V4 Flash 0731 / V3.1, so take the V4.1-Flash price from the Foundry blog and confirm it in the portal before contracting. The full walkthrough, including real capacity figures, is in the <a href="#azure-heading">Microsoft Foundry section</a>.</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. What does the Azure route cost?</h3>
-        <p style="font-size:.88rem;color:var(--c-muted);">A. Per Microsoft's Foundry blog (updated 2026-09-25): <strong>Direct from Azure is input $0.30 / output $1.20 / cached input $0.006</strong>, and <strong>Fireworks on Foundry is input $0.37 / output $1.50 / cached input $0.007</strong> (USD per 1M tokens). Direct from Azure matches DeepSeek's <strong>peak rates</strong>, with no off-peak discount. Because Azure's pricing page has no V4.1-Flash row yet, confirm in the portal before committing.</p>
+        <p style="font-size:.88rem;color:var(--c-muted);">A. Per Microsoft's Foundry blog (updated 2026-09-25): <strong>Direct from Azure is input $0.30 / output $1.20 / cached input $0.006</strong>, and <strong>Fireworks on Foundry is input $0.37 / output $1.50 / cached input $0.007</strong> (USD per 1M tokens). Direct from Azure matches DeepSeek's <strong>peak rates</strong>, with no off-peak discount. The DeepSeek tab of Azure's pricing page lists V4 Pro / V4 Flash / V4 Flash 0731 / V3.1, so confirm the V4.1-Flash price in the portal before committing.</p>
 
         <h3 style="font-size:.98rem;margin:1.2rem 0 .4rem;">Q. Does my code work as-is if I move to Azure?</h3>
         <p style="font-size:.88rem;color:var(--c-muted);">A. <strong>Mostly, with two fixes.</strong> ① DeepSeek's own <code>thinking</code> parameter returns 400 on Azure; only <code>reasoning_effort</code> is accepted (measured 2026-09-28). ② The effort scale differs — the Foundry blog describes a continuous 1–100 setting, while the first-party API uses <code>low</code>/<code>high</code>/<code>max</code>. The endpoint is OpenAI-compatible (<code>/openai/v1</code>), so apart from those two points it is largely a drop-in swap.</p>
@@ -606,20 +620,20 @@ The subscription is not registered to use namespace 'Microsoft.CognitiveServices
       <section class="section" style="padding-top:0;">
         <h2 class="section-title" style="font-size:1.1rem;" id="sec-15">Sources</h2>
         <ul style="font-size:.84rem;color:var(--c-muted);padding-left:1.1em;">
-          <li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek API Docs — Models &amp; Pricing</a> (pricing, specs, notes; retrieved 2026-11-17)</li>
+          <li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek API Docs — Models &amp; Pricing</a> (pricing, specs, notes; retrieved 2026-11-28)</li>
           <li><a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">DeepSeek API Docs — Change Log</a> (2026-11-13 application API suite / 2026-10-17 V4.1-Flash-1017 / 2026-09-10 release and benchmarks)</li>
           <li><a href="https://api-docs.deepseek.com/news/news260910" target="_blank" rel="noopener">DeepSeek official news (news260910)</a></li>
-          <li>Microsoft Foundry — <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">model catalog (DeepSeek-V4.1-Flash)</a> · <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/deepseek-v4-1-flash-is-coming-to-microsoft-foundry/4556431" target="_blank" rel="noopener">Foundry blog (updated 2026-09-25)</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/quotas-limits" target="_blank" rel="noopener">Foundry Models quotas and limits</a> · <a href="https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest" target="_blank" rel="noopener">az cognitiveservices account deployment</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy" target="_blank" rel="noopener">Data, privacy, and security</a> (Azure section; retrieved 2026-11-17)</li>
+          <li>Microsoft Foundry — <a href="https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">model catalog (DeepSeek-V4.1-Flash)</a> · <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/deepseek-v4-1-flash-is-coming-to-microsoft-foundry/4556431" target="_blank" rel="noopener">Foundry blog (updated 2026-09-25)</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/quotas-limits" target="_blank" rel="noopener">Foundry Models quotas and limits</a> · <a href="https://learn.microsoft.com/en-us/cli/azure/cognitiveservices/account/deployment?view=azure-cli-latest" target="_blank" rel="noopener">az cognitiveservices account deployment</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy" target="_blank" rel="noopener">Data, privacy, and security</a> (Azure section; retrieved 2026-11-28)</li>
         </ul>
       </section>
 
       <div class="tip-box" style="border-left-color: var(--c-red); margin-bottom:2rem;">
         <h3>⚠️ Disclaimer</h3>
         <ul>
-          <li>Pricing, specs and benchmarks on this page are based on DeepSeek's official pages (api-docs.deepseek.com) as re-retrieved on 2026-11-17 (rates unchanged from the previous read). Prices and model availability may change without notice. Always verify on the official page before contracting or production use.</li>
+          <li>Pricing, specs and benchmarks on this page are based on DeepSeek's official pages (api-docs.deepseek.com) as of 2026-11-28. Prices and model availability may change without notice. Always verify on the official page before contracting or production use.</li>
           <li>Benchmark figures are vendor-reported and have not been independently re-measured by this site.</li>
           <li>The setup steps reflect the operator's environment (recorded in July 2026 on V4 Pro) and may display differently after extension updates.</li>
-          <li>The Microsoft Foundry (Azure) section is based on Microsoft's own pages (model catalog, Foundry blog, Microsoft Learn) and on the <code>az</code> commands and responses the operator measured on 2026-09-28. Because the model is in Preview, SKUs, quotas, pricing and parameters can change without notice. In particular, <strong>Azure's pricing page has no V4.1-Flash row yet</strong> — always confirm in the Azure portal before committing.</li>
+          <li>The Microsoft Foundry (Azure) section is based on Microsoft's own pages (model catalog, Foundry blog, Microsoft Learn) and on the <code>az</code> commands and responses the operator measured on 2026-09-28. Because the model is in Preview, SKUs, quotas, pricing and parameters can change without notice. In particular, <strong>the DeepSeek tab of Azure's pricing page lists V4 Pro / V4 Flash / V4 Flash 0731 / V3.1</strong>, so always confirm the V4.1-Flash price in the Azure portal before committing.</li>
           <li>This site is not a recommendation or an agent for any provider. DeepSeek is a trademark of DeepSeek. GitHub and GitHub Copilot are trademarks or registered trademarks of GitHub, Inc.</li>
         </ul>
       </div>

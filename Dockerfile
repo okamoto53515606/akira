@@ -4,8 +4,9 @@
 FROM python:3.12-slim
 
 # Node.js 22.x (npx for Brave Search MCP stdio)
+# libcairo2: OGカードの SVG→PNG ラスタライズ（cairosvg）に必要（2026-12-05）
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends curl && \
+    apt-get install -y --no-install-recommends curl libcairo2 && \
     curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
     apt-get install -y --no-install-recommends nodejs && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -22,6 +23,9 @@ RUN curl -fL https://storage.googleapis.com/genai-toolbox/v0.10.0/linux/amd64/to
 # ネットから落として凌いでいた（実行のたび9.1MB・URLが死ぬと全滅）。
 # ここで1回だけ入れておけば、実行時はネットワークに出ない。
 # ライセンス: Noto は SIL OFL 1.1（同梱・再配布可）。
+# 2026-12-05: OGカードは **SVG 原本 → cairosvg で PNG**。cairo/fontconfig は
+# /tmp を走査しないため、og_card._prepare_fontconfig() が fonts.conf を書いて
+# FONTCONFIG_FILE を差す（コンテナ側で追加設定は不要）。
 RUN mkdir -p /tmp/ogfonts && \
     curl -fsSL https://raw.githubusercontent.com/googlefonts/noto-cjk/main/Sans/SubsetOTF/JP/NotoSansJP-Bold.otf \
       -o /tmp/ogfonts/NotoSansJP-Bold.otf && \
