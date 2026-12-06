@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "ok_sources": [
   "openai",
   "anthropic",
@@ -266,9 +266,12 @@
   "qwen3-vl-embedding",
   "qwen3-vl-plus",
   "qwen3-vl-rerank",
-  "qwen4-max"
+  "qwen4",
+  "qwen4-35b-a3b",
+  "qwen4-max",
+  "qwen4-open-source"
  ],
- "seen_count": 253,
+ "seen_count": 256,
  "models_by_source": {
   "openai": [
    "gpt-4-1",
@@ -750,6 +753,74 @@
   },
   {
    "date": "2026-12-03",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 193,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-06",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 196,
+   "pending": 3
+  },
+  {
+   "date": "2026-12-06",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 196,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-06",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 193,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-06",
    "ok": [
     "openai",
     "anthropic",

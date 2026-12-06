@@ -2425,7 +2425,8 @@ def fetch_image_from_url(image_url: str, fresh: bool = True) -> dict:
 # - 保存は upsert-only（リモート側の削除はしない）。誤って rm -rf してもS3の前回分は消えない
 # - 除外: __pycache__/.git/node_modules/.venv、*.pyc、隠しファイル、editorの .bak
 # =====================================================================
-_WORKSPACE_EXCLUDE_DIRS = {"__pycache__", ".git", "node_modules", ".venv", ".uv-cache"}
+_WORKSPACE_EXCLUDE_DIRS = {"__pycache__", ".git", "node_modules", ".venv", ".uv-cache",
+                            "trace"}   # trace は trace_store が直接 S3 へ書く（2026-12-06）
 
 
 def _is_workspace_excluded(name: str) -> bool:
@@ -2467,6 +2468,11 @@ def restore_workspace() -> dict:
     """S3のワークスペースをローカルに全件復元する（タスク開始時に呼ぶ）。
 
     バケット未作成・空でもエラーにせず失敗ステータスを返す（日次運用を止めない）。
+
+    2026-12-06: `trace/` を除外した。trace_store が S3 へ直接書く（保存は
+        workspace 同期ではない）ので、復元する必要がない。除外前は
+        6,590件中 5,989件が trace で、**順次ダウンロードに30分以上**かかり、
+        作業デッドライン（60分）を起動だけで削っていた（手動ランが40分停止した）。
     """
     base_dir = os.path.abspath(WORKSPACE_LOCAL_DIR)
     os.makedirs(base_dir, exist_ok=True)

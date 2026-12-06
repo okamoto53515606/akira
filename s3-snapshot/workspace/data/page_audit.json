@@ -1,6 +1,6 @@
 {
  "schema_note": "ページ監査の状態（page_audit.py が読み書きする）。pages[パス].last=最後に監査した日、assignments[日付]=その日にコードが割り当てた対象、last_run=直近の実行結果。",
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "pages": {
   "china-ai/index.html": {
    "last": "2026-12-03",
@@ -8,17 +8,17 @@
    "codes": []
   },
   "en/china-ai/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
   "deepseek-v4-1-flash/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
   "en/deepseek-v4-1-flash/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
@@ -28,7 +28,7 @@
    "codes": []
   },
   "en/deepseek-v4-pro/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
@@ -60,17 +60,17 @@
    "codes": []
   },
   "index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
   "gemini-3-7-flash/index.html": {
-   "last": "2026-11-20",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
   "glm-5-3-flash/index.html": {
-   "last": "2026-11-25",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
@@ -114,18 +114,14 @@
    "codes": []
   },
   "speech-api-pricing/index.html": {
-   "last": "2026-11-21",
+   "last": "2026-12-06",
    "result": "ok",
-   "codes": [
-    "R5b"
-   ]
+   "codes": []
   },
   "en/speech-api-pricing/index.html": {
-   "last": "2026-11-21",
+   "last": "2026-12-06",
    "result": "ok",
-   "codes": [
-    "R5b"
-   ]
+   "codes": []
   },
   "gemini-4-argon/index.html": {
    "last": "2026-12-01",
@@ -138,7 +134,7 @@
    "codes": []
   },
   "en/glm-5-3-flash/index.html": {
-   "last": "2026-11-25",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
@@ -183,17 +179,17 @@
    "codes": []
   },
   "changelog/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
   "gemini-3-5-flash-lite/index.html": {
-   "last": "2026-11-29",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
   "en/gemini-3-5-flash-lite/index.html": {
-   "last": "2026-11-29",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
@@ -247,12 +243,12 @@
    "codes": []
   },
   "en/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
   "en/changelog/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-06",
    "result": "ok",
    "codes": []
   },
@@ -305,6 +301,76 @@
    "last": "2026-12-03",
    "result": "ok",
    "codes": []
+  },
+  "frontier-model-comparison/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "en/frontier-model-comparison/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "glossary/zero-data-retention/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "en/glossary/zero-data-retention/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "glossary/zero-operator-access/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "en/glossary/zero-operator-access/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "glossary/gpt-6-astra-benchmarks/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "en/glossary/gpt-6-astra-benchmarks/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "glossary/harness/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "en/glossary/harness/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "glossary/one-million-context/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "en/glossary/one-million-context/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "glossary/benchmarks/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
+  },
+  "en/glossary/benchmarks/index.html": {
+   "last": "2026-12-06",
+   "result": "ok",
+   "codes": []
   }
  },
  "assignments": {
@@ -343,117 +409,193 @@
   "2026-12-03": [
    "index.html",
    "en/china-ai/index.html"
+  ],
+  "2026-12-06": [
+   "gemini-3-7-flash/index.html",
+   "en/deepseek-v4-pro/index.html"
   ]
  },
  "last_run": [
   {
-   "page": "claude-opus-5-5/index.html",
-   "date": "2026-12-03",
+   "page": "en/china-ai/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "en/multimodal/index.html",
-   "date": "2026-12-03",
+   "page": "en/deepseek-v4-1-flash/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "gpt-5-6-sol/index.html",
-   "date": "2026-12-03",
+   "page": "changelog/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "en/gpt-5-6-sol/index.html",
-   "date": "2026-12-03",
+   "page": "en/changelog/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "pricing/index.html",
-   "date": "2026-12-03",
+   "page": "frontier-model-comparison/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "en/pricing/index.html",
-   "date": "2026-12-03",
-   "codes": [
-    "R7"
-   ]
-  },
-  {
-   "page": "timeline/index.html",
-   "date": "2026-12-03",
+   "page": "en/frontier-model-comparison/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "en/timeline/index.html",
-   "date": "2026-12-03",
+   "page": "gemini-3-5-flash-lite/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "calculator/index.html",
-   "date": "2026-12-03",
+   "page": "en/gemini-3-5-flash-lite/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "en/calculator/index.html",
-   "date": "2026-12-03",
+   "page": "glm-5-3-flash/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/glm-5-3-flash/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "speech-api-pricing/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/speech-api-pricing/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "glossary/zero-data-retention/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/glossary/zero-data-retention/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "glossary/zero-operator-access/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/glossary/zero-operator-access/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
    "page": "index.html",
-   "date": "2026-12-03",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "en/china-ai/index.html",
-   "date": "2026-12-03",
+   "page": "deepseek-v4-1-flash/index.html",
+   "date": "2026-12-06",
    "codes": []
   },
   {
-   "page": "china-ai/index.html",
-   "date": "2026-12-03",
+   "page": "gemini-3-7-flash/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/deepseek-v4-pro/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "glossary/gpt-6-astra-benchmarks/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/glossary/gpt-6-astra-benchmarks/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "glossary/harness/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/glossary/harness/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "glossary/one-million-context/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/glossary/one-million-context/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "glossary/benchmarks/index.html",
+   "date": "2026-12-06",
+   "codes": []
+  },
+  {
+   "page": "en/glossary/benchmarks/index.html",
+   "date": "2026-12-06",
    "codes": []
   }
  ],
  "pending": [
-  "en/china-ai/index.html",
+  "timeline/index.html",
+  "prompt-cache-pricing/index.html",
+  "jpy-pricing/index.html",
   "china-ai/index.html",
-  "deepseek-v4-1-flash/index.html",
-  "claude-fable-5-1/index.html",
-  "gemini-3-1-flash-lite/index.html",
-  "changelog/index.html",
-  "frontier-model-comparison/index.html",
-  "gpt-6-1-terra/index.html",
-  "calculator/index.html",
-  "kimi-k3-1-pro/index.html",
-  "image-api-pricing/index.html",
-  "claude-sonnet-5-5/index.html",
+  "gpt-6-sol-luna/index.html",
+  "gpt-5-6-sol/index.html",
   "speech-api-pricing/index.html",
-  "batch-api-pricing/index.html",
-  "claude-mythos-5-1/index.html",
-  "grok-4-7/index.html",
-  "gemini-3-5-flash-lite/index.html",
-  "gemini-4-argon/index.html",
-  "qwen-3-8-flash/index.html",
   "claude-haiku-5-5/index.html",
-  "deepseek-v4-pro/index.html",
   "glossary/index.html",
+  "glossary/data-residency/index.html",
+  "glossary/prompt-cache/index.html",
   "glossary/no-training/index.html",
   "glossary/zero-data-retention/index.html",
-  "glossary/one-million-context/index.html",
-  "glossary/harness/index.html",
-  "glossary/zero-operator-access/index.html",
-  "glossary/benchmarks/index.html",
-  "glossary/prompt-cache/index.html",
-  "glossary/benchmark-orgs/index.html",
   "glossary/four-data-requirements/index.html",
-  "glossary/data-residency/index.html",
-  "glossary/gpt-6-astra-benchmarks/index.html",
-  "glm-5-3-flash/index.html",
-  "multimodal/index.html",
-  "gemini-3-8-flash/index.html",
+  "glossary/benchmark-orgs/index.html",
+  "glossary/zero-operator-access/index.html",
+  "deepseek-v4-pro/index.html",
+  "gemini-4-argon/index.html",
+  "gemini-3-5-flash-lite/index.html",
+  "gpt-6/index.html",
+  "claude-fable-5-1/index.html",
+  "claude-sonnet-5-5/index.html",
+  "batch-api-pricing/index.html",
+  "frontier-model-comparison/index.html",
+  "claude-opus-5-5/index.html",
   "en/index.html",
-  "en/deepseek-v4-1-flash/index.html",
-  "en/claude-fable-5-1/index.html",
-  "en/gemini-3-1-flash-lite/index.html"
+  "en/timeline/index.html",
+  "en/gemini-3-7-flash/index.html",
+  "en/prompt-cache-pricing/index.html",
+  "en/jpy-pricing/index.html",
+  "en/china-ai/index.html",
+  "en/gpt-6-sol-luna/index.html",
+  "en/gpt-5-6-sol/index.html",
+  "en/speech-api-pricing/index.html"
  ]
 }

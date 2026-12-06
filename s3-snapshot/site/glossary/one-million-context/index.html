@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1Mコンテキストとは — 100万トークンで何が入るか、いくらになるか | LLM Data Hub</title>
-  <meta name="description" content="1M（100万）トークンのコンテキストウィンドウとは何か。何が入るかの目安、そして3社で全く違う長文の課金ルールを公式ページで比較します。OpenAI GPT-6 Astraは272K超でリクエスト全体が入力2倍・出力1.5倍、Googleは200K超で全トークンが高い単価、Anthropicは1Mでも標準単価のまま。会話が伸びると入力が二乗で増える試算付き。">
+  <meta name="description" content="1M（100万）トークンのコンテキストウィンドウとは何か。何が入るかの目安、そして3社で全く違う長文の課金ルールを公式ページで比較します。OpenAI GPT-6.2 Astraは272K超でリクエスト全体が入力2倍・出力1.5倍。Googleの現行Gemini 4系とAnthropicは1Mまで定額です。会話が伸びると入力が二乗で増える試算付き。">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/glossary/one-million-context/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,10 +20,10 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/glossary/one-million-context/">
   <meta property="og:title" content="1Mコンテキストとは — 100万トークンで何が入るか、いくらになるか">
-  <meta property="og:description" content="1Mトークンは約75万語、音声なら約11時間ぶん。ただし長文の課金ルールは3社で全く違います。OpenAIは272K超でリクエスト全体が2倍、Googleは200K超で全トークンが高い単価、Anthropicは1Mでも標準単価。会話1回ごとに入力が積み上がる費用も試算します。">
+  <meta property="og:description" content="1Mトークンは約75万語、音声なら約11時間ぶん。ただし長文の課金ルールは3社で全く違います。OpenAIは272K超でリクエスト全体が2倍、GoogleのGemini 4系とAnthropicは1Mまで定額。会話1回ごとに入力が積み上がる費用も試算します。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"1Mコンテキストとは — 100万トークンで何が入るか、いくらになるか","datePublished":"2026-09-21","dateModified":"2026-09-21","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/glossary/one-million-context/","inLanguage":"ja","about":"1Mトークンのコンテキストウィンドウの意味、何が入るかの目安、各社の長文課金ルールの違い、長い入力で精度が落ちる現象"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"1Mコンテキストとは — 100万トークンで何が入るか、いくらになるか","datePublished":"2026-09-21","dateModified":"2026-12-06","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/glossary/one-million-context/","inLanguage":"ja","about":"1Mトークンのコンテキストウィンドウの意味、何が入るかの目安、各社の長文課金ルールの違い、長い入力で精度が落ちる現象"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://llm.okamomedia.tokyo/"},{"@type":"ListItem","position":2,"name":"用語説明","item":"https://llm.okamomedia.tokyo/glossary/"},{"@type":"ListItem","position":3,"name":"1Mコンテキストとは","item":"https://llm.okamomedia.tokyo/glossary/one-million-context/"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
@@ -57,7 +57,7 @@
     <h1 class="section-title" style="font-size:1.55rem;">1Mコンテキストとは — 100万トークンで何が入るか、いくらになるか</h1>
     <p class="section-sub" style="max-width:760px;">
       <a href="/glossary/">用語説明</a> 第4回。今回のテーマは <strong>1Mコンテキスト</strong> です。
-      「100万トークンまで入ります」と書いてあっても、そこには<strong>2つの別の話</strong>が混ざっています。1つは<strong>何が入るのか</strong>（容量の話）、もう1つは<strong>入れたらいくらになるのか</strong>（料金の話）。そして料金のほうは、<strong>OpenAI・Google・Anthropic の3社で設計が大きく違います</strong>（OpenAI と Google は境界を超えると全体の単価が上がり、Anthropic は対象の1Mモデルで標準単価のままです）。しかも長く入れれば賢くなるわけでもありません。数字と出典を並べながら、最後には「自分の使い方だとどうなるか」まで持って帰れる形にします。
+      「100万トークンまで入ります」と書いてあっても、そこには<strong>2つの別の話</strong>が混ざっています。1つは<strong>何が入るのか</strong>（容量の話）、もう1つは<strong>入れたらいくらになるのか</strong>（料金の話）。そして料金のほうは、<strong>OpenAI・Google・Anthropic の3社で設計が大きく違います</strong>（いま段階課金が残っているのは OpenAI だけで、Google の現行 Gemini 4 系と Anthropic の1Mモデルは、長く入れても単価が変わりません）。しかも長く入れれば賢くなるわけでもありません。数字と出典を並べながら、最後には「自分の使い方だとどうなるか」まで持って帰れる形にします。
     </p>
     <div class="phrase-box">
       <p class="phrase">「1Mトークンまで入る」＝「100万トークンぶん賢く使える」ではない</p>
@@ -68,9 +68,9 @@
     </div>
     <div class="updated-bar">
       <span class="dot">●</span>
-      最終更新: <time datetime="2026-09-21">2026年9月21日</time>
-      &ensp;|&ensp; 一次情報: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI（GPT-6 Astra モデルページ）</a>・<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API 料金ページ</a>・<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Anthropic（Context windows）</a>・<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek（Models &amp; Pricing）</a>・<a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Google Cloud（料金・脚注）</a>
-      &ensp;|&ensp; 確認日: 2026-09-21
+      最終更新: <time datetime="2026-12-06">2026年12月6日</time>
+      &ensp;|&ensp; 一次情報: <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener">OpenAI（GPT-6.2 Astra モデルページ）</a>・<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API 料金ページ</a>・<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Anthropic（Context windows）</a>・<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek（Models &amp; Pricing）</a>・<a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Google Cloud（料金・脚注）</a>
+      &ensp;|&ensp; 確認日: 2026-12-06
     </div>
   </div>
 
@@ -102,14 +102,14 @@
       <strong>ただし「100万まで入る」ことと「100万まで同じ値段」は別の話です。</strong>
       長文の扱いは3社でルールが違います。要点だけ先に置くと——
       <ul style="padding-left:1.2em;margin:.5rem 0 0;">
-        <li><strong>OpenAI</strong>: 272K（27.2万）トークンを超えると、<strong>リクエスト全体が入力2倍・出力1.5倍</strong>。超えた分だけではありません。</li>
-        <li><strong>Google</strong>: 200K（20万）トークンを超えると、<strong>すべてのトークンが高い方の単価</strong>で課金されます。</li>
-        <li><strong>Anthropic</strong>: 1Mでも<strong>標準単価のまま</strong>（900Kのリクエストも9Kと同じ単価、と公式に明記）。</li>
+        <li><strong>OpenAI</strong>: 272K（27.2万）トークンを超えると、<strong>リクエスト全体が入力2倍・出力1.5倍</strong>（GPT-6.2 Astra は $8 → $16 / 1M）。超えた分だけではありません。</li>
+        <li><strong>Google</strong>: 現行の Gemini 4 系（Carbon / Neon / Hydrogen）は<strong>1Mまで定額</strong>。段階課金はありません（前世代の Gemini 3.1 Pro Preview にだけ200Kの境界が残っています）。</li>
+        <li><strong>Anthropic</strong>: 1Mでも<strong>標準単価のまま</strong>（対象は Claude 4.6 以降と Mythos Preview。900Kのリクエストも9Kと同じ単価、と公式に明記）。</li>
       </ul>
-      同じ「1Mコンテキスト」でも、<strong>同じ100万トークンを送ったときの請求額が全く違う</strong>ということです。
+      同じ「1Mコンテキスト」でも、<strong>同じ100万トークンを送ったときの請求額は同じではありません</strong>。境界で切り替わるのは OpenAI だけで、Google と Anthropic はいまのところ定額です。
     </div>
     <p style="font-size:.9rem;color:var(--c-muted);max-width:760px;">
-      なお、この言葉が料金表で使われるときは3つの数字が紛れ込みがちです。<strong>①入力の上限</strong>（コンテキストウィンドウ）、<strong>②出力の上限</strong>（max output tokens）、<strong>③長文課金の境界</strong>。たとえば GPT-6 Astra は<span style="font-family:var(--font-mono)">1,050,000 / 128,000 / 272K</span> の3つが別々に存在します。この記事ではこの3つを区別して扱います。
+      なお、この言葉が料金表で使われるときは3つの数字が紛れ込みがちです。<strong>①入力の上限</strong>（コンテキストウィンドウ）、<strong>②出力の上限</strong>（max output tokens）、<strong>③長文課金の境界</strong>。たとえば GPT-6.2 Astra は<span style="font-family:var(--font-mono)">1,050,000 / 128,000 / 272K</span> の3つが別々に存在します。この記事ではこの3つを区別して扱います。
     </p>
   </section>
 
@@ -128,18 +128,18 @@
       <span class="en">"A single request can include up to 600 images or PDF pages (100 for models with a 200k-token context window)."</span>
       1回のリクエストに画像・PDFを最大600枚まで——という記載です（和訳は当サイトによるもの）。
     </div>
-    <p class="source-note">出典: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Claude Platform Docs「Context windows」</a>・<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API 料金ページ</a>・<a href="/calculator/">トークン計算機</a>（2026-09-21確認）（英語の語数換算は当サイトの概算、トークン数は実測値で見積もる）</p>
+    <p class="source-note">出典: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Claude Platform Docs「Context windows」</a>・<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API 料金ページ</a>・<a href="/calculator/">トークン計算機</a>（2026-12-06確認）（英語の語数換算は当サイトの概算、トークン数は実測値で見積もる）</p>
   </section>
 
   <!-- ===== 3. 上限値の比較 ===== -->
   <section class="section" style="padding-top:0;" aria-labelledby="limit-h">
     <h2 class="section-title" id="limit-h" style="font-size:1.2rem;">主要モデルの上限値（公式表記のまま）</h2>
     <p class="section-sub" style="max-width:760px;">「1M」は今や特定の1社の専売ではありません。主要どころの上限値を、各社の公式ページの表記どおりに並べます。</p>
-    <div class="table-wrap"><table class="cmp-table"><thead><tr><th>プロバイダー / モデル</th><th>入力の上限</th><th>出力の上限</th><th>長文の課金</th><th>出典（確認日 2026-09-21）</th></tr></thead><tbody>
-      <tr><td class="model-name">OpenAI<br>GPT-6 Astra</td><td class="price">1,050,000</td><td class="price">128,000</td><td>272K超で<strong>リクエスト全体が入力2倍・出力1.5倍</strong></td><td><a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI モデルページ</a></td></tr>
-      <tr><td class="model-name">Anthropic<br>Claude Fable 5 / Sonnet 5 ほか1Mモデル</td><td class="price">1,000,000</td><td class="price">128,000</td><td><strong>標準単価のまま</strong>（追加料金なし）</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Context windows</a> / <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Pricing</a></td></tr>
-      <tr><td class="model-name">Google<br>Gemini 3.1 Pro Preview</td><td class="price">1,048,576</td><td class="price">65,536</td><td>200K超で<strong>全トークンが高い単価</strong></td><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview" target="_blank" rel="noopener">Gemini モデルページ</a> / <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">料金ページ</a></td></tr>
-      <tr><td class="model-name">DeepSeek<br>deepseek-flash / deepseek-v4-pro</td><td class="price">1M</td><td class="price">384K（最大）</td><td>公式料金表に長文の段階課金の記載なし</td><td><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing</a></td></tr>
+    <div class="table-wrap"><table class="cmp-table"><thead><tr><th>プロバイダー / モデル</th><th>入力の上限</th><th>出力の上限</th><th>長文の課金</th><th>出典（確認日 2026-12-06）</th></tr></thead><tbody>
+      <tr><td class="model-name">OpenAI<br>GPT-6.2 Astra</td><td class="price">1,050,000</td><td class="price">128,000</td><td>272K超で<strong>リクエスト全体が入力2倍・出力1.5倍</strong></td><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener">OpenAI モデルページ</a></td></tr>
+      <tr><td class="model-name">Anthropic<br>Claude 4.6 以降（Haiku 5.5 を除く）/ Mythos Preview</td><td class="price">1,000,000</td><td class="price">128,000</td><td><strong>標準単価のまま</strong>（追加料金なし）</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Context windows</a> / <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Pricing</a></td></tr>
+      <tr><td class="model-name">Google<br>Gemini 4 Carbon（現行）</td><td class="price">1M</td><td class="price">64K（1M）</td><td><strong>段階課金なし</strong>（1Mまで定額。前世代の Gemini 3.1 Pro Preview は200Kで2段）</td><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon" target="_blank" rel="noopener">Gemini モデルページ</a> / <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">料金ページ</a></td></tr>
+      <tr><td class="model-name">DeepSeek<br>deepseek-flash（V4.1-Flash）/ deepseek-v4-pro</td><td class="price">1M</td><td class="price">384K（最大）</td><td>公式料金表に長文の段階課金の記載なし</td><td><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing</a></td></tr>
     </tbody></table></div>
     <div class="read-box">
       <strong>注目したいのは、Anthropic の書き方です。</strong>
@@ -149,31 +149,30 @@
       <span class="en">"Claude 4.6 and later models and Claude Mythos Preview include the full 1M token context window at standard pricing. (A 900k-token request is billed at the same per-token rate as a 9k-token request.) Prompt caching and batch processing discounts apply at standard rates across the full context window."</span>
       1Mのコンテキストを<strong>標準価格で</strong>含む。<strong>900Kトークンのリクエストも9Kトークンと同じ単価</strong>——という逐語です（和訳は当サイトによるもの）。つまり Anthropic では、<strong>長文だから単価が上がることはありません</strong>。プロンプトキャッシュとバッチの割引も、コンテキスト全体に標準レートで適用されると書かれています。
     </div>
-    <p class="source-note">出典: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude Platform Docs「Pricing」</a>・<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">「Context windows」</a>（2026-09-21確認）</p>
+    <p class="source-note">出典: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude Platform Docs「Pricing」</a>・<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">「Context windows」</a>（2026-12-06確認）</p>
   </section>
 
   <!-- ===== 4. 段差を金額で見る ===== -->
   <section class="section" style="padding-top:0;" aria-labelledby="cliff-h">
     <h2 class="section-title" id="cliff-h" style="font-size:1.2rem;">境界線をまたぐと、いくらになるのか（試算）</h2>
-    <p class="section-sub" style="max-width:760px;">「リクエスト全体が2倍」というルールは、文章で読むと軽く見えます。金額にするとこうなります。以下はすべて<strong>入力トークン数 × 単価</strong>の単純試算で、キャッシュ利用・バッチ割引・キャッシュ書込・最低課金は含みません。GPT-6 Astra の通常入力単価は <strong>$10 / 100万トークン</strong>、272K超では<strong>2倍の $20 / 100万トークン</strong>です。</p>
+    <p class="section-sub" style="max-width:760px;">「リクエスト全体が2倍」というルールは、文章で読むと軽く見えます。金額にするとこうなります。以下はすべて<strong>入力トークン数 × 単価</strong>の単純試算で、キャッシュ利用・バッチ割引・キャッシュ書込・最低課金は含みません。GPT-6.2 Astra の通常入力単価は <strong>$8 / 100万トークン</strong>、272K超では<strong>2倍の $16 / 100万トークン</strong>です。</p>
     <div class="table-wrap"><table class="cmp-table"><thead><tr><th>入力トークン数</th><th>適用される単価</th><th>入力の請求額</th><th>直前からの増分</th></tr></thead><tbody>
-      <tr><td class="price">272,000</td><td>標準 $10 / 1M</td><td class="price">$2.72</td><td>—</td></tr>
-      <tr><td class="price">272,100</td><td>長文 $20 / 1M</td><td class="price">$5.44</td><td class="price">+$2.72（約2倍）</td></tr>
-      <tr><td class="price">500,000</td><td>長文 $20 / 1M</td><td class="price">$10.00</td><td class="price">—</td></tr>
-      <tr><td class="price">1,000,000</td><td>長文 $20 / 1M</td><td class="price">$20.00</td><td class="price">—</td></tr>
+      <tr><td class="price">272,000</td><td>標準 $8 / 1M</td><td class="price">$2.18</td><td>—</td></tr>
+      <tr><td class="price">272,100</td><td>長文 $16 / 1M</td><td class="price">$4.35</td><td class="price">+$2.18（約2倍）</td></tr>
+      <tr><td class="price">500,000</td><td>長文 $16 / 1M</td><td class="price">$8.00</td><td class="price">—</td></tr>
+      <tr><td class="price">1,000,000</td><td>長文 $16 / 1M</td><td class="price">$16.00</td><td class="price">—</td></tr>
     </tbody></table></div>
     <div class="read-box">
       <strong>境界線を100トークン超えただけで、入力の請求額が約2倍になります。</strong>
-      100トークンは日本語で数百文字ぶんです。<strong>「あと1行足すかどうか」で請求が倍変わる</strong>——これが段階課金の意味です。同じリクエストで出力も発生する場合、出力側にも1.5倍（$50 → $75 / 1M）がかかるため、<strong>請求総額の差はさらに広がります</strong>。入力だけを見れば約2倍ですが、総額の倍率は入力と出力の比率によって変わります。
+      100トークンは日本語で数百文字ぶんです。<strong>「あと1行足すかどうか」で請求が倍変わる</strong>——これが段階課金の意味です。同じリクエストで出力も発生する場合、出力側にも1.5倍（$40 → $60 / 1M）がかかるため、<strong>請求総額の差はさらに広がります</strong>。入力だけを見れば約2倍ですが、総額の倍率は入力と出力の比率によって変わります。
       <br><br>
-      Google 側も同じ形です。Gemini 3.1 Pro の入力は 200K以下が $2.00 / 1M、200K超が $4.00 / 1M。<strong>199,000トークンなら $0.398、201,000トークンなら $0.804</strong>（いずれも当サイトの単純計算）で、やはり<strong>超えた分だけでなく全体の単価が上がります</strong>。
+      Google の現行世代（Gemini 4 Carbon / Neon / Hydrogen）は、1Mトークンまで単価が変わりません。段階課金が残っているのは前世代の Gemini 3.1 Pro Preview で、入力は200K以下が $2.00 / 1M、200K超が $4.00 / 1M。<strong>199,000トークンなら $0.398、201,000トークンなら $0.804</strong>（いずれも当サイトの単純計算）。つまり「長文で単価が変わるか」という論点は、いまは OpenAI だけの問題です。
     </div>
-    <div class="quote-box">
-      <strong>Google 側の脚注の逐語:</strong>
-      <span class="en">"If a query input context is longer than 200K tokens, all tokens (input and output) are charged at long context rates."</span>
-      入力コンテキストが200Kトークンを超えると、<strong>すべてのトークン（入力も出力も）が長文の単価で課金される</strong>——という脚注です（和訳は当サイトによるもの）。表の「$2.00, prompts &lt;= 200k tokens / $4.00, prompts &gt; 200k tokens」という書き方と合わせて読むと、<strong>超えた分だけではなく、そのリクエストの全体が高い単価に移る</strong>という設計だと分かります。出力側も同じ扱い（$12 → $18）です。
+    <div class="read-box">
+      <strong>現行の Gemini 4 系は定額です。</strong>
+      Gemini API の料金ページ（2026-12-06確認）では、Gemini 4 Carbon / Neon / Hydrogen に段階単価がなく、コンテキストは「unified 1M-token context window」と表記されています。前世代の Gemini 3.1 Pro Preview の表には「$2.00, prompts &lt;= 200k tokens / $4.00, prompts &gt; 200k tokens」という2段の単価が残っていますが、現行の1Mモデルを選ぶかぎり、長く入れても単価は上がりません。
     </div>
-    <p class="source-note">単価の出典: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI モデルページ</a>・<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API 料金ページ</a>・<a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Google Cloud（Generative AI の料金ページ）</a>（2026-09-21確認）</p>
+    <p class="source-note">単価の出典: <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener">OpenAI モデルページ</a>・<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API 料金ページ</a>・<a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Google Cloud（Generative AI の料金ページ）</a>（2026-12-06確認）</p>
   </section>
 
   <!-- ===== 5. 会話が伸びると増える ===== -->
@@ -184,17 +183,17 @@
       <tr><td class="model-name">固定の前置き（システムプロンプト＋資料）</td><td class="price">8,000トークン</td></tr>
       <tr><td class="model-name">1往復ごとに増える量</td><td class="price">3,000トークン</td></tr>
       <tr><td class="model-name">往復数</td><td class="price">10往復</td></tr>
-      <tr><td class="model-name">単価（GPT-6 Astra・キャッシュなし）</td><td class="price">$10 / 1M</td></tr>
+      <tr><td class="model-name">単価（GPT-6.2 Astra・キャッシュなし）</td><td class="price">$8 / 1M</td></tr>
     </tbody></table></div>
     <div class="read-box">
-      <strong>10往復で、送った入力の合計は245,000トークン（$2.45）になります。</strong>
-      内訳は <span style="font-family:var(--font-mono)">8,000×10 ＋ 3,000×(1+2+…+10) ＝ 80,000 ＋ 165,000 ＝ 245,000</span>。実際に新しい情報として増えたのは 8,000 ＋ 3,000×10 ＝ 38,000トークン（$0.38）だけです。<strong>6倍以上を「同じ前置きの再送」に払っている</strong>計算になります。
+      <strong>10往復で、送った入力の合計は245,000トークン（$1.96）になります。</strong>
+      内訳は <span style="font-family:var(--font-mono)">8,000×10 ＋ 3,000×(1+2+…+10) ＝ 80,000 ＋ 165,000 ＝ 245,000</span>。実際に新しい情報として増えたのは 8,000 ＋ 3,000×10 ＝ 38,000トークン（$0.30）だけです。<strong>6倍以上を「同じ前置きの再送」に払っている</strong>計算になります。
       <br><br>
-      しかもこの増え方は<strong>往復数の二乗で効いてきます</strong>。100往復なら送る入力の合計は1,595万トークン（$159.50）です。1Mの上限に一度も触れていないのに、です。
+      しかもこの増え方は<strong>往復数の二乗で効いてきます</strong>。100往復なら送る入力の合計は1,595万トークン（$127.60）です。1Mの上限に一度も触れていないのに、です。
       <br><br>
       <strong>対策は「減らす」と「キャッシュする」の2つです。</strong>本当に必要な部分だけを渡す、そして<strong>変わらない前置きはプロンプトキャッシュに載せる</strong>。同じ前置きを繰り返し送る使い方では、キャッシュの有無が請求額を大きく変えます（仕組みと単価差は<a href="/glossary/prompt-cache/">第2回の解説</a>にまとめています）。
     </div>
-    <p class="source-note">金額は当サイトの単純計算です（入力トークン数の合計 × 単価）。実際の課金ではプロンプトキャッシュ・バッチ割引・キャッシュ書込の料金が別途適用されるため、金額は上限側の目安としてお読みください。なお Anthropic は公式に<strong>コンテキスト圧縮（context compaction、ベータ）</strong>を用意しており、「会話が上限に近づくと古いコンテキストを自動要約し、実効的なコンテキスト長を増やす」と説明しています（<a href="https://www.anthropic.com/news/claude-sonnet-4-6" target="_blank" rel="noopener">Anthropic 公式発表</a>（2026-09-21確認）</p>
+    <p class="source-note">金額は当サイトの単純計算です（入力トークン数の合計 × 単価）。実際の課金ではプロンプトキャッシュ・バッチ割引・キャッシュ書込の料金が別途適用されるため、金額は上限側の目安としてお読みください。なお Anthropic は公式に<strong>コンテキスト圧縮（context compaction、ベータ）</strong>を用意しており、「会話が上限に近づくと古いコンテキストを自動要約し、実効的なコンテキスト長を増やす」と説明しています（<a href="https://www.anthropic.com/news/claude-sonnet-4-6" target="_blank" rel="noopener">Anthropic 公式発表</a>（2026-12-06確認）</p>
   </section>
 
   <!-- ===== 6. 入る≠使える ===== -->
@@ -216,7 +215,7 @@
       <span style="font-family:var(--font-mono);font-size:.8rem;display:block;margin:.4rem 0">"Whether relevant information is present in a model's context is not all that matters; what matters more is how that information is presented."</span>
       必要な情報が<strong>入っているかどうか</strong>より、<strong>どう見せているか</strong>のほうが重要——という一文です（和訳は当サイトによるもの）。「大きいから入れておく」は、精度の面でも得とは限りません。
     </div>
-    <p class="source-note">出典: <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Chroma「Context Rot: How Increasing Input Tokens Impacts LLM Performance」</a>（2026-09-21確認）</p>
+    <p class="source-note">出典: <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Chroma「Context Rot: How Increasing Input Tokens Impacts LLM Performance」</a>（2026-12-06確認）</p>
   </section>
 
   <!-- ===== 図解 ===== -->
@@ -225,10 +224,10 @@
     <figure class="flow-fig">
       <div class="fig-scroll">
       <svg viewBox="0 0 800 360" width="100%" role="img" aria-labelledby="ctxFigTitle" style="display:block;">
-        <title id="ctxFigTitle">1Mコンテキストの3つの数字: 入力の上限（GPT-6 Astra 1,050,000トークン）、長文課金の境界（272K超でリクエスト全体が入力2倍）、そして実際に精度が出る範囲はさらに狭い。境界をまたぐと金額が跳ね上がる</title>
+        <title id="ctxFigTitle">1Mコンテキストの3つの数字: 入力の上限（GPT-6.2 Astra 1,050,000トークン）、長文課金の境界（272K超でリクエスト全体が入力2倍）、そして実際に精度が出る範囲はさらに狭い。境界をまたぐと金額が跳ね上がる</title>
         <rect x="0" y="0" width="800" height="360" rx="14" fill="#14161f" stroke="#262a38"/>
         <text x="36" y="42" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#eef0f7">「1M」とひとことで言っても、3つの線がある</text>
-        <text x="36" y="66" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#8b90a3">例: GPT-6 Astra（入力上限 1,050,000 / 長文境界 272K / 出力上限 128,000）</text>
+        <text x="36" y="66" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#8b90a3">例: GPT-6.2 Astra（入力上限 1,050,000 / 長文境界 272K / 出力上限 128,000）</text>
         <rect x="40" y="96" width="720" height="34" rx="6" fill="#232a3d" stroke="#3a3f52"/>
         <rect x="40" y="96" width="187" height="34" rx="6" fill="#2f3a55" stroke="#4b5570"/>
         <text x="52" y="118" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#eef0f7">標準単価</text>
@@ -246,7 +245,7 @@
         <text x="352" y="226" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#9aa0b4">入力が長くなるほど性能は不安定になる（Chroma, 2025年7月・18モデル）</text>
         <text x="40" y="268" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#9aa0b4">同じ 113,000 トークンでも、全文を渡すより必要な部分（約300トークン）だけを渡したほうが「大幅に高い性能」。</text>
         <text x="40" y="290" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#9aa0b4">邪魔者が1つ入るだけで下がり、4つでさらに悪化する。</text>
-        <text x="40" y="322" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#6b7280">出典: OpenAI モデルページ / Ai.google.dev 料金ページ / Anthropic Context windows / Chroma Context Rot（確認日 2026-09-21）</text>
+        <text x="40" y="322" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#6b7280">出典: OpenAI モデルページ / Ai.google.dev 料金ページ / Anthropic Context windows / Chroma Context Rot（確認日 2026-12-06）</text>
         <text x="40" y="342" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11" fill="#6b7280">数値は各社公表値と当サイトの整理。精度の範囲は概念図で、具体的なしきい値を示すものではありません。</text>
       </svg>
       <figcaption style="font-size:.78rem;color:var(--c-muted);margin-top:.5rem;">上段の帯は<strong>課金の境界</strong>、下段は<strong>精度の傾向を示す概念図</strong>（安全な上限を示すものではありません）です。上限まで入れられることと、その範囲で同じ品質が出ることは別です。境界値はモデルごとに異なるため、必ず各社の公式ページで確認してください。</figcaption>
@@ -278,9 +277,9 @@
     <div class="tip-box">
       <h3>長い入力を設計するときの3つの確認</h3>
       <ul>
-        <li><strong>長文の境界はどこか、超えたら「全体」か「超過分」か</strong> — GPT-6 Astra は 272K超で<u>リクエスト全体</u>が入力2倍・出力1.5倍。Gemini は 200K超で<u>全トークン</u>が高い単価。Anthropic は1Mまで標準単価。ここを取り違えると見積もりが倍以上ずれます。</li>
+        <li><strong>長文の境界はどこか、超えたら「全体」か「超過分」か</strong> — GPT-6.2 Astra は 272K超で<u>リクエスト全体</u>が入力2倍・出力1.5倍。Gemini 4 系は1Mまで定額（前世代の 3.1 Pro は200Kで2段）。Anthropic は1Mまで標準単価。ここを取り違えると見積もりが倍以上ずれます。</li>
         <li><strong>本当に全部を渡す必要があるか</strong> — 113,000トークンの全文入力と、必要な約300トークンだけの入力を比べた実験では、後者が大幅に上でした。検索で絞ってから渡すほうが、安くて精度も高い、という方向です。</li>
-        <li><strong>繰り返し送る前置きはキャッシュに載っているか</strong> — 10往復で$2.45のうち大半は「同じ前置きの再送」でした。変わらない部分は<a href="/glossary/prompt-cache/">プロンプトキャッシュ</a>に載せるのが基本です。</li>
+        <li><strong>繰り返し送る前置きはキャッシュに載っているか</strong> — 10往復で$1.96のうち大半は「同じ前置きの再送」でした。変わらない部分は<a href="/glossary/prompt-cache/">プロンプトキャッシュ</a>に載せるのが基本です。</li>
       </ul>
     </div>
     <ul style="font-size:.88rem;color:var(--c-muted);padding-left:1.2em;line-height:1.85;">
@@ -298,8 +297,8 @@
       <h3>1Mコンテキストは「容量」の話。料金と精度は別の話</h3>
       <ul>
         <li>1M＝100万トークンは、<strong>英語で約75万語、音声なら約11時間ぶん</strong>の目安。日本語は同じ文でもトークン数が多くなります。</li>
-        <li><strong>長文の課金ルールは3社で大きく異なります。</strong>OpenAI は272K超で<strong>リクエスト全体が入力2倍・出力1.5倍</strong>、Google は200K超で<strong>全トークンが高い単価</strong>、Anthropic は<strong>1Mでも標準単価</strong>。</li>
-        <li>境界線をまたぐと金額が跳ねます。<strong>272,000トークン $2.72 → 272,100トークン $5.44</strong>（GPT-6 Astra、当サイト試算）。</li>
+        <li><strong>長文の課金ルールは3社で大きく異なります。</strong>OpenAI は272K超で<strong>リクエスト全体が入力2倍・出力1.5倍</strong>、Google の現行 Gemini 4 系と Anthropic は<strong>1Mまで定額</strong>。</li>
+        <li>境界線をまたぐと金額が跳ねます。<strong>272,000トークン $2.18 → 272,100トークン $4.35</strong>（GPT-6.2 Astra、当サイト試算）。</li>
         <li>しかも<strong>上限に届かなくても費用は増えます</strong>。10往復で送る入力は合計245,000トークン、実際に増えたのは38,000トークンぶんだけ。</li>
         <li>そして<strong>「入る」＝「均等に使える」ではありません</strong>。長い入力ほど性能は不安定になる、という検証結果が公開されています。</li>
       </ul>
@@ -322,7 +321,7 @@
   <div class="tip-box" style="border-left-color:var(--c-red);margin-bottom:2rem;">
     <h3>⚠️ 免責事項</h3>
     <ul>
-      <li>単価・上限値・引用は2026-09-21に一次情報（OpenAI / Google / Anthropic / DeepSeek の公式ページ）で確認したものです。料金と仕様は予告なく変わります。契約前に必ず各社公式ページをご確認ください。</li>
+      <li>単価・上限値・引用は2026-12-06に一次情報（OpenAI / Google / Anthropic / DeepSeek の公式ページ）で確認したものです。料金と仕様は予告なく変わります。契約前に必ず各社公式ページをご確認ください。</li>
       <li>金額の試算はすべて当サイトによる単純計算（トークン数 × 単価）で、キャッシュ利用・バッチ割引・キャッシュ書込・最低課金は含みません。実際の請求額とは異なります。</li>
       <li>長文で性能が不安定になるという検証結果は、Chroma が2025年7月に公開したレポート（18モデル、当時のGPT-4.1・Claude 4・Gemini 2.5・Qwen3 世代）によるものです。2026年9月時点の最新モデルで同じ傾向が同じ強さで出るかは確認できていません。</li>
       <li>272K などの境界値はモデルごとに異なります。本文の数値を他モデルに当てはめないでください。</li>
@@ -331,6 +330,6 @@
     </ul>
   </div>
 </div></main>
-<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong><img src="/logo.svg" class="footer-logo" alt="" width="16" height="16" aria-hidden="true"> LLM Data Hub</strong><p>運営: okamoちゃんねる</p><p><a href="/">ホーム</a> · <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/timeline/">年表</a> · <a href="/glossary/">用語説明</a> · <a href="/gpt-6/">GPT-6 Astra</a></p></div><p class="footer-disclaimer">⚠️ 料金・仕様は予告なく変動します。契約前に必ず各社公式ページでご確認ください。本サイトは各社と提携していません。</p></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong><img src="/logo.svg" class="footer-logo" alt="" width="16" height="16" aria-hidden="true"> LLM Data Hub</strong><p>運営: okamoちゃんねる</p><p><a href="/">ホーム</a> · <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/timeline/">年表</a> · <a href="/glossary/">用語説明</a> · <a href="/gpt-6/">GPT-6.2 Astra</a></p></div><p class="footer-disclaimer">⚠️ 料金・仕様は予告なく変動します。契約前に必ず各社公式ページでご確認ください。本サイトは各社と提携していません。</p></div></footer>
 </body>
 </html>

@@ -76,13 +76,28 @@ python og_card.py --specs /tmp/ws-live/data/og_specs.json --wire /tmp/site-live
 
 ## 検証（S10 の置き換え）
 
-画像をLLMに視認させる代わりに、次の3つを機械で突き合わせる。
+**OGカードをLLMに視認させない。** 2026-12-06、Gemini が `en/china-ai` のカードを「GLM-4」と誤読し、
+存在しないモデル名でカードを疑った（11-17 にも「Qwen 4 は学習中」を読み違えている）。
+`page_audit.mission_line()` と `prompts.py` の S10 から「Gemini に視認させる」を外した。
+カードの一致判定は `tools/audit_og_cards.py`（決定論・LLMコスト0）が行う。
 
-1. `og_specs.json` の `title` / `facts`
+画像を視認させる代わりに、次の3つを機械で突き合わせる。
+
+1. `og_specs.json` の `title` / `facts` / `kicker`
 2. `data/og_svg/*.svg` の `<text>`（＝PNGに焼かれる文字そのもの）
 3. ページ HTML の見出し・表
 
-SVG はテキストなので `grep` で古いモデル名・古い単価を探せる。「画像だけ古い事実が残る」は 2 と 3 の不一致として検出でき、LLM の読み違い（12-01 に実際に起きた偽の不一致）は起こらない。
+`og_card.render()` は描いた後にSVGを読み戻し（`verify_svg`）、焼いた文字を
+`burned` / `burned_sha` / `png_md5` として台帳に残す。`spec_vs_svg()` は台帳と焼かれた文字を
+空白を除いて比べるので、「台帳だけ直して描き直していない」が検出できる。
+既存カードは `og_card.py --backfill <SITE_DIR>` で実物から記録を埋められる。
+
+### 焼けないものの扱い
+
+- 日付・年月（`kicker` を含む）は `assert_no_dates` が**描画前に例外**で止める。
+- 入り切らない箇条書きは「…」で切らず、**丸ごと落として `dropped_facts` に記録**する。
+  監査が ERROR にするので、文面を短くして描き直す。
+- 日付を削った残骸（「はでも」「as of」末尾など）は監査の正規表現で拾う。
 
 ## コスト
 

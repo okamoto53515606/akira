@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>Gemini 3.5 Flash-Lite / 入力 $0.30 / 出力 $2.50 / 1,048,576コンテキスト・65,536出力・テキスト/画像/動画/音声/PDF入力 / GA 。Flash-Lite系の最新（Flash系の現行は3.8 Flash） / 音声入力も同単価$0.30。12-01から2.5 Flashのリクエストを受け皿に</title>
+  <title>Gemini 3.5 Flash-Lite / 入力 $0.30 / 出力 $2.50 / 1,048,576コンテキスト・65,536出力・テキスト/画像/動画/音声/PDF入力 / GA（提供中）。Flash-Lite系の最新（Flash系の現行は3.8 Flash） / 音声入力も同単価$0.30。2.5 Flash のリクエストもここへ移行</title>
   <desc>llm.okamomedia.tokyo/gemini-3-5-flash-lite/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -11,11 +11,11 @@
   <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">Gemini 3.5 Flash-Lite</text>
   <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
   <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">入力 $0.30 / 出力 $2.50</text>
-  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
-  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">1,048,576コンテキスト・65,536出力・テキスト/画像/動画/音声/PDF入力</text>
-  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
-  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">GA 。Flash-Lite系の最新（Flash系の現行は3.8 Flash）</text>
-  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
-  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">音声入力も同単価$0.30。12-01から2.5 Flashのリクエストを受け皿に</text>
+  <circle cx="89" cy="380" r="7" fill="#0f766e"/>
+  <text x="116" y="395" font-family="Noto Sans JP" font-size="30" font-weight="400" fill="#e8f0f8" xml:space="preserve">1,048,576コンテキスト・65,536出力・テキスト/画像/動画/音声/PDF入力</text>
+  <circle cx="89" cy="429" r="7" fill="#0f766e"/>
+  <text x="116" y="444" font-family="Noto Sans JP" font-size="30" font-weight="400" fill="#e8f0f8" xml:space="preserve">GA（提供中）。Flash-Lite系の最新（Flash系の現行は3.8 Flash）</text>
+  <circle cx="89" cy="478" r="7" fill="#0f766e"/>
+  <text x="116" y="493" font-family="Noto Sans JP" font-size="30" font-weight="400" fill="#e8f0f8" xml:space="preserve">音声入力も同単価$0.30。2.5 Flash のリクエストもここへ移行</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/gemini-3-5-flash-lite/</text>
 </svg>

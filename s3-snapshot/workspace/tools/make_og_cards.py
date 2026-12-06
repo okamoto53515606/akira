@@ -69,11 +69,10 @@ def _load_og_card():
 
 
 def _render(spec, out_path):
-    """SVGを焼いてPNGを出す（原本は `data/og_svg/`）。戻り値はログ用のサイズ3つ。"""
+    """SVGを焼いてPNGを出す（原本は `data/og_svg/`）。戻り値は og_card.render のmeta。"""
     og = _load_og_card()
     svg = os.path.join(SVGDIR, os.path.splitext(os.path.basename(out_path))[0] + '.svg')
-    meta = og.render(spec, out_path, svg_path=svg)
-    return meta['title_size'], meta['fact_size'], meta['bottom_y']
+    return og.render(spec, out_path, svg_path=svg)
 
 
 # OGカードに焼いてはいけない「日付・年月」の検出（2026-12-03 追加）。
@@ -96,9 +95,13 @@ DATE_LIKE_RE = re.compile(
 
 
 def _date_like(spec):
-    """カードに焼こうとしている文面のうち、日付・年月を含むものを返す。"""
+    """カードに焼こうとしている文面のうち、日付・年月を含むものを返す。
+
+    2026-12-06: `kicker` を見ていなかったので、`/speech-api-pricing/` の
+    「2026年11月版」「Nov 2026」が焼かれたまま公開された。描画前に止める。
+    """
     out = []
-    for t in [spec.get('title') or ''] + list(spec.get('facts') or []):
+    for t in [spec.get('kicker') or '', spec.get('title') or ''] + list(spec.get('facts') or []):
         if DATE_LIKE_RE.search(str(t)):
             out.append(str(t))
     return out
@@ -196,18 +199,31 @@ def _make_og_cards_impl(paths: str = "", all_pages: bool = False,
                          % (k, ' ｜ '.join(bad)))
             continue
         out = os.path.join(OGDIR, spec['image'])
-        tsize, fsize, y = _render(spec, out)
+        meta = _render(spec, out)
         spec['generated'] = today
         spec['digest'] = __import__('hashlib').sha256(
             ('\n'.join([spec.get('kicker', ''), spec.get('title', '')] + spec.get('facts', [])))
             .encode('utf-8')).hexdigest()[:12]
+        # 2026-12-06: 「実際に焼いた文字」とPNGのmd5を台帳に残す。
+        #   digest は spec 文面のハッシュで、「spec と画像が合っているか」は見ていない。
+        #   burned_sha / png_md5 があれば、フォント無しで「描き直し忘れ」を検出できる。
+        spec['burned'] = meta['burned']
+        spec['burned_sha'] = meta['burned_sha']
+        spec['png_md5'] = meta['png_md5']
+        if meta.get('dropped_facts'):
+            spec['dropped_facts'] = meta['dropped_facts']
+        else:
+            spec.pop('dropped_facts', None)
         wired = _wire_page(k, spec)
         try:
             size = os.path.getsize(out)
         except OSError:              # 描画に失敗しても配線と台帳更新は続ける
             size = -1
-        lines.append('%s -> %s (%d bytes, title=%d, fact=%d, bottom_y=%d) / %s'
-                     % (k, spec['image'], size, tsize, fsize, y, wired))
+        note = (' ｜ 落とした箇条書き %d件（文面を短くしろ）' % len(meta['dropped_facts'])
+                if meta.get('dropped_facts') else '')
+        lines.append('%s -> %s (%d bytes, title=%d, fact=%d, bottom_y=%d)%s / %s'
+                     % (k, spec['image'], size, meta['title_size'], meta['fact_size'],
+                        meta['bottom_y'], note, wired))
     data['updated'] = today
     json.dump(data, open(OG_SPECS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return '\n'.join(lines) if lines else 'no match'

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1M-Token Context Window: What Fits Inside, and What It Costs (2026) | LLM Data Hub</title>
-<meta name="description" content="What 1M tokens actually holds (about 750,000 English words, or 11 hours of audio) and why the same long prompt bills very differently: OpenAI doubles the whole request past 272K, Google charges every token at the higher rate past 200K, Anthropic stays standard. Checked Oct 21, 2026.">
+<meta name="description" content="What 1M tokens actually holds (about 750,000 English words, or 11 hours of audio) and why the same long prompt bills very differently: OpenAI doubles the whole request past 272K; Google's current Gemini 4 models and Anthropic stay flat to 1M.">
 <link rel="canonical" href="https://llm.okamomedia.tokyo/en/glossary/one-million-context/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,10 +20,10 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://llm.okamomedia.tokyo/en/glossary/one-million-context/">
 <meta property="og:title" content="1M-Token Context Window: What Fits Inside, and What It Costs (2026)">
-<meta property="og:description" content="What 1M tokens actually holds (about 750,000 English words, or 11 hours of audio) and why the same long prompt bills very differently: OpenAI doubles the whole request past 272K, Google charges every token at the higher rate past 200K, Anthropic stays standard. Checked Oct 21, 2026.">
+<meta property="og:description" content="What 1M tokens actually holds (about 750,000 English words, or 11 hours of audio) and why the same long prompt bills very differently: OpenAI doubles the whole request past 272K; Google's current Gemini 4 models and Anthropic stay flat to 1M.">
 <meta property="og:site_name" content="LLM Data Hub">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is a 1M-Token Context Window? What Fits, and What It Costs","datePublished":"2026-09-21","dateModified":"2026-09-21","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/en/glossary/one-million-context/","inLanguage":"en","about":"What a 1M-token context window means, the capacity it represents, how vendors differ on long-context pricing, and why performance degrades with longer input"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is a 1M-Token Context Window? What Fits, and What It Costs","datePublished":"2026-09-21","dateModified":"2026-12-06","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/en/glossary/one-million-context/","inLanguage":"en","about":"What a 1M-token context window means, the capacity it represents, how vendors differ on long-context pricing, and why performance degrades with longer input"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://llm.okamomedia.tokyo/en/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://llm.okamomedia.tokyo/en/glossary/"},{"@type":"ListItem","position":3,"name":"What is a 1M-token context window?","item":"https://llm.okamomedia.tokyo/en/glossary/one-million-context/"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
@@ -70,9 +70,9 @@
     </div>
     <div class="updated-bar">
       <span class="dot">●</span>
-      Last updated: <time datetime="2026-09-21">September 21, 2026</time>
-      &ensp;|&ensp; Primary sources: <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI (GPT-6 Astra model page)</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Anthropic (Context windows)</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek (Models &amp; Pricing)</a> · <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Google Cloud (pricing footnotes)</a>
-      &ensp;|&ensp; Checked 2026-09-21
+      Last updated: <time datetime="2026-12-06">December 6, 2026</time>
+      &ensp;|&ensp; Primary sources: <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener">OpenAI (GPT-6.2 Astra model page)</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Anthropic (Context windows)</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek (Models &amp; Pricing)</a> · <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Google Cloud (pricing footnotes)</a>
+      &ensp;|&ensp; Checked 2026-12-06
     </div>
   </div>
 
@@ -105,13 +105,13 @@
       The long-input rules differ by vendor. Short version first:
       <ul style="padding-left:1.2em;margin:.5rem 0 0;">
         <li><strong>OpenAI</strong>: above 272K tokens, <strong>the whole request is billed at 2x input and 1.5x output</strong> — not just the excess.</li>
-        <li><strong>Google</strong>: above 200K tokens, <strong>all tokens are charged at the long-context rate</strong>.</li>
-        <li><strong>Anthropic</strong>: <strong>standard pricing all the way to 1M</strong> — the docs state a 900k-token request bills at the same per-token rate as a 9k-token one.</li>
+        <li><strong>Google</strong>: the current Gemini 4 family (Carbon / Neon / Hydrogen) is <strong>flat to 1M</strong>. No pricing step — the 200K boundary survives only on the previous-generation Gemini 3.1 Pro Preview.</li>
+        <li><strong>Anthropic</strong>: <strong>standard pricing all the way to 1M</strong> (Claude 4.6 and later, plus Mythos Preview) — the docs state a 900k-token request bills at the same per-token rate as a 9k-token one.</li>
       </ul>
       So the same million tokens sent to three vendors produce three different bills.
     </div>
     <p style="font-size:.9rem;color:var(--c-muted);max-width:760px;">
-      Three different numbers get mixed into the phrase &ldquo;1M context&rdquo;: <strong>(1) the input limit</strong>, <strong>(2) the output limit</strong>, and <strong>(3) the long-context pricing threshold</strong>. GPT-6 Astra, for example, carries <span style="font-family:var(--font-mono)">1,050,000 / 128,000 / 272K</span> — three separate figures. This entry keeps them apart.
+      Three different numbers get mixed into the phrase &ldquo;1M context&rdquo;: <strong>(1) the input limit</strong>, <strong>(2) the output limit</strong>, and <strong>(3) the long-context pricing threshold</strong>. GPT-6.2 Astra, for example, carries <span style="font-family:var(--font-mono)">1,050,000 / 128,000 / 272K</span> — three separate figures. This entry keeps them apart.
     </p>
   </section>
 
@@ -129,18 +129,18 @@
       <strong>Anthropic, verbatim:</strong>
       <span class="en">"A single request can include up to 600 images or PDF pages (100 for models with a 200k-token context window)."</span>
     </div>
-    <p class="source-note">Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Claude Platform Docs, &ldquo;Context windows&rdquo;</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing</a> · <a href="/en/calculator/">calculator</a> (checked 2026-09-21)(word-count conversions are our own approximation; estimate with measured token counts)</p>
+    <p class="source-note">Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Claude Platform Docs, &ldquo;Context windows&rdquo;</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing</a> · <a href="/en/calculator/">calculator</a> (checked 2026-12-06)(word-count conversions are our own approximation; estimate with measured token counts)</p>
   </section>
 
   <!-- ===== 3. Limits ===== -->
   <section class="section" style="padding-top:0;" aria-labelledby="limit-h">
     <h2 class="section-title" id="limit-h" style="font-size:1.2rem;">The ceilings, as the vendors themselves state them</h2>
     <p class="section-sub" style="max-width:760px;">A 1M window is no longer one vendor's specialty. Here are the current ceilings, written the way each vendor writes them.</p>
-    <div class="table-wrap"><table class="cmp-table"><thead><tr><th>Provider / model</th><th>Input limit</th><th>Output limit</th><th>Long-input billing</th><th>Source (checked 2026-09-21)</th></tr></thead><tbody>
-      <tr><td class="model-name">OpenAI<br>GPT-6 Astra</td><td class="price">1,050,000</td><td class="price">128,000</td><td>Past 272K, <strong>the whole request goes to 2x input and 1.5x output</strong></td><td><a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI model page</a></td></tr>
-      <tr><td class="model-name">Anthropic<br>Claude Fable 5 / Sonnet 5 and other 1M models</td><td class="price">1,000,000</td><td class="price">128,000</td><td><strong>Standard pricing</strong> — no long-context premium</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Context windows</a> / <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Pricing</a></td></tr>
-      <tr><td class="model-name">Google<br>Gemini 3.1 Pro Preview</td><td class="price">1,048,576</td><td class="price">65,536</td><td>Past 200K, <strong>every token moves to the higher rate</strong></td><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview" target="_blank" rel="noopener">Gemini model page</a> / <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">pricing</a></td></tr>
-      <tr><td class="model-name">DeepSeek<br>deepseek-flash / deepseek-v4-pro</td><td class="price">1M</td><td class="price">384K (max)</td><td>No tiered long-context pricing stated on the official table</td><td><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing</a></td></tr>
+    <div class="table-wrap"><table class="cmp-table"><thead><tr><th>Provider / model</th><th>Input limit</th><th>Output limit</th><th>Long-input billing</th><th>Source (checked 2026-12-06)</th></tr></thead><tbody>
+      <tr><td class="model-name">OpenAI<br>GPT-6.2 Astra</td><td class="price">1,050,000</td><td class="price">128,000</td><td>Past 272K, <strong>the whole request goes to 2x input and 1.5x output</strong></td><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener">OpenAI model page</a></td></tr>
+      <tr><td class="model-name">Anthropic<br>Claude 4.6 and later (except Haiku 5.5) / Mythos Preview</td><td class="price">1,000,000</td><td class="price">128,000</td><td><strong>Standard pricing</strong> — no long-context premium</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Context windows</a> / <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Pricing</a></td></tr>
+      <tr><td class="model-name">Google<br>Gemini 4 Carbon (current)</td><td class="price">1M</td><td class="price">64K (1M)</td><td><strong>No pricing step</strong> — flat to 1M (the previous-generation Gemini 3.1 Pro Preview has two tiers above 200K)</td><td><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview" target="_blank" rel="noopener">Gemini model page</a> / <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">pricing</a></td></tr>
+      <tr><td class="model-name">DeepSeek<br>deepseek-flash (V4.1-Flash) / deepseek-v4-pro</td><td class="price">1M</td><td class="price">384K (max)</td><td>No tiered long-context pricing stated on the official table</td><td><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing</a></td></tr>
     </tbody></table></div>
     <div class="read-box">
       <strong>Anthropic's wording is the interesting one here.</strong>
@@ -150,32 +150,31 @@
       <span class="en">"Claude 4.6 and later models and Claude Mythos Preview include the full 1M token context window at standard pricing. (A 900k-token request is billed at the same per-token rate as a 9k-token request.) Prompt caching and batch processing discounts apply at standard rates across the full context window."</span>
       In other words, <strong>a long request does not raise the per-token rate</strong>. Prompt caching and batch discounts also apply at standard rates across the whole window.
     </div>
-    <p class="source-note">Sources: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude Platform Docs, &ldquo;Pricing&rdquo;</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">&ldquo;Context windows&rdquo;</a> (checked 2026-09-21)</p>
+    <p class="source-note">Sources: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude Platform Docs, &ldquo;Pricing&rdquo;</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">&ldquo;Context windows&rdquo;</a> (checked 2026-12-06)</p>
   </section>
 
   <!-- ===== 4. The step in money ===== -->
   <section class="section" style="padding-top:0;" aria-labelledby="cliff-h">
     <h2 class="section-title" id="cliff-h" style="font-size:1.2rem;">What crossing the threshold costs, in dollars</h2>
-    <p class="section-sub" style="max-width:760px;">&ldquo;The whole request at 2x&rdquo; reads like a minor footnote. In money it looks like this. Every figure below is a plain <strong>tokens x rate</strong> calculation and excludes caching, batch discounts, cache writes and minimum charges. GPT-6 Astra bills standard input at <strong>$10 per 1M tokens</strong>, and <strong>$20 per 1M</strong> past 272K.</p>
+    <p class="section-sub" style="max-width:760px;">&ldquo;The whole request at 2x&rdquo; reads like a minor footnote. In money it looks like this. Every figure below is a plain <strong>tokens x rate</strong> calculation and excludes caching, batch discounts, cache writes and minimum charges. GPT-6.2 Astra bills standard input at <strong>$8 per 1M tokens</strong>, and <strong>$16 per 1M</strong> past 272K.</p>
     <div class="table-wrap"><table class="cmp-table"><thead><tr><th>Input tokens</th><th>Rate applied</th><th>Input charge</th><th>Change from the row above</th></tr></thead><tbody>
-      <tr><td class="price">272,000</td><td>Standard $10 / 1M</td><td class="price">$2.72</td><td>—</td></tr>
-      <tr><td class="price">272,100</td><td>Long $20 / 1M</td><td class="price">$5.44</td><td class="price">+$2.72 (roughly 2x)</td></tr>
-      <tr><td class="price">500,000</td><td>Long $20 / 1M</td><td class="price">$10.00</td><td class="price">—</td></tr>
-      <tr><td class="price">1,000,000</td><td>Long $20 / 1M</td><td class="price">$20.00</td><td class="price">—</td></tr>
+      <tr><td class="price">272,000</td><td>Standard $8 / 1M</td><td class="price">$2.18</td><td>—</td></tr>
+      <tr><td class="price">272,100</td><td>Long $16 / 1M</td><td class="price">$4.35</td><td class="price">+$2.18 (roughly 2x)</td></tr>
+      <tr><td class="price">500,000</td><td>Long $16 / 1M</td><td class="price">$8.00</td><td class="price">—</td></tr>
+      <tr><td class="price">1,000,000</td><td>Long $16 / 1M</td><td class="price">$16.00</td><td class="price">—</td></tr>
     </tbody></table></div>
     <div class="read-box">
       <strong>Overshooting the threshold by 100 tokens roughly doubles the input charge.</strong>
       A hundred tokens is a few hundred characters. <strong>One extra line in the prompt can double the bill</strong> — that is what a pricing step means.
-      Where the same request also produces output, output carries 1.5x too ($50 to $75 per 1M), so the gap in the total bill widens further: input alone roughly doubles, but the total multiple depends on the input/output mix.
+      Where the same request also produces output, output carries 1.5x too ($40 to $60 per 1M), so the gap in the total bill widens further: input alone roughly doubles, but the total multiple depends on the input/output mix.
       <br><br>
-      Google's table has the same shape: Gemini 3.1 Pro bills input at $2.00 per 1M up to 200K and $4.00 per 1M above it. <strong>199,000 tokens costs $0.398; 201,000 tokens costs $0.804</strong> (our arithmetic). Again, <strong>the whole prompt moves to the higher rate, not just the excess</strong>.
+      Google's current generation (Gemini 4 Carbon / Neon / Hydrogen) is flat to 1M tokens. The step survives only on the previous-generation Gemini 3.1 Pro Preview, which bills input at $2.00 per 1M up to 200K and $4.00 per 1M above it. <strong>199,000 tokens costs $0.398; 201,000 tokens costs $0.804</strong> (our arithmetic). In other words, 'does long input change the rate?' is now an OpenAI-only question.
     </div>
-    <div class="quote-box">
-      <strong>Google's footnote, verbatim:</strong>
-      <span class="en">"If a query input context is longer than 200K tokens, all tokens (input and output) are charged at long context rates."</span>
-      Read alongside the tier table ($2.00 for prompts &lt;= 200k tokens, $4.00 for prompts &gt; 200k tokens) that confirms the design: <strong>it is not just the excess that moves, the whole request does</strong>. Output follows the same pattern ($12 rising to $18).
+    <div class="read-box">
+      <strong>The current Gemini 4 models are flat.</strong>
+      On the Gemini API pricing page (checked 2026-12-06) Gemini 4 Carbon / Neon / Hydrogen carry no tiered rates, and the context is listed as a &ldquo;unified 1M-token context window&rdquo;. The previous-generation Gemini 3.1 Pro Preview table still shows two rates ($2.00 for prompts &lt;= 200k tokens, $4.00 above), but as long as you pick a current 1M model, a longer prompt does not raise the rate.
     </div>
-    <p class="source-note">Rates from the <a href="https://developers.openai.com/api/docs/models/gpt-6-astra" target="_blank" rel="noopener">OpenAI model page</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing</a> · <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Google Cloud's Generative AI pricing page</a> (checked 2026-09-21)</p>
+    <p class="source-note">Rates from the <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener">OpenAI model page</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing</a> · <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener">Google Cloud's Generative AI pricing page</a> (checked 2026-12-06)</p>
   </section>
 
   <!-- ===== 5. Growth ===== -->
@@ -186,18 +185,18 @@
       <tr><td class="model-name">Fixed prefix (system prompt + documents)</td><td class="price">8,000 tokens</td></tr>
       <tr><td class="model-name">Added per turn</td><td class="price">3,000 tokens</td></tr>
       <tr><td class="model-name">Turns</td><td class="price">10</td></tr>
-      <tr><td class="model-name">Rate (GPT-6 Astra, no caching)</td><td class="price">$10 / 1M</td></tr>
+      <tr><td class="model-name">Rate (GPT-6.2 Astra, no caching)</td><td class="price">$8 / 1M</td></tr>
     </tbody></table></div>
     <div class="read-box">
-      <strong>Ten turns send 245,000 input tokens in total — $2.45.</strong>
+      <strong>Ten turns send 245,000 input tokens in total — $1.96.</strong>
       That is <span style="font-family:var(--font-mono)">8,000×10 + 3,000×(1+2+…+10) = 80,000 + 165,000 = 245,000</span>.
-      The genuinely new information was 8,000 + 3,000×10 = 38,000 tokens ($0.38). <strong>More than six times that amount was spent re-sending the same prefix.</strong>
+      The genuinely new information was 8,000 + 3,000×10 = 38,000 tokens ($0.30). <strong>More than six times that amount was spent re-sending the same prefix.</strong>
       <br><br>
-      And it scales with the <strong>square</strong> of the turn count. At 100 turns the total input sent is about 15.95 million tokens ($159.50) — without ever touching the 1M ceiling.
+      And it scales with the <strong>square</strong> of the turn count. At 100 turns the total input sent is about 15.95 million tokens ($127.60) — without ever touching the 1M ceiling.
       <br><br>
       <strong>Two ways out: send less, and cache what you resend.</strong> Pass only the parts that matter, and put the unchanging prefix in a prompt cache. Where a fixed prefix is sent repeatedly, the cache is the single biggest lever on the bill (see <a href="/en/glossary/prompt-cache/">entry 2 on prompt caching</a>).
     </div>
-    <p class="source-note">Dollar figures are our plain arithmetic (total input tokens × rate). Real bills also involve prompt caching, batch discounts and cache-write charges, so read these as upper-bound estimates. Separately, Anthropic documents <strong>context compaction</strong> (beta), which &ldquo;automatically summarizes older context as conversations approach limits, increasing effective context length&rdquo; (<a href="https://www.anthropic.com/news/claude-sonnet-4-6" target="_blank" rel="noopener">Anthropic announcement</a> (checked 2026-09-21)</p>
+    <p class="source-note">Dollar figures are our plain arithmetic (total input tokens × rate). Real bills also involve prompt caching, batch discounts and cache-write charges, so read these as upper-bound estimates. Separately, Anthropic documents <strong>context compaction</strong> (beta), which &ldquo;automatically summarizes older context as conversations approach limits, increasing effective context length&rdquo; (<a href="https://www.anthropic.com/news/claude-sonnet-4-6" target="_blank" rel="noopener">Anthropic announcement</a> (checked 2026-12-06)</p>
   </section>
 
   <!-- ===== 6. Context rot ===== -->
@@ -219,7 +218,7 @@
       <span style="font-family:var(--font-mono);font-size:.8rem;display:block;margin:.4rem 0">"Whether relevant information is present in a model's context is not all that matters; what matters more is how that information is presented."</span>
       Which means &ldquo;it fits, so include it&rdquo; is not automatically a win for accuracy either.
     </div>
-    <p class="source-note">Source: <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Chroma, &ldquo;Context Rot: How Increasing Input Tokens Impacts LLM Performance&rdquo;</a> (checked 2026-09-21)</p>
+    <p class="source-note">Source: <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Chroma, &ldquo;Context Rot: How Increasing Input Tokens Impacts LLM Performance&rdquo;</a> (checked 2026-12-06)</p>
   </section>
 
   <!-- ===== Figure ===== -->
@@ -228,10 +227,10 @@
     <figure class="flow-fig">
       <div class="fig-scroll">
       <svg viewBox="0 0 800 360" width="100%" role="img" aria-labelledby="ctxFigTitleEn" style="display:block;">
-        <title id="ctxFigTitleEn">Three numbers behind a 1M context window: the input ceiling (GPT-6 Astra 1,050,000 tokens), the long-context price step (past 272K the entire request is billed at 2x input), and the range where accuracy stays stable, which is narrower still. Crossing the price step makes the bill jump</title>
+        <title id="ctxFigTitleEn">Three numbers behind a 1M context window: the input ceiling (GPT-6.2 Astra 1,050,000 tokens), the long-context price step (past 272K the entire request is billed at 2x input), and the range where accuracy stays stable, which is narrower still. Crossing the price step makes the bill jump</title>
         <rect x="0" y="0" width="800" height="360" rx="14" fill="#14161f" stroke="#262a38"/>
         <text x="36" y="42" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#eef0f7">&ldquo;1M&rdquo; hides three different lines</text>
-        <text x="36" y="66" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#8b90a3">Example: GPT-6 Astra (input 1,050,000 / long-context step 272K / output 128,000)</text>
+        <text x="36" y="66" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#8b90a3">Example: GPT-6.2 Astra (input 1,050,000 / long-context step 272K / output 128,000)</text>
         <rect x="40" y="96" width="720" height="34" rx="6" fill="#232a3d" stroke="#3a3f52"/>
         <rect x="40" y="96" width="187" height="34" rx="6" fill="#2f3a55" stroke="#4b5570"/>
         <text x="52" y="118" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#eef0f7">Standard rate</text>
@@ -249,7 +248,7 @@
         <text x="352" y="226" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#9aa0b4">performance grows less reliable as input grows (Chroma, July 2025, 18 models)</text>
         <text x="40" y="268" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#9aa0b4">At the same 113,000 tokens, focused prompts scored significantly higher than full ones.</text>
         <text x="40" y="290" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12.5" fill="#9aa0b4">A single distractor already lowers performance; four compound the damage.</text>
-        <text x="40" y="322" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#6b7280">Sources: OpenAI model page / ai.google.dev pricing / Anthropic Context windows / Chroma Context Rot (checked 2026-09-21)</text>
+        <text x="40" y="322" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="#6b7280">Sources: OpenAI model page / ai.google.dev pricing / Anthropic Context windows / Chroma Context Rot (checked 2026-12-06)</text>
         <text x="40" y="342" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="11" fill="#6b7280">Figures are vendor-published values as we read them. The accuracy band is conceptual, not a measured threshold.</text>
       </svg>
       <figcaption style="font-size:.78rem;color:var(--c-muted);margin-top:.5rem;">The top band is <strong>billing</strong>; the bottom band is a <strong>conceptual sketch of the accuracy trend</strong>, not a safe ceiling. Fitting inside the window does not mean getting even quality. Thresholds differ per model, so check each vendor's page.</figcaption>
@@ -280,9 +279,9 @@
     <div class="tip-box">
       <h3>Three checks before you send a long prompt</h3>
       <ul>
-        <li><strong>Where is the step, and does it apply to the whole request or just the excess?</strong> — GPT-6 Astra: past 272K, <u>the whole request</u> doubles on input and goes 1.5x on output. Gemini: past 200K, <u>all tokens</u> move to the higher rate. Anthropic: standard pricing to 1M. Getting this wrong can distort an estimate by more than 2x.</li>
+        <li><strong>Where is the step, and does it apply to the whole request or just the excess?</strong> — GPT-6.2 Astra: past 272K, <u>the whole request</u> doubles on input and goes 1.5x on output. Gemini 4 family: flat to 1M (the previous-gen 3.1 Pro has two tiers above 200K). Anthropic: standard pricing to 1M. Getting this wrong can distort an estimate by more than 2x.</li>
         <li><strong>Do you need to send all of it?</strong> — In the LongMemEval comparison, a 113,000-token full prompt was clearly beaten by a roughly 300-token focused one. Retrieving first and sending less tends to be both cheaper and more accurate.</li>
-        <li><strong>Is the repeated prefix cached?</strong> — Of $2.45 spent over ten turns, most was re-sending the same prefix. Put the unchanging part in a <a href="/en/glossary/prompt-cache/">prompt cache</a>.</li>
+        <li><strong>Is the repeated prefix cached?</strong> — Of $1.96 spent over ten turns, most was re-sending the same prefix. Put the unchanging part in a <a href="/en/glossary/prompt-cache/">prompt cache</a>.</li>
       </ul>
     </div>
     <ul style="font-size:.88rem;color:var(--c-muted);padding-left:1.2em;line-height:1.85;">
@@ -300,8 +299,8 @@
       <h3>A 1M context window is a capacity claim — price and accuracy are separate stories</h3>
       <ul>
         <li>1M tokens is roughly <strong>750,000 English words, or about 11 hours of audio</strong>. Japanese typically needs more tokens for the same sentence.</li>
-        <li><strong>Long-input billing differs sharply.</strong> OpenAI doubles the whole request past 272K; Google moves every token to the higher rate past 200K; Anthropic stays on standard pricing at 1M.</li>
-        <li>Crossing the step makes the bill jump: <strong>272,000 tokens $2.72 versus 272,100 tokens $5.44</strong> (GPT-6 Astra, our arithmetic).</li>
+        <li><strong>Long-input billing differs sharply.</strong> OpenAI doubles the whole request past 272K; Google's current Gemini 4 models and Anthropic stay flat to 1M.</li>
+        <li>Crossing the step makes the bill jump: <strong>272,000 tokens $2.18 versus 272,100 tokens $4.35</strong> (GPT-6.2 Astra, our arithmetic).</li>
         <li><strong>Costs grow even before you reach the ceiling.</strong> Ten turns send 245,000 input tokens while adding only 38,000 tokens of new information.</li>
         <li>And <strong>fitting is not the same as being used evenly</strong> — published research found performance degrading as input length grows.</li>
       </ul>
@@ -324,7 +323,7 @@
   <div class="tip-box" style="border-left-color:var(--c-red);margin-bottom:2rem;">
     <h3>⚠️ Disclaimer</h3>
     <ul>
-      <li>Rates, limits and quotations were checked against primary sources (OpenAI, Google, Anthropic and DeepSeek official pages) on 2026-09-21. Pricing and specifications change without notice — always confirm on the vendor's page before you commit.</li>
+      <li>Rates, limits and quotations were checked against primary sources (OpenAI, Google, Anthropic and DeepSeek official pages) on 2026-12-06. Pricing and specifications change without notice — always confirm on the vendor's page before you commit.</li>
       <li>Every dollar figure is our own plain arithmetic (tokens × rate) and excludes caching, batch discounts, cache writes and minimum charges. Real invoices will differ.</li>
       <li>The finding that performance degrades with longer input comes from Chroma's July 2025 report (18 models; the GPT-4.1, Claude 4, Gemini 2.5 and Qwen3 generations). We have not verified whether current models show the same effect at the same strength.</li>
       <li>Thresholds such as 272K are model-specific. Do not apply the figures here to other models.</li>
@@ -333,6 +332,6 @@
     </ul>
   </div>
 </div></main>
-<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong><img src="/logo.svg" class="footer-logo" alt="" width="16" height="16" aria-hidden="true"> LLM Data Hub</strong><p>Operated by okamoちゃんねる</p><p><a href="/en/">Home</a> · <a href="/en/pricing/">Pricing</a> · <a href="/en/calculator/">Calculator</a> · <a href="/en/timeline/">Timeline</a> · <a href="/en/glossary/">Glossary</a> · <a href="/en/gpt-6/">GPT-6 Astra</a></p></div><p class="footer-disclaimer">⚠️ Prices and specifications change without notice. Always confirm on the vendor's official page before you commit. This site is not affiliated with any provider.</p></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><strong><img src="/logo.svg" class="footer-logo" alt="" width="16" height="16" aria-hidden="true"> LLM Data Hub</strong><p>Operated by okamoちゃんねる</p><p><a href="/en/">Home</a> · <a href="/en/pricing/">Pricing</a> · <a href="/en/calculator/">Calculator</a> · <a href="/en/timeline/">Timeline</a> · <a href="/en/glossary/">Glossary</a> · <a href="/en/gpt-6/">GPT-6.2 Astra</a></p></div><p class="footer-disclaimer">⚠️ Prices and specifications change without notice. Always confirm on the vendor's official page before you commit. This site is not affiliated with any provider.</p></div></footer>
 </body>
 </html>

@@ -1,6 +1,62 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "events": [
+  {
+   "date": "2026-12-06",
+   "kind": "update",
+   "key": "site-wide-update",
+   "ja": "サイト全体を更新（9ページ）: /frontier-model-comparison/、/gemini-3-8-flash/、/gemini-3-7-flash/、/image-api-pricing/、/prompt-cache-pricing/、/speech-api-pricing/ ほか",
+   "en": "Site-wide update: 9 pages, including /frontier-model-comparison/、/gemini-3-8-flash/、/gemini-3-7-flash/、/image-api-pricing/、/prompt-cache-pricing/、/speech-api-pricing/"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "update",
+   "key": "batch-api-pricing",
+   "ja": "Batch API割引の横断比較（/batch-api-pricing/）を更新 — 見出し「結論（3行）」「社ごとの実効単価（入力・Batch時／$/100万トークン）」を追加",
+   "en": "Updated Batch API Discounts Compared (December 2026) (/en/batch-api-pricing/): added \"Bottom line\"; \"Effective batch input rate by provider (USD per 1M tokens)\""
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "update",
+   "key": "china-ai",
+   "ja": "中国系AIモデル総覧（/china-ai/）を更新 — 本文・数値を最新化",
+   "en": "Updated Chinese AI Models Compared (/en/china-ai/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "update",
+   "key": "en",
+   "ja": "LLM API Pricing and Token Costs (Nov 2026)（/en/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM API Pricing and Token Costs (Nov 2026) (/en/en/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "update",
+   "key": "timeline",
+   "ja": "主要LLMリリース年表（/timeline/）を更新 — 見出し「Qwen4-Open-Source（qwen4-35b-a3b）— 入力$0.06／出力$0.36・1Mコンテキスト…」を追加",
+   "en": "Updated LLM Release Timeline (/en/timeline/): added \"Qwen4-Open-Source (qwen4-35b-a3b) — $0.06 input / $0.36 ou…\""
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "update",
+   "key": "multimodal",
+   "ja": "マルチモーダル対応LLM一覧（/multimodal/）を更新 — 本文・数値を最新化",
+   "en": "Updated Multimodal LLMs (/en/multimodal/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "update",
+   "key": "pricing",
+   "ja": "主要LLM API 料金比較（/pricing/）を更新 — 本文・数値を最新化",
+   "en": "Updated LLM API Pricing (/en/pricing/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "update",
+   "key": "glossary-refresh",
+   "ja": "用語説明の主要8ページ（GPT-6 Astra ベンチマークの読み方・ハーネス・100万トークン・ベンチマーク）を現行の一次情報に合わせて更新 — 100万トークンのページは Gemini 4 系が1Mまで段階料金なしであること、GPT-6.2 Astra の単価（入力$8／出力$40・272K超は$16／$60）に統一。旧世代の Gemini 3.1 Pro の200K段階は前世代として注記",
+   "en": "Refreshed the eight main glossary pages (reading GPT-6 benchmarks, harness, one-million-token context, benchmarks) against current primary sources. The 1M-context page now states that the Gemini 4 family is flat to 1M and uses GPT-6.2 Astra rates ($8 in / $40 out; $16 / $60 past 272K); the 200K step on the previous-generation Gemini 3.1 Pro is noted as such"
+  },
   {
    "date": "2026-12-03",
    "kind": "update",
@@ -35,6 +91,20 @@
    "key": "gpt-5-6-sol",
    "ja": "GPT-5.6 Sol（/gpt-5-6-sol/）を更新 — 見出し「Pricing (current list price — verified 2026-12-03)」を追加",
    "en": "Updated GPT-5.6 Sol (/en/gpt-5-6-sol/): added \"Pricing (current list price — verified 2026-12-03)\""
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "model",
+   "key": "qwen4-35b-a3b",
+   "ja": "qwen4-35b-a3b を掲載（Alibaba）",
+   "en": "Listed qwen4-35b-a3b (Alibaba)"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "model",
+   "key": "qwen4-open-source",
+   "ja": "Qwen4-Open-Source を掲載（Alibaba）",
+   "en": "Listed Qwen4-Open-Source (Alibaba)"
   },
   {
    "date": "2026-12-02",

@@ -492,7 +492,7 @@
   "digest": "682c2dd10090"
  },
  "schema_note": "OGカード（各ページ先頭のメインビジュアル）の唯一の真実。SVGの原本は data/og_svg/<image>.svg（og_card.py が台帳から生成）。配信は PNG（SNSはSVGを描かない）。ページ本文を更新したら、ここの facts と generated を更新して og_card.py で描き直す。generated がページの dateModified より 古いと page_audit.py の R5 が ERROR にする（2026-11-17：/china-ai/ の画像だけ 古い情報を映していた事故の再発防止）。_source は文面の出どころ（ledger=台帳, legacy=旧生成スクリプト, auto=ページのh1/h2から機械生成）。",
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "pages": {
   "en/batch-api-pricing/index.html": {
    "kicker": "LLM Data Hub / Batch API discounts",
@@ -506,8 +506,19 @@
    "_source": "legacy",
    "image": "en-batch-api-pricing.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "7e1883654f9a"
+   "generated": "2026-12-06",
+   "digest": "7e1883654f9a",
+   "burned": [
+    "LLM Data Hub / Batch API discounts",
+    "Batch API discounts compar",
+    "ed",
+    "OpenAI, Anthropic and Google: 50% off standard rates",
+    "xAI: 20% off. Moonshot: 60% of standard. DeepSeek: off-peak half price",
+    "Turnaround, retention and limits, taken verbatim",
+    "llm.okamomedia.tokyo/en/batch-api-pricing/"
+   ],
+   "burned_sha": "5b3c03336c49",
+   "png_md5": "8e4da8055a32a9e14b5316a85060e794"
   },
   "en/calculator/index.html": {
    "image": "en-calculator.png",
@@ -520,23 +531,41 @@
     "Compares GPT-6, Gemini 4, Claude and DeepSeek"
    ],
    "url": "llm.okamomedia.tokyo/en/calculator/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-12-01",
    "_source": "ledger",
-   "digest": "73a8a2258fe1"
+   "digest": "73a8a2258fe1",
+   "burned": [
+    "LLM Data Hub",
+    "LLM API Cost Calculator",
+    "Estimate monthly cost from input and output tokens",
+    "Uses a fixed rate of ¥155 = $1",
+    "Compares GPT-6, Gemini 4, Claude and DeepSeek",
+    "llm.okamomedia.tokyo/en/calculator/"
+   ],
+   "burned_sha": "7528d82b04ec",
+   "png_md5": "05d609e0e60c81d4c2bc35d1e73541eb"
   },
   "en/changelog/index.html": {
    "kicker": "LLM Data Hub",
    "title": "Changelog",
    "facts": [
-    "Every model and fact added to LLM Data Hub, in one…"
+    "Every model and fact added to LLM Data Hub, in one place."
    ],
    "url": "llm.okamomedia.tokyo/en/changelog/",
    "_source": "auto",
    "image": "en-changelog.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "614cf35cabd8"
+   "generated": "2026-12-06",
+   "digest": "aa911f7db206",
+   "png_md5": "11e0041aa5176857d3ce71e5a6825ec3",
+   "burned": [
+    "LLM Data Hub",
+    "Changelog",
+    "Every model and fact added to LLM Data Hub, in one place.",
+    "llm.okamomedia.tokyo/en/changelog/"
+   ],
+   "burned_sha": "b867ecc8c4b4"
   },
   "en/china-ai/index.html": {
    "image": "en-china-ai.png",
@@ -549,9 +578,19 @@
     "Qwen4-Max is GA ($1.50 / $4.50)"
    ],
    "url": "llm.okamomedia.tokyo/en/china-ai/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "3de02dadc4a8",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "Chinese AI Models",
+    "DeepSeek · Qwen · GLM · Kimi · MiniMax",
+    "GLM-5.4 added: Loop Transformer, 750B",
+    "Qwen4-Max is GA ($1.50 / $4.50)",
+    "llm.okamomedia.tokyo/en/china-ai/"
+   ],
+   "burned_sha": "87759eb2fd16",
+   "png_md5": "e86de4f2cb0365a9e8b5f618651af088"
   },
   "en/deepseek-v4-1-flash/index.html": {
    "image": "en-deepseek-v4-1-flash.png",
@@ -564,25 +603,45 @@
     "1M context · 384K output · vision · search"
    ],
    "url": "llm.okamomedia.tokyo/en/deepseek-v4-1-flash/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "92ece4b1a69f",
    "as_of": "2026-11-28",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "DeepSeek V4.1 Flash",
+    "$0.15 in / $0.60 out",
+    "Off-peak, USD per 1M tokens (peak doubles)",
+    "Current model: V4.1-Flash-1017",
+    "1M context · 384K output · vision · search",
+    "llm.okamomedia.tokyo/en/deepseek-v4-1-flash/"
+   ],
+   "burned_sha": "88914aca7fd2",
+   "png_md5": "769e8ac4c9170c3fe2f2cb570fff48e4"
   },
   "en/frontier-model-comparison/index.html": {
    "kicker": "LLM Data Hub",
    "title": "Frontier models compared",
    "facts": [
-    "Claude Fable 5.2, GPT-6 Astra, Gemini 4 Carbon, Kimi…",
-    "The five models",
-    "Three things to take away"
+    "Claude Fable 5.2, GPT-6 Astra, Gemini 4 Carbon and two more",
+    "Compared on price, cache, Batch, ZDR/ZOA and residency",
+    "Cells we could not verify are marked unverified"
    ],
    "url": "llm.okamomedia.tokyo/en/frontier-model-comparison/",
    "_source": "auto",
    "image": "en-frontier-model-comparison.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "00965ec70307"
+   "generated": "2026-12-06",
+   "digest": "8b84d043d1d5",
+   "png_md5": "e92a7c4b2a6feecb369b0b53657930d8",
+   "burned": [
+    "LLM Data Hub",
+    "Frontier models compared",
+    "Claude Fable 5.2, GPT-6 Astra, Gemini 4 Carbon and two more",
+    "Compared on price, cache, Batch, ZDR/ZOA and residency",
+    "Cells we could not verify are marked unverified",
+    "llm.okamomedia.tokyo/en/frontier-model-comparison/"
+   ],
+   "burned_sha": "0d1867328147"
   },
   "en/gemini-3-1-flash-lite/index.html": {
    "image": "en-gemini-3-1-flash-lite.png",
@@ -595,10 +654,20 @@
     "1M context · 65,536 output · audio/PDF input"
    ],
    "url": "llm.okamomedia.tokyo/en/gemini-3-1-flash-lite/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-11-29",
    "_source": "ledger",
-   "digest": "a09215cd3221"
+   "digest": "a09215cd3221",
+   "burned": [
+    "Gemini 3.1 Flash-Lite",
+    "$0.25 in / $1.50 out",
+    "Cheapest text model in the Gemini 3 series (GA, Stable)",
+    "Previous generation: newest Flash-Lite is 3.5 Flash-Lite ($0.30 / $2.50)",
+    "1M context · 65,536 output · audio/PDF input",
+    "llm.okamomedia.tokyo/en/gemini-3-1-flash-lite/"
+   ],
+   "burned_sha": "820a155731f4",
+   "png_md5": "83acc182cc068e254f59d90f5fd9e535"
   },
   "en/gemini-3-5-flash-lite/index.html": {
    "image": "en-gemini-3-5-flash-lite.png",
@@ -607,14 +676,24 @@
    "title": "$0.30 in / $2.50 out",
    "facts": [
     "1,048,576 context, 65,536 max output, text/image/video/audio/PDF input",
-    "GA July 21, 2026. Newest Flash-Lite (current Flash is 3.8 Flash)",
+    "GA. Newest Flash-Lite (current Flash is 3.8 Flash)",
     "Audio at the same $0.30 rate; takes over 2.5 Flash traffic"
    ],
    "url": "llm.okamomedia.tokyo/en/gemini-3-5-flash-lite/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-11-29",
    "_source": "ledger",
-   "digest": "cf5a8f32131c"
+   "digest": "d54becb95b4b",
+   "png_md5": "52949e8851a5f21760e90e3f2b4ed822",
+   "burned": [
+    "Gemini 3.5 Flash-Lite",
+    "$0.30 in / $2.50 out",
+    "1,048,576 context, 65,536 max output, text/image/video/audio/PDF input",
+    "GA. Newest Flash-Lite (current Flash is 3.8 Flash)",
+    "Audio at the same $0.30 rate; takes over 2.5 Flash traffic",
+    "llm.okamomedia.tokyo/en/gemini-3-5-flash-lite/"
+   ],
+   "burned_sha": "df9cd8968d4d"
   },
   "en/gemini-3-8-flash/index.html": {
    "image": "en-gemini-3-8-flash.png",
@@ -627,9 +706,19 @@
     "Status: Current. 3.8 Flash Cyber is Fairwind-only"
    ],
    "url": "llm.okamomedia.tokyo/en/gemini-3-8-flash/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "b2f8945c486f",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "Gemini 3.8 Flash / Cyber",
+    "$0.75 in / $3.75 out",
+    "Cache storage $0.50 per 1M tokens per hour",
+    "Status: Current. 3.8 Flash Cyber is Fairwind-only",
+    "llm.okamomedia.tokyo/en/gemini-3-8-flash/"
+   ],
+   "burned_sha": "ba128344f507",
+   "png_md5": "e932b5039e5caa84cf519585b6c47aaa"
   },
   "en/glm-5-3-flash/index.html": {
    "image": "en-glm-5-3-flash.png",
@@ -639,12 +728,22 @@
    "facts": [
     "Per 1M tokens, USD; cached input $0.03",
     "1M context, 128K output, 320B MoE (18B active), open weights",
-    "GLM-5.4 : API price still unpublished as of"
+    "GLM-5.4 API price still unpublished"
    ],
    "url": "llm.okamomedia.tokyo/en/glm-5-3-flash/",
-   "generated": "2026-12-05",
-   "digest": "19617d3d75df",
-   "_source": "ledger"
+   "generated": "2026-12-06",
+   "digest": "681f784552cc",
+   "_source": "ledger",
+   "png_md5": "dbec642247f740fc54bbfc414394f037",
+   "burned": [
+    "GLM 5.3 Flash / GLM-5.4",
+    "$0.15 input / $0.50 output",
+    "Per 1M tokens, USD; cached input $0.03",
+    "1M context, 128K output, 320B MoE (18B active), open weights",
+    "GLM-5.4 API price still unpublished",
+    "llm.okamomedia.tokyo/en/glm-5-3-flash/"
+   ],
+   "burned_sha": "0cb9621e0674"
   },
   "en/gpt-6-1-sol/index.html": {
    "image": "en-gpt-6-1-sol.png",
@@ -657,10 +756,20 @@
     "Above 272K input: $4 / $15 for the whole request"
    ],
    "url": "llm.okamomedia.tokyo/en/gpt-6-1-sol/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-11-29",
    "digest": "711afb470e85",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "GPT-6.2 Sol — $2 in / $10 out",
+    "1.05M context · 128K max output",
+    "Same price as the previous GPT-6.1 Sol ($2 / $10, $0.10 cached)",
+    "Above 272K input: $4 / $15 for the whole request",
+    "llm.okamomedia.tokyo/en/gpt-6-1-sol/"
+   ],
+   "burned_sha": "b4f57bdcdcb8",
+   "png_md5": "44e3646108c1ffc700fbd5565bf788c3"
   },
   "en/gpt-6-1-terra/index.html": {
    "kicker": "OpenAI GPT-6.1 Terra",
@@ -674,8 +783,18 @@
    "_source": "legacy",
    "image": "en-gpt-6-1-terra.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "fdf4c9861457"
+   "generated": "2026-12-06",
+   "digest": "fdf4c9861457",
+   "burned": [
+    "OpenAI GPT-6.1 Terra",
+    "$1.00 in / $5.00 out",
+    "Cached input $0.05 - 5% of the input rate",
+    "1,050,000 context, 128,000 max output",
+    "Above 272K input the whole request is 2x",
+    "llm.okamomedia.tokyo/en/gpt-6-1-terra/"
+   ],
+   "burned_sha": "e09ac62d8665",
+   "png_md5": "798c8f5a2e6754b23138b00e24e1aba2"
   },
   "en/gpt-6/index.html": {
    "image": "en-gpt-6.png",
@@ -688,25 +807,47 @@
     "Above 272K input the whole request is repriced at 2x input and 1.5x output"
    ],
    "url": "llm.okamomedia.tokyo/en/gpt-6/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-11-29",
    "digest": "b98d60cea270",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "GPT-6.2 Astra — $8 in / $40 o",
+    "ut",
+    "1.05M context · 128K max output",
+    "20% cheaper than the previous GPT-6 Astra ($10/$50) on input and output",
+    "Above 272K input the whole request is repriced at 2x input and 1.5x output",
+    "llm.okamomedia.tokyo/en/gpt-6/"
+   ],
+   "burned_sha": "1d2d9804a86a",
+   "png_md5": "e3b6ff3c2c5f73f63631a32b2483e1af"
   },
   "en/index.html": {
    "kicker": "LLM Data Hub",
    "title": "Find LLM API pricing & model data",
    "facts": [
-    "Compare LLM API prices per 1M tokens: OpenAI GPT-6.1…",
-    "Recent updates",
-    "Content"
+    "Price comparison, token cost calculator and model data",
+    "OpenAI / Anthropic / Google / DeepSeek / Chinese AI",
+    "Every rate checked on the provider page, no ads"
    ],
    "url": "llm.okamomedia.tokyo/en/",
    "_source": "auto",
    "image": "en-home.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "141c5fd738a4"
+   "generated": "2026-12-06",
+   "digest": "fcc071f86f83",
+   "png_md5": "19bf3b32709fc73c74002c30a607a45d",
+   "burned": [
+    "LLM Data Hub",
+    "Find LLM API pricing & mode",
+    "l data",
+    "Price comparison, token cost calculator and model data",
+    "OpenAI / Anthropic / Google / DeepSeek / Chinese AI",
+    "Every rate checked on the provider page, no ads",
+    "llm.okamomedia.tokyo/en/"
+   ],
+   "burned_sha": "cd0ac6ed6bce"
   },
   "en/image-api-pricing/index.html": {
    "image": "en-image-api-pricing.png",
@@ -720,9 +861,19 @@
    ],
    "url": "llm.okamomedia.tokyo/en/image-api-pricing/",
    "as_of": "2026-11-15",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "18b5fe0d3c6e",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "Image & Video API Pricing",
+    "Per image and per second, side by side",
+    "Nano Banana 2.1 (1K): $0.0336 per image",
+    "Meta Muse Image: $0.01 per image (flat)",
+    "llm.okamomedia.tokyo/en/image-api-pricing/"
+   ],
+   "burned_sha": "07509f6573c0",
+   "png_md5": "6d161809c386b4bb0f2e0285267ca5a4"
   },
   "en/jpy-pricing/index.html": {
    "image": "en-jpy-pricing.png",
@@ -735,10 +886,20 @@
     "Gemini 4 Argon: $4.00 / $20.00"
    ],
    "url": "llm.okamomedia.tokyo/en/jpy-pricing/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-12-01",
    "_source": "ledger",
-   "digest": "18f6886baed9"
+   "digest": "18f6886baed9",
+   "burned": [
+    "LLM Data Hub",
+    "LLM API Prices in Yen",
+    "Converted at a fixed ¥155 = $1",
+    "Input and output rates for 16 major models",
+    "Gemini 4 Argon: $4.00 / $20.00",
+    "llm.okamomedia.tokyo/en/jpy-pricing/"
+   ],
+   "burned_sha": "998970f426cc",
+   "png_md5": "efa04583dd0c570ed297595e8c1c8b99"
   },
   "en/kimi-k3-1-pro/index.html": {
    "kicker": "Moonshot AI · Kimi K3.1 Pro",
@@ -752,8 +913,18 @@
    "_source": "legacy",
    "image": "en-kimi-k3-1-pro.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "470cd05ff2b8"
+   "generated": "2026-12-06",
+   "digest": "470cd05ff2b8",
+   "burned": [
+    "Moonshot AI · Kimi K3.1 Pro",
+    "$2.00 in / $10.00 out",
+    "1,048,576-token context window",
+    "Cached input $0.20 · writes $2.00 (5m) / $4.00 (1h)",
+    "Cheaper than Kimi K3 ($3/$15)",
+    "llm.okamomedia.tokyo/en/kimi-k3-1-pro/"
+   ],
+   "burned_sha": "ee042124065b",
+   "png_md5": "3bae89a9fdc47da504e351a8af6176ba"
   },
   "en/mai/index.html": {
    "image": "en-mai.png",
@@ -766,9 +937,19 @@
     "Token rates verified on the Azure AI Foundry price list"
    ],
    "url": "llm.okamomedia.tokyo/en/mai/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "785ceb01ce36",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "Microsoft AI (MAI)",
+    "MAI Code 2 runs via GitHub Copilot: $0.309 per task (4-benchmark average)",
+    "Speech: MAI-Transcribe-2-Streaming. Images: MAI-Image-2.6",
+    "Token rates verified on the Azure AI Foundry price list",
+    "llm.okamomedia.tokyo/en/mai/"
+   ],
+   "burned_sha": "9a22013138ed",
+   "png_md5": "71a97ee08e4d73a57e822db78a66908f"
   },
   "en/multimodal/index.html": {
    "image": "en-multimodal.png",
@@ -782,9 +963,20 @@
    ],
    "url": "llm.okamomedia.tokyo/en/multimodal/",
    "as_of": "2026-12-03",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "bf62595643c1",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "Multimodal LLM Support an",
+    "d Pricing",
+    "Gemini 4 Live: audio in/out $3.00 / $12.00 per 1M",
+    "Gemini 4 Live Translate: interpreting $3.50 / $21.00",
+    "$0.15/M input: Qwen3.8-Flash and GLM 5.3 Flash are cheapest",
+    "llm.okamomedia.tokyo/en/multimodal/"
+   ],
+   "burned_sha": "80a173ce6285",
+   "png_md5": "d14a2f6593a3d938f1c3340b5f8e38ce"
   },
   "en/pricing/index.html": {
    "image": "en-pricing.png",
@@ -797,10 +989,20 @@
     "Every price verified on the provider's own page"
    ],
    "url": "llm.okamomedia.tokyo/en/pricing/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "5757f6ace29d",
    "as_of": "2026-12-03",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "LLM Pricing Comparison",
+    "OpenAI, Anthropic, Google, DeepSeek, Z.ai and more",
+    "Input / cached input / output prices side by side",
+    "Every price verified on the provider's own page",
+    "llm.okamomedia.tokyo/en/pricing/"
+   ],
+   "burned_sha": "432f4cf76a82",
+   "png_md5": "6382961c527e0f5812411fb98e6e9bdf"
   },
   "en/prompt-cache-pricing/index.html": {
    "image": "en-prompt-cache-pricing.png",
@@ -814,9 +1016,19 @@
    ],
    "url": "llm.okamomedia.tokyo/en/prompt-cache-pricing/",
    "as_of": "2026-12-01",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "a238638fb76c",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "Prompt Caching Pricing",
+    "OpenAI, Anthropic, Google, Moonshot and DeepSeek",
+    "Cached reads 0.025x-0.1x of normal input; writes 1.25x-2x",
+    "Claude Fable 5.2: $8.00 in → $0.20 cached (97.5% off)",
+    "llm.okamomedia.tokyo/en/prompt-cache-pricing/"
+   ],
+   "burned_sha": "9658df29f913",
+   "png_md5": "284cea073a75dabb6ca9525342d90698"
   },
   "en/qwen-3-8-flash/index.html": {
    "image": "en-qwen-3-8-flash.png",
@@ -829,12 +1041,22 @@
     "Successor flagship Qwen4-Max: $1.50 in / $4.50 out (~10x input)"
    ],
    "url": "llm.okamomedia.tokyo/en/qwen-3-8-flash/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "682c2dd10090",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "Qwen3.8-Flash / Qwen4-Max",
+    "$0.15 input / $0.47 output",
+    "Per 1M tokens, USD, QwenCloud international",
+    "125B/6B active MoE, 256K→1M context, 64K output, multimodal",
+    "Successor flagship Qwen4-Max: $1.50 in / $4.50 out (~10x input)",
+    "llm.okamomedia.tokyo/en/qwen-3-8-flash/"
+   ],
+   "burned_sha": "6934925ae43c",
+   "png_md5": "7e81dca7b3422eeeef963b926639eff1"
   },
   "en/speech-api-pricing/index.html": {
-   "kicker": "LLM Data Hub · Nov 2026",
+   "kicker": "LLM Data Hub · Speech API pricing",
    "title": "Speech API Pricing",
    "facts": [
     "TTS normalised to one minute, STT to one hour",
@@ -845,8 +1067,18 @@
    "_source": "legacy",
    "image": "en-speech-api-pricing.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "c8cdc375be88"
+   "generated": "2026-12-06",
+   "digest": "1695b21a08bb",
+   "png_md5": "235a039c03bd83c92163395577705e3a",
+   "burned": [
+    "LLM Data Hub · Speech API pricing",
+    "Speech API Pricing",
+    "TTS normalised to one minute, STT to one hour",
+    "MAI-Voice-2.1-Flash $0.0045/min",
+    "MAI-Transcribe-2 $0.10/hour (promo to year end)",
+    "llm.okamomedia.tokyo/en/speech-api-pricing/"
+   ],
+   "burned_sha": "73466080f42d"
   },
   "en/timeline/index.html": {
    "image": "en-timeline.png",
@@ -859,16 +1091,26 @@
     "JA and EN share one order, generated from the ledger"
    ],
    "url": "llm.okamomedia.tokyo/en/timeline/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-12-03",
    "digest": "d3e086964e59",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "LLM Release Timeline",
+    "Each row: release date, price and source",
+    "GLM-5.4 added: Loop Transformer, 750B",
+    "JA and EN share one order, generated from the ledger",
+    "llm.okamomedia.tokyo/en/timeline/"
+   ],
+   "burned_sha": "7502f2eed8c1",
+   "png_md5": "286c9ab49cf057aac96a5dcb0339f512"
   },
   "en/glossary/zero-data-retention/index.html": {
    "kicker": "LLM Data Hub",
    "title": "Zero Data Retention (ZDR) Explained",
    "facts": [
-    "ZDR means a provider does not store your prompts or…",
+    "ZDR means a provider does not store your prompts or outputs",
     "Remember three words: default, exception, explicit",
     "Figure: ZDR governs step ③, storage"
    ],
@@ -876,23 +1118,45 @@
    "_source": "auto",
    "image": "en-zdr.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "c1f2f207f04d"
+   "generated": "2026-12-06",
+   "digest": "a490168073c8",
+   "png_md5": "b2527993def6c1e444d109320e5c7535",
+   "burned": [
+    "LLM Data Hub",
+    "Zero Data Retention (ZDR) E",
+    "xplained",
+    "ZDR means a provider does not store your prompts or outputs",
+    "Remember three words: default, exception, explicit",
+    "Figure: ZDR governs step ③, storage",
+    "llm.okamomedia.tokyo/en/glossary/zero-data-retention/"
+   ],
+   "burned_sha": "297c59eb4739"
   },
   "en/glossary/zero-operator-access/index.html": {
    "kicker": "LLM Data Hub",
    "title": "What Is Zero Operator Access (ZOA)?",
    "facts": [
-    "ZOA (zero operator access) means the provider's staff…",
+    "ZOA means provider staff cannot view your data",
     "1. What ZOA covers — and what it does not",
-    "2. ZDR (not retained) and ZOA (not viewable) are…"
+    "ZDR (not retained) and ZOA (not viewable) are different"
    ],
    "url": "llm.okamomedia.tokyo/en/glossary/zero-operator-access/",
    "_source": "auto",
    "image": "en-zoa.png",
    "lang": "en",
-   "generated": "2026-12-05",
-   "digest": "f0b082852b8d"
+   "generated": "2026-12-06",
+   "digest": "843fb77f02f0",
+   "png_md5": "e11d89b4ec0acd00dcaf0de0af7a1219",
+   "burned": [
+    "LLM Data Hub",
+    "What Is Zero Operator Acces",
+    "s (ZOA)?",
+    "ZOA means provider staff cannot view your data",
+    "1. What ZOA covers — and what it does not",
+    "ZDR (not retained) and ZOA (not viewable) are different",
+    "llm.okamomedia.tokyo/en/glossary/zero-operator-access/"
+   ],
+   "burned_sha": "3abe7e13a816"
   },
   "batch-api-pricing/index.html": {
    "kicker": "LLM Data Hub / Batch API 割引",
@@ -906,8 +1170,18 @@
    "_source": "legacy",
    "image": "ja-batch-api-pricing.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "082961f15dae"
+   "generated": "2026-12-06",
+   "digest": "082961f15dae",
+   "burned": [
+    "LLM Data Hub / Batch API 割引",
+    "Batch API割引の横断比較",
+    "OpenAI・Anthropic・Google は 50%減（通常比）",
+    "xAI は 20%減、Moonshot は標準の60%、DeepSeek はオフピーク半額",
+    "締切・保持期間・上限を公式ページの逐語で整理",
+    "llm.okamomedia.tokyo/batch-api-pricing/"
+   ],
+   "burned_sha": "04630e4337c7",
+   "png_md5": "6491d4bd26f796ec34163fe2084c5b67"
   },
   "calculator/index.html": {
    "image": "ja-calculator.png",
@@ -920,10 +1194,20 @@
     "GPT-6 / Gemini 4 / Claude / DeepSeek を横並びで比較"
    ],
    "url": "llm.okamomedia.tokyo/calculator/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-12-01",
    "_source": "ledger",
-   "digest": "593c8cc7f079"
+   "digest": "593c8cc7f079",
+   "burned": [
+    "LLM Data Hub",
+    "LLM API 料金計算機",
+    "入力・出力トークン数から月額コストを試算",
+    "為替は1ドル=155円の固定レート",
+    "GPT-6 / Gemini 4 / Claude / DeepSeek を横並びで比較",
+    "llm.okamomedia.tokyo/calculator/"
+   ],
+   "burned_sha": "f3689766c197",
+   "png_md5": "703cff84b372ff81de3e299fed589559"
   },
   "changelog/index.html": {
    "kicker": "LLM Data Hub",
@@ -935,8 +1219,16 @@
    "_source": "auto",
    "image": "ja-changelog.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "e2cb526837e8"
+   "generated": "2026-12-06",
+   "digest": "e2cb526837e8",
+   "png_md5": "617afd157192c61ab83b2fbabf65234a",
+   "burned": [
+    "LLM Data Hub",
+    "更新履歴",
+    "LLM Data Hub に掲載したモデルと事実の更新履歴を1ページに集約。",
+    "llm.okamomedia.tokyo/changelog/"
+   ],
+   "burned_sha": "aff6cc8f75e4"
   },
   "china-ai/index.html": {
    "image": "ja-china-ai.png",
@@ -949,9 +1241,19 @@
     "Qwen4-Max は正式提供中（$1.50 / $4.50）"
    ],
    "url": "llm.okamomedia.tokyo/china-ai/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "fa4d8612fc7e",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "中国系AI総覧",
+    "DeepSeek・Qwen・GLM・Kimi・MiniMax",
+    "GLM-5.4（Loop Transformer・750B）を追加",
+    "Qwen4-Max は正式提供中（$1.50 / $4.50）",
+    "llm.okamomedia.tokyo/china-ai/"
+   ],
+   "burned_sha": "299e879b099d",
+   "png_md5": "e645f1e8d5f5da2a2c5a82954d9c151d"
   },
   "deepseek-v4-1-flash/index.html": {
    "image": "ja-deepseek-v4-1-flash.png",
@@ -964,25 +1266,45 @@
     "1Mコンテキスト・384K出力・画像/検索対応"
    ],
    "url": "llm.okamomedia.tokyo/deepseek-v4-1-flash/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "6b2d0dfe2c6b",
    "as_of": "2026-11-28",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "DeepSeek V4.1 Flash",
+    "入力 $0.15 / 出力 $0.60",
+    "オフピーク料金（USD / 1Mトークン）・ピークは倍",
+    "現行モデルは V4.1-Flash-1017",
+    "1Mコンテキスト・384K出力・画像/検索対応",
+    "llm.okamomedia.tokyo/deepseek-v4-1-flash/"
+   ],
+   "burned_sha": "7deea9b2f963",
+   "png_md5": "605dc8f92fe3ac42b304edc188485055"
   },
   "frontier-model-comparison/index.html": {
    "kicker": "LLM Data Hub",
    "title": "フロンティアモデル横断比較",
    "facts": [
-    "Claude Fable 5.2・GPT-6 Astra・Gemini 4 Carbon・Kimi K3.1…",
-    "対象5モデル（正式名と提供元）",
-    "先に押さえる3点"
+    "対象は Claude Fable 5.2・GPT-6 Astra・Gemini 4 Carbon ほか2",
+    "料金・キャッシュ・Batch・ZDR/ZOA・所在地で横断比較",
+    "取れないセルは「未確認」と明記"
    ],
    "url": "llm.okamomedia.tokyo/frontier-model-comparison/",
    "_source": "auto",
    "image": "ja-frontier-model-comparison.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "acf1359f8e53"
+   "generated": "2026-12-06",
+   "digest": "291426c149d9",
+   "png_md5": "71108ff5e4a2f471e983654e5699dc6d",
+   "burned": [
+    "LLM Data Hub",
+    "フロンティアモデル横断比較",
+    "対象は Claude Fable 5.2・GPT-6 Astra・Gemini 4 Carbon ほか2",
+    "料金・キャッシュ・Batch・ZDR/ZOA・所在地で横断比較",
+    "取れないセルは「未確認」と明記",
+    "llm.okamomedia.tokyo/frontier-model-comparison/"
+   ],
+   "burned_sha": "07011481ba19"
   },
   "gemini-3-1-flash-lite/index.html": {
    "image": "ja-gemini-3-1-flash-lite.png",
@@ -995,10 +1317,20 @@
     "1Mコンテキスト・65,536出力・音声/PDF入力"
    ],
    "url": "llm.okamomedia.tokyo/gemini-3-1-flash-lite/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-11-29",
    "_source": "ledger",
-   "digest": "033adf1f0f27"
+   "digest": "033adf1f0f27",
+   "burned": [
+    "Gemini 3.1 Flash-Lite",
+    "入力 $0.25 / 出力 $1.50",
+    "Gemini 3シリーズ最安・GA（Stable）",
+    "世代は旧版。Flash-Lite系の最新は 3.5 Flash-Lite（$0.30 / $2.50）",
+    "1Mコンテキスト・65,536出力・音声/PDF入力",
+    "llm.okamomedia.tokyo/gemini-3-1-flash-lite/"
+   ],
+   "burned_sha": "6dc7b94e47e1",
+   "png_md5": "622d496a5158fddc93fac848b9b77605"
   },
   "gemini-3-5-flash-lite/index.html": {
    "image": "ja-gemini-3-5-flash-lite.png",
@@ -1007,14 +1339,24 @@
    "title": "入力 $0.30 / 出力 $2.50",
    "facts": [
     "1,048,576コンテキスト・65,536出力・テキスト/画像/動画/音声/PDF入力",
-    "GA 。Flash-Lite系の最新（Flash系の現行は3.8 Flash）",
-    "音声入力も同単価$0.30。12-01から2.5 Flashのリクエストを受け皿に"
+    "GA（提供中）。Flash-Lite系の最新（Flash系の現行は3.8 Flash）",
+    "音声入力も同単価$0.30。2.5 Flash のリクエストもここへ移行"
    ],
    "url": "llm.okamomedia.tokyo/gemini-3-5-flash-lite/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-11-29",
    "_source": "ledger",
-   "digest": "ef3f08624b68"
+   "digest": "96b5d198c70d",
+   "png_md5": "63298d9d34ecb121e2e2f292e92e799e",
+   "burned": [
+    "Gemini 3.5 Flash-Lite",
+    "入力 $0.30 / 出力 $2.50",
+    "1,048,576コンテキスト・65,536出力・テキスト/画像/動画/音声/PDF入力",
+    "GA（提供中）。Flash-Lite系の最新（Flash系の現行は3.8 Flash）",
+    "音声入力も同単価$0.30。2.5 Flash のリクエストもここへ移行",
+    "llm.okamomedia.tokyo/gemini-3-5-flash-lite/"
+   ],
+   "burned_sha": "98847fe4eb42"
   },
   "gemini-3-8-flash/index.html": {
    "image": "ja-gemini-3-8-flash.png",
@@ -1027,9 +1369,19 @@
     "提供段階は現行。3.8 Flash Cyber は Fairwind 限定"
    ],
    "url": "llm.okamomedia.tokyo/gemini-3-8-flash/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "8d060dc9a9d4",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "Gemini 3.8 Flash / Cyber",
+    "入力$0.75／出力$3.75",
+    "キャッシュ保存 $0.50／1Mトークン・1時間",
+    "提供段階は現行。3.8 Flash Cyber は Fairwind 限定",
+    "llm.okamomedia.tokyo/gemini-3-8-flash/"
+   ],
+   "burned_sha": "3b77db1facf2",
+   "png_md5": "c9918ffd57a94f26b632c092b3c206a5"
   },
   "glm-5-3-flash/index.html": {
    "image": "ja-glm-5-3-flash.png",
@@ -1039,12 +1391,22 @@
    "facts": [
     "100万トークンあたり・USD・キャッシュ入力 $0.03",
     "1Mコンテキスト・128K出力・320B MoE（18B active）・オープンウェイト",
-    "GLM-5.4のAPI単価はでも未掲載"
+    "GLM-5.4 のAPI単価は未掲載"
    ],
    "url": "llm.okamomedia.tokyo/glm-5-3-flash/",
-   "generated": "2026-12-05",
-   "digest": "088e012c9459",
-   "_source": "ledger"
+   "generated": "2026-12-06",
+   "digest": "afa09794708a",
+   "_source": "ledger",
+   "png_md5": "804ffbf4fae7e5f553956d0d54e4d337",
+   "burned": [
+    "GLM 5.3 Flash / GLM-5.4",
+    "入力 $0.15 / 出力 $0.50",
+    "100万トークンあたり・USD・キャッシュ入力 $0.03",
+    "1Mコンテキスト・128K出力・320B MoE（18B active）・オープンウェイト",
+    "GLM-5.4 のAPI単価は未掲載",
+    "llm.okamomedia.tokyo/glm-5-3-flash/"
+   ],
+   "burned_sha": "da06c5b00646"
   },
   "gpt-6-1-sol/index.html": {
    "image": "ja-gpt-6-1-sol.png",
@@ -1057,10 +1419,20 @@
     "272K超は入力$4／出力$15（リクエスト全体を再計算）"
    ],
    "url": "llm.okamomedia.tokyo/gpt-6-1-sol/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-11-29",
    "digest": "88ca08e8db54",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "GPT-6.2 Sol — $2 / $10",
+    "1.05Mコンテキスト・128K出力",
+    "前世代 GPT-6.1 Sol と同額（$2/$10・キャッシュ$0.10）",
+    "272K超は入力$4／出力$15（リクエスト全体を再計算）",
+    "llm.okamomedia.tokyo/gpt-6-1-sol/"
+   ],
+   "burned_sha": "60db62817a9f",
+   "png_md5": "4f767aab78cd527301d27ce5d854fc49"
   },
   "gpt-6-1-terra/index.html": {
    "kicker": "OpenAI GPT-6.1 Terra",
@@ -1074,8 +1446,18 @@
    "_source": "legacy",
    "image": "ja-gpt-6-1-terra.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "3cc6e66273f7"
+   "generated": "2026-12-06",
+   "digest": "3cc6e66273f7",
+   "burned": [
+    "OpenAI GPT-6.1 Terra",
+    "入力 $1.00 / 出力 $5.00",
+    "キャッシュ入力 $0.05（入力の5%）",
+    "1,050,000コンテキスト・128,000出力",
+    "272,000トークン超はリクエスト全体が入力2倍",
+    "llm.okamomedia.tokyo/gpt-6-1-terra/"
+   ],
+   "burned_sha": "451e06a99189",
+   "png_md5": "a61970afc0c6ed95a2c7da1755a3473a"
   },
   "gpt-6/index.html": {
    "image": "ja-gpt-6.png",
@@ -1088,10 +1470,20 @@
     "272K超はリクエスト全体が入力2倍・出力1.5倍"
    ],
    "url": "llm.okamomedia.tokyo/gpt-6/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-11-29",
    "digest": "e6ee9acdd706",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "GPT-6.2 Astra — $8 / $40",
+    "1.05Mコンテキスト・128K出力",
+    "前世代 GPT-6 Astra（$10/$50）から入出力とも20%安",
+    "272K超はリクエスト全体が入力2倍・出力1.5倍",
+    "llm.okamomedia.tokyo/gpt-6/"
+   ],
+   "burned_sha": "6991d252c010",
+   "png_md5": "88ee3f0b921eafed7f8c5db50498b87e"
   },
   "index.html": {
    "kicker": "LLM Data Hub",
@@ -1105,8 +1497,18 @@
    "_source": "legacy",
    "image": "ja-home.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "53f7bbbf547c"
+   "generated": "2026-12-06",
+   "digest": "53f7bbbf547c",
+   "burned": [
+    "LLM Data Hub",
+    "AIの料金を、一次情報で。",
+    "料金比較・トークンコスト計算機・モデル情報",
+    "OpenAI / Anthropic / Google / DeepSeek / 中国系AI",
+    "公式料金ページを毎日確認・広告なし",
+    "llm.okamomedia.tokyo"
+   ],
+   "burned_sha": "50feabcd8aa9",
+   "png_md5": "00b21fd2c99cdbaee1fb29d9b64e77ad"
   },
   "image-api-pricing/index.html": {
    "image": "ja-image-api-pricing.png",
@@ -1120,9 +1522,19 @@
    ],
    "url": "llm.okamomedia.tokyo/image-api-pricing/",
    "as_of": "2026-11-15",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "1accd352848b",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "画像・動画生成API料金比較",
+    "単価を「1枚」「1秒」にそろえて横断比較",
+    "Nano Banana 2.1（1K）$0.0336/枚",
+    "Meta Muse Image は $0.01/枚（固定）",
+    "llm.okamomedia.tokyo/image-api-pricing/"
+   ],
+   "burned_sha": "0769cb7433f0",
+   "png_md5": "23f1e52251a25f1edcc3a6db79ac7278"
   },
   "jpy-pricing/index.html": {
    "image": "ja-jpy-pricing.png",
@@ -1135,10 +1547,20 @@
     "Gemini 4 Argon は $4.00 / $20.00"
    ],
    "url": "llm.okamomedia.tokyo/jpy-pricing/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-12-01",
    "_source": "ledger",
-   "digest": "360e5321f73d"
+   "digest": "360e5321f73d",
+   "burned": [
+    "LLM Data Hub",
+    "LLM API 料金円換算表",
+    "1ドル=155円の固定レートで円に換算",
+    "主要16モデルの入力・出力単価を並べた表",
+    "Gemini 4 Argon は $4.00 / $20.00",
+    "llm.okamomedia.tokyo/jpy-pricing/"
+   ],
+   "burned_sha": "45ce77a77e47",
+   "png_md5": "b28f29c92a013209fbc1667b43cc316c"
   },
   "kimi-k3-1-pro/index.html": {
    "kicker": "Moonshot AI · Kimi K3.1 Pro",
@@ -1152,8 +1574,18 @@
    "_source": "legacy",
    "image": "ja-kimi-k3-1-pro.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "4d027b8c4683"
+   "generated": "2026-12-06",
+   "digest": "4d027b8c4683",
+   "burned": [
+    "Moonshot AI · Kimi K3.1 Pro",
+    "入力 $2.00 / 出力 $10.00",
+    "1,048,576トークン（約104万）のコンテキスト",
+    "キャッシュ入力 $0.20・書込 5分$2.00/1時間$4.00",
+    "前世代 Kimi K3 の $3/$15 より安い",
+    "llm.okamomedia.tokyo/kimi-k3-1-pro/"
+   ],
+   "burned_sha": "a82b13314935",
+   "png_md5": "d00a2c3426c569a977f9c693bd99d5e3"
   },
   "mai/index.html": {
    "image": "ja-mai.png",
@@ -1166,9 +1598,19 @@
     "トークン単価は Azure AI Foundry の公式表で確認"
    ],
    "url": "llm.okamomedia.tokyo/mai/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "20402d11da25",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "Microsoft AI（MAI）",
+    "MAI Code 2 は GitHub Copilot 経由・タスク単価 $0.309（4ベンチ平均）",
+    "音声は MAI-Transcribe-2-Streaming、画像は MAI-Image-2.6",
+    "トークン単価は Azure AI Foundry の公式表で確認",
+    "llm.okamomedia.tokyo/mai/"
+   ],
+   "burned_sha": "089fb12a54e1",
+   "png_md5": "8f7ae9a0700fae100e902e68ae19b0ba"
   },
   "multimodal/index.html": {
    "image": "ja-multimodal.png",
@@ -1182,9 +1624,19 @@
    ],
    "url": "llm.okamomedia.tokyo/multimodal/",
    "as_of": "2026-12-03",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "65e8f32cf445",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "マルチモーダル対応LLM一覧",
+    "Gemini 4 Live: 音声入出力 $3.00 / $12.00（per 1M）",
+    "Gemini 4 Live Translate: 同時通訳音声 $3.50 / $21.00",
+    "入力$0.15/M: Qwen3.8-Flash・GLM 5.3 Flash が最安級",
+    "llm.okamomedia.tokyo/multimodal/"
+   ],
+   "burned_sha": "f9ecbffa5ad3",
+   "png_md5": "51f7b82097d522ad80d46f05316c0ff2"
   },
   "pricing/index.html": {
    "image": "ja-pricing.png",
@@ -1197,10 +1649,20 @@
     "全単価を各社の公式ページで一次確認・出典リンク付き"
    ],
    "url": "llm.okamomedia.tokyo/pricing/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "3727f484bca8",
    "as_of": "2026-12-03",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "LLM料金比較",
+    "OpenAI・Anthropic・Google・DeepSeek・Z.ai ほか",
+    "入力／キャッシュ入力／出力の単価を横断比較",
+    "全単価を各社の公式ページで一次確認・出典リンク付き",
+    "llm.okamomedia.tokyo/pricing/"
+   ],
+   "burned_sha": "c47fcbee249c",
+   "png_md5": "bce18d0b2b522a760e8080a0f1b00a97"
   },
   "prompt-cache-pricing/index.html": {
    "image": "ja-prompt-cache-pricing.png",
@@ -1214,9 +1676,19 @@
    ],
    "url": "llm.okamomedia.tokyo/prompt-cache-pricing/",
    "as_of": "2026-12-01",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "db6f689d70b8",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "プロンプトキャッシュ料金比較",
+    "OpenAI・Anthropic・Google・Moonshot・DeepSeek の5社",
+    "読込は通常入力の0.025〜0.1倍、書込は1.25〜2倍",
+    "Claude Fable 5.2: $8.00 → $0.20（97.5%減）",
+    "llm.okamomedia.tokyo/prompt-cache-pricing/"
+   ],
+   "burned_sha": "74ae910719a0",
+   "png_md5": "1f11ca94d3f782a8a21c61aafccb8eee"
   },
   "qwen-3-8-flash/index.html": {
    "image": "ja-qwen-3-8-flash.png",
@@ -1229,12 +1701,22 @@
     "後継の旗艦 Qwen4-Max は入力 $1.50 / 出力 $4.50（入力で約10倍）"
    ],
    "url": "llm.okamomedia.tokyo/qwen-3-8-flash/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "digest": "7255805fd30e",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "Qwen3.8-Flash / Qwen4-Max",
+    "入力 $0.15 / 出力 $0.47",
+    "100万トークンあたり・USD・QwenCloud 国際版",
+    "125B/6B active MoE・256K→1Mコンテキスト・64K出力・マルチモーダル",
+    "後継の旗艦 Qwen4-Max は入力 $1.50 / 出力 $4.50（入力で約10倍）",
+    "llm.okamomedia.tokyo/qwen-3-8-flash/"
+   ],
+   "burned_sha": "e965ace58b5a",
+   "png_md5": "184be62f693289e1209352f0102751c0"
   },
   "speech-api-pricing/index.html": {
-   "kicker": "LLM Data Hub · 2026年11月版",
+   "kicker": "LLM Data Hub · 音声API料金",
    "title": "音声API料金比較",
    "facts": [
     "TTSは「1分」、文字起こしは「1時間」に統一",
@@ -1245,8 +1727,18 @@
    "_source": "legacy",
    "image": "ja-speech-api-pricing.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "125f489f98c4"
+   "generated": "2026-12-06",
+   "digest": "7eb101310b13",
+   "png_md5": "ba03cb6065c32ae5813407bf2aba7f76",
+   "burned": [
+    "LLM Data Hub · 音声API料金",
+    "音声API料金比較",
+    "TTSは「1分」、文字起こしは「1時間」に統一",
+    "MAI-Voice-2.1-Flash $0.0045/分",
+    "MAI-Transcribe-2 $0.10/時間（年末までの期間限定）",
+    "llm.okamomedia.tokyo/speech-api-pricing/"
+   ],
+   "burned_sha": "008bcf85b92f"
   },
   "timeline/index.html": {
    "image": "ja-timeline.png",
@@ -1259,10 +1751,20 @@
     "日英で同一の並び。日付は台帳から機械生成"
    ],
    "url": "llm.okamomedia.tokyo/timeline/",
-   "generated": "2026-12-05",
+   "generated": "2026-12-06",
    "as_of": "2026-12-03",
    "digest": "d84ef637d5b2",
-   "_source": "ledger"
+   "_source": "ledger",
+   "burned": [
+    "LLM Data Hub",
+    "主要LLM リリース年表",
+    "発表日・料金・出典を1行ずつ",
+    "GLM-5.4（Loop Transformer・750B）を追加",
+    "日英で同一の並び。日付は台帳から機械生成",
+    "llm.okamomedia.tokyo/timeline/"
+   ],
+   "burned_sha": "e25a4b189eb1",
+   "png_md5": "2182b52f35ed03e268971637013cddc5"
   },
   "glossary/zero-data-retention/index.html": {
    "kicker": "LLM Data Hub",
@@ -1276,8 +1778,18 @@
    "_source": "auto",
    "image": "ja-zdr.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "b8cffd853e40"
+   "generated": "2026-12-06",
+   "digest": "b8cffd853e40",
+   "png_md5": "3c90ee4884385e009bab452f497c7e26",
+   "burned": [
+    "LLM Data Hub",
+    "ZDR（ゼロデータ保持）とは",
+    "ZDR（ゼロデータ保持）は「既定」であって常時有効ではありません。",
+    "3語で覚える — 「既定・例外・明示」",
+    "図: ZDR は「③ 保存する」の話",
+    "llm.okamomedia.tokyo/glossary/zero-data-retention/"
+   ],
+   "burned_sha": "1329217322e8"
   },
   "glossary/zero-operator-access/index.html": {
    "kicker": "Glossary",
@@ -1291,8 +1803,18 @@
    "_source": "legacy",
    "image": "ja-zoa.png",
    "lang": "ja",
-   "generated": "2026-12-05",
-   "digest": "1d41865ee84f"
+   "generated": "2026-12-06",
+   "digest": "1d41865ee84f",
+   "png_md5": "a344899f15291651403d0a774064cdc4",
+   "burned": [
+    "Glossary",
+    "Zero Operator Access (ZOA)",
+    "運営者は入出力を見られない。それがZOA",
+    "ZDR（保持しない）とは別の約束",
+    "AWS Bedrock / OpenAI / Anthropic の記述を一次情報で整理",
+    "llm.okamomedia.tokyo/glossary/zero-operator-access/"
+   ],
+   "burned_sha": "0be44a8e4fc1"
   }
  }
 }

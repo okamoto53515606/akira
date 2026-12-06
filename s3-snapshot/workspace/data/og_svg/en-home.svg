@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub / Find LLM API pricing &amp; model data / Compare LLM API prices per 1M tokens: OpenAI GPT-6.1… / Recent updates / Content</title>
+  <title>LLM Data Hub / Find LLM API pricing &amp; model data / Price comparison, token cost calculator and model data / OpenAI / Anthropic / Google / DeepSeek / Chinese AI / Every rate checked on the provider page, no ads</title>
   <desc>llm.okamomedia.tokyo/en/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -12,11 +12,11 @@
   <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
   <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">Find LLM API pricing &amp; mode</text>
   <text x="80" y="348" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">l data</text>
-  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
-  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">Compare LLM API prices per 1M tokens: OpenAI GPT-6.1…</text>
-  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
-  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">Recent updates</text>
-  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
-  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">Content</text>
+  <circle cx="89" cy="409" r="7" fill="#0f766e"/>
+  <text x="116" y="423" font-family="Noto Sans JP" font-size="28" font-weight="400" fill="#e8f0f8" xml:space="preserve">Price comparison, token cost calculator and model data</text>
+  <circle cx="89" cy="455" r="7" fill="#0f766e"/>
+  <text x="116" y="469" font-family="Noto Sans JP" font-size="28" font-weight="400" fill="#e8f0f8" xml:space="preserve">OpenAI / Anthropic / Google / DeepSeek / Chinese AI</text>
+  <circle cx="89" cy="501" r="7" fill="#0f766e"/>
+  <text x="116" y="515" font-family="Noto Sans JP" font-size="28" font-weight="400" fill="#e8f0f8" xml:space="preserve">Every rate checked on the provider page, no ads</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/en/</text>
 </svg>

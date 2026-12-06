@@ -23,7 +23,7 @@
   <meta property="og:description" content="ハーネスは「モデル以外の全部」。ARC-AGI-3ではStandard harness 62.7%（Astra max）とProvider Adapter 99.9%（Astra high）。その条件差の中身と、DeepSeek Harnessの公式記載を出典つきで解説します。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ハーネス（harness）とは — 同じモデルでもベンチの数字が変わる理由","datePublished":"2026-09-19","dateModified":"2026-09-19","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/glossary/harness/","inLanguage":"ja","about":"エージェントのハーネス（モデルを動かす側の足回り）と、ベンチマーク数値がハーネス依存になる理由"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ハーネス（harness）とは — 同じモデルでもベンチの数字が変わる理由","datePublished":"2026-09-19","dateModified":"2026-12-06","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/glossary/harness/","inLanguage":"ja","about":"エージェントのハーネス（モデルを動かす側の足回り）と、ベンチマーク数値がハーネス依存になる理由"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://llm.okamomedia.tokyo/"},{"@type":"ListItem","position":2,"name":"用語説明","item":"https://llm.okamomedia.tokyo/glossary/"},{"@type":"ListItem","position":3,"name":"ハーネス（harness）とは","item":"https://llm.okamomedia.tokyo/glossary/harness/"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
@@ -55,6 +55,7 @@
 <main><div class="container">
   <div class="section" style="padding-bottom:0;">
     <h1 class="section-title" style="font-size:1.55rem;">ハーネス（harness）とは — 「モデルを動かす側」の総体</h1>
+    <p class="source-note" style="margin:.2rem 0 .9rem;">本記事が扱うベンチマーク数値は <strong>GPT-6 Astra</strong>（2026-09-03発表）時点のものです。OpenAI の現行モデルは <strong>GPT-6.2 Astra</strong>（2026-11-17、入力$8／出力$40 per 1M、272K超は入力$16／出力$60）で、料金は <a href="/pricing/">料金比較</a> に反映しています。</p>
     <p class="section-sub" style="max-width:760px;">
       <a href="/glossary/">用語説明</a> 第3回。今回のテーマは <strong>ハーネス（harness）</strong> です。第1回で扱った「同じベンチでも Standard harness（中立的な条件）では62.7%」という一行——<strong>なぜ同じモデル・同じベンチなのに、数字が変わるのか</strong>。その答えがこの言葉に入っています。用語の定義から始めて、最後には「次にベンチの数字を見たときに何を確認すればいいか」まで持って帰れる形にします。
     </p>
@@ -64,7 +65,7 @@
     </div>
     <div class="updated-bar">
       <span class="dot">●</span>
-      最終更新: <time datetime="2026-09-19">2026年9月19日</time>
+      最終更新: <time datetime="2026-12-06">2026年12月6日</time>
       &ensp;|&ensp; 一次情報: <a href="https://www.deepseek.com/harness/en/" target="_blank" rel="noopener">DeepSeek Harness</a>・<a href="https://arcprize.org/blog/astra" target="_blank" rel="noopener">ARC Prize（GPT-6 Astra on ARC-AGI-3）</a>
       &ensp;|&ensp; 確認日: 2026-09-19
     </div>

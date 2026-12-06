@@ -634,7 +634,18 @@ def render_changelog(site: Path, facts: dict) -> list:
             canon = "https://llm.okamomedia.tokyo/en/changelog/"
             th_date, th_kind = "Date", "Change"
         # 専用OG（ja-changelog.png / en-changelog.png）。2026-11-15 に生成済み。
+        # 2026-12-06: og_specs.json の generated を ?v= として付ける。
+        # 付けないと render のたびに版が落ち、check_site_pages の og-wiring が ERROR になる
+        # （実際に 12-06 の render で 2件出た）。
         og = "https://llm.okamomedia.tokyo/assets/og/%s-changelog.png" % lang
+        try:
+            import json as _json
+            _gen = ((_json.load(open('/workspace/data/og_specs.json', encoding='utf-8'))
+                     .get('pages') or {}).get(rel, {}) or {}).get('generated')
+            if _gen:
+                og += "?v=" + str(_gen).replace('-', '')
+        except Exception:
+            pass
         ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
               "dateModified": TODAY, "inLanguage": lang, "url": canon,
               "isAccessibleForFree": True, "description": desc}

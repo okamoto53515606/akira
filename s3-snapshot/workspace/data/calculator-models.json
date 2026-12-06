@@ -1,7 +1,16 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "source": "各プロバイダ公式料金ページでfact確認済み（詳細は /pricing/ の出典欄）",
  "models": [
+  {
+   "name": "Qwen4-Open-Source",
+   "provider": "alibaba",
+   "label": "Alibaba",
+   "input": 0.06,
+   "output": 0.36,
+   "note": "オープンウェイト（Apache-2.0）・1Mコンテキスト・暗黙キャッシュ$0.003。QwenCloud API単価",
+   "note_en": "Open weights (Apache-2.0), 1M context, implicit cache $0.003. QwenCloud API rates"
+  },
   {
    "name": "Gemini 4 Live Translate",
    "provider": "google",

@@ -24,6 +24,9 @@
     R13 年表カードの日付が台帳の released と違う（ページ公開日をリリース日に
         していないか。2026-11-21 追加）
     R14 リリース日の出典が未確認のまま年表に出している（2026-11-21 追加）
+    R16 更新履歴の台帳（site_events）より、ページの日付・ページ内履歴が古い
+        （2026-12-06 追加。表には行を足したが dateModified と #log-h が
+          11-24 / 11-21 のまま公開された）
 
 優先度（okamo案「click数の多いページを優先して定期的にチェックする」）:
     data/page_priority.json の score 順に並べ、上位5ページは**7日以内**、
@@ -474,6 +477,23 @@ def _recent_models(facts, rel, ref, days=RECENT_DAYS):
     return sorted(set(names))
 
 
+def _events_for(rel, facts):
+    """site_events のうち、このページに対応するものを返す（R16用・2026-12-06）。
+
+    台帳の key は言語接頭辞を付けない（`en/pricing/` のイベントは `pricing`）。
+    `en/` を落とした形と、元の相対パスの両方で照合する。
+    """
+    events = (facts or {}).get("site_events") or []
+    slug = rel[:-len("index.html")].strip("/") if rel.endswith("index.html") else rel
+    keys = {slug}
+    if "/" in slug:
+        keys.add(slug.split("/", 1)[1])
+    if slug.startswith("en/"):
+        keys.add(slug[3:])
+    keys.discard("")
+    return [e for e in events if (e.get("key") or "") in keys]
+
+
 def audit_html(rel, html, specs=None, facts=None):
     """1ページを検査して [(severity, code, message)] を返す。"""
     out = []
@@ -742,6 +762,25 @@ def audit_html(rel, html, specs=None, facts=None):
     for msg in _pricing_state_errors(rel, html, facts):
         out.append(("ERROR", "R15", msg))
 
+    # R16 更新履歴の台帳（site_events）より、ページの日付・ページ内履歴が古い
+    #     2026-12-06、/china-ai/ は表に Qwen4-Open-Source の行が入り site_events にも
+    #     「12-06 に china-ai を更新」と記録されたのに、dateModified は 11-24・
+    #     ページ内の #log-h は 11-21 のままで公開された。R1 は「表示とメタの一致」
+    #     しか見ないので、**両方が古いと緑**になる。台帳を第三の証拠にする。
+    events = _events_for(rel, facts)
+    if events:
+        newest = max((e.get("date") or "") for e in events)
+        newest_d = _d(newest)
+        if modified and newest_d and newest_d > modified:
+            out.append(("ERROR", "R16",
+                        "更新履歴の台帳は %s に更新されているが、ページの dateModified は %s。"
+                        "本文を直したら日付4点も同じターンで上げる" % (newest, modified)))
+        shown_dates = re.findall(r'class="cl-date">(\d{4}-\d{2}-\d{2})', html)
+        if shown_dates and newest > max(shown_dates):
+            out.append(("ERROR", "R16",
+                        "このページの更新履歴が %s で止まっている（台帳の最終更新は %s）。"
+                        "#log-h に1行追記する" % (max(shown_dates), newest)))
+
     # R5 キービジュアルの日付
     specs = specs or {}
     pages = specs.get("pages") or {}
@@ -779,7 +818,7 @@ def audit_html(rel, html, specs=None, facts=None):
 # 公開を止めるルール（2026-11-19）。「同じ失敗を公開しない」ための最小集合。
 # R5b（仕様が無い）は移行途中なので WARN のまま。R7（取得日が古い）も WARN。
 BLOCK_CODES = ("R1", "R2", "R3", "R4", "R5", "R6", "R8", "R9", "R10", "R11",
-               "R12", "R13", "R14", "R15")
+               "R12", "R13", "R14", "R15", "R16")
 
 
 def blocking_errors(rel, html, specs=None, facts=None):
@@ -865,8 +904,11 @@ def mission_line(today=None):
         "- `audit_pages` を**そのまま呼ぶ**（対象を引数で渡さなくてよい）。返った ERROR は",
         "  その日のうちに直す（直せないものは site_plan に理由つきで残す）",
         "- 直したら `audit_pages` をもう一度呼び、ERROR 0 を確認する",
-        "- **キービジュアル（ページ先頭の画像）は Gemini子育てママに視認させる**：",
-        "  焼き込まれた日付・モデル名・数値が本文と一致しているか（S10）",
+        "- **キービジュアル（OGカード）は `audit_og_cards` で照合する（決定論・LLM不要）**：",
+        "  SVG原本（`data/og_svg/`）の `<text>` と台帳の文面が一致しているかを機械で見る。",
+        "  食い違えば `make_og_cards` で描き直す。**Gemini に画像の文字を読ませるな**",
+        "  （OCRは誤読する。12-06 に en/china-ai を「GLM-4」と読み、存在しないモデル名で",
+        "  カードを疑った。画像から読んだ文字は証拠にならない。判定は grep とSVGでやる）",
         "- 監査結果は日報に1行書く（0件でも「監査: 異常なし」と書く）",
     ]
     return "\n".join(lines)

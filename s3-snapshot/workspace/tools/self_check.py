@@ -47,6 +47,9 @@ GATES = [
     ("facts_consistency", "check_facts_consistency.py", ["__WS__"]),
     ("site_pages", "check_site_pages.py", []),
     ("sections", "check_sections.py", ["__WS__"]),
+    # 2026-12-06: OGカード台帳（spec→本文→台帳→PNG）の一致。
+    # 「画像だけ古いまま公開」を自己点検で捕まえる。
+    ("og_spec", "audit_og_cards.py", ["__WS__"]),
 ]
 SUM_RE = re.compile(r"ERROR:\s*(\d+)(?:\s*/\s*WARN:\s*(\d+))?")
 ERR_LINE_RE = re.compile(r"\[ERROR\](.*)")

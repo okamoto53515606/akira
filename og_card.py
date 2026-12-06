@@ -187,12 +187,12 @@ def _layout(spec: dict, get) -> dict:
             break
         title_size -= 6
     title_step = int(title_size * 1.28)
-    start_y = max(168 + len(title_lines) * title_step + 34, 400)
+    start_y = max(168 + len(title_lines) * title_step + 34, 360)
     bottom = H - 96          # ここより下はURLの帯
     facts = [str(f) for f in (spec.get("facts") or [])[:3]]
 
     fact_size, step, fact_lines = 22, int(22 * 1.38), []
-    for size in (32, 30, 28, 26, 24, 22):
+    for size in (32, 30, 28, 26, 24, 22, 20):
         f = get(size)
         fact_size, step = size, int(size * 1.38)
         fact_lines = [_wrap_font(f, t, W - 200) for t in facts]
@@ -200,17 +200,25 @@ def _layout(spec: dict, get) -> dict:
         if start_y + height <= bottom:
             break
 
-    kept, y = [], start_y
-    for lines in fact_lines:
-        if y + len(lines) * step > bottom:      # それでも入らない分は切る
-            lines = lines[: max(1, (bottom - y) // step)]
-            if lines and not lines[-1].endswith("…"):
-                lines[-1] = lines[-1][: -1] + "…"
+    # 入らない箇条書きは**丸ごと落とす**（2026-12-06）。
+    #   以前は末尾を「…」で切っていたため、6ページに切り詰めが焼かれた。
+    #   画像に「…」が残ると未完成に見えるし、意味も落ちる。落とした事実は
+    #   `dropped_facts` として返し、監査（audit_og_cards）が ERROR にする。
+    kept, dropped, y = [], [], start_y
+    for txt, lines in zip(facts, fact_lines):
+        if y + len(lines) * step > bottom:
+            dropped.append(txt)
+            continue
         kept.append(lines)
         y += len(lines) * step + 8
+    if not kept and fact_lines:          # 1件も入らないなら先頭だけは必ず出す
+        kept = [fact_lines[0][: max(1, (bottom - start_y) // step)]]
+        dropped = facts[1:]
+        y = start_y + len(kept[0]) * step + 8
     return {"title_lines": title_lines, "title_size": title_size,
             "title_step": title_step, "facts": kept, "fact_size": fact_size,
-            "step": step, "start_y": start_y, "bottom_y": y}
+            "step": step, "start_y": start_y, "bottom_y": y,
+            "dropped_facts": dropped}
 
 
 def build_svg(spec: dict, get=None, lay: dict | None = None) -> str:
@@ -223,6 +231,7 @@ def build_svg(spec: dict, get=None, lay: dict | None = None) -> str:
     lay = lay or _layout(spec, get)
     alt = " / ".join([spec.get("kicker", ""), spec.get("title", "")]
                      + [str(t) for t in (spec.get("facts") or [])]).strip(" /")
+    lines = []
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" '
@@ -235,26 +244,117 @@ def build_svg(spec: dict, get=None, lay: dict | None = None) -> str:
         "  </linearGradient></defs>",
         '  <rect width="%d" height="%d" fill="url(#bg)"/>' % (W, H),
         '  <rect x="0" y="0" width="%d" height="10" fill="%s"/>' % (W, _hex(ACCENT)),
-        _text_el(80, 58, 30, True, KICKER, spec.get("kicker", "LLM Data Hub"), get),
-        '  <rect x="80" y="116" width="140" height="8" fill="%s"/>' % _hex(ACCENT),
     ]
+    kicker = spec.get("kicker", "LLM Data Hub")
+    lines.append(kicker)
+    out.append(_text_el(80, 58, 30, True, KICKER, kicker, get))
+    out.append('  <rect x="80" y="116" width="140" height="8" fill="%s"/>' % _hex(ACCENT))
     y = 168
     for ln in lay["title_lines"]:
         out.append(_text_el(80, y, lay["title_size"], True, TEXT, ln, get))
+        lines.append(ln)
         y += lay["title_step"]
     y = lay["start_y"]
-    for lines in lay["facts"]:
+    for fs in lay["facts"]:
         out.append('  <circle cx="89" cy="%d" r="7" fill="%s"/>'
                    % (y + lay["step"] // 3 + 7, _hex(ACCENT)))
-        for i, ln in enumerate(lines):
+        for i, ln in enumerate(fs):
             out.append(_text_el(116, y, lay["fact_size"], False,
                                 TEXT if i == 0 else MUTED, ln, get))
+            lines.append(ln)
             y += lay["step"]
         y += 8
-    out.append(_text_el(80, H - 64, 24, False, FOOT,
-                        spec.get("url", "llm.okamomedia.tokyo"), get))
+    url = spec.get("url", "llm.okamomedia.tokyo")
+    out.append(_text_el(80, H - 64, 24, False, FOOT, url, get))
+    lines.append(url)
     out.append("</svg>")
+    lay["lines"] = lines
     return "\n".join(out) + "\n"
+
+
+def read_svg_texts(svg_path: str) -> list[str]:
+    """SVG の `<text>` を出現順に取り出す（＝画像に焼かれる文字そのもの）。"""
+    import html as _html
+
+    with open(svg_path, encoding="utf-8") as fh:
+        svg = fh.read()
+    return [_html.unescape(t) for t in re.findall(r"<text[^>]*>(.*?)</text>", svg, re.S)]
+
+
+def verify_svg(svg_path: str, expected: list[str]) -> None:
+    """SVG に焼かれる文字が、組み立てた文字列と**完全に一致**することを確かめる。
+
+    ここが「PNGと台帳がズレない」の土台。エスケープミスや SVG 生成の退行は
+    ここで落ちる（描いたのに中身が違う、を線で防ぐ）。
+    """
+    got = read_svg_texts(svg_path)
+    if got != list(expected):
+        raise ValueError("SVGの文字が仕様と違います: 期待%d行 / 実際%d行 %s"
+                         % (len(expected), len(got),
+                            [x for x in expected if x not in got][:3]))
+
+
+def _norm(text: str) -> str:
+    """折り返しの差を消して比べるための正規化（空白・改行を除く）。"""
+    return re.sub(r"\s+", "", str(text))
+
+
+def spec_vs_svg(spec: dict, svg_path: str) -> list[str]:
+    """台帳の文面と、SVGに**焼かれている**文字の食い違いを返す（空なら一致）。
+
+    2026-12-06: Gemini にカードを読ませる代わりに、ここで決定論的に見る。
+        - 台帳を直して描き直していない（画像が古い）→ 一致しない
+        - 入り切らない箇条書きを落とした → 一致しない
+    折り返しは空白の差として消す（語順・文字は変えない）。
+    """
+    if not os.path.isfile(svg_path):
+        return ["SVG原本が無い: %s" % os.path.basename(svg_path)]
+    want = _norm(spec.get("kicker", "") + spec.get("title", "")
+                 + "".join(str(f) for f in (spec.get("facts") or []))
+                 + spec.get("url", "llm.okamomedia.tokyo"))
+    got = _norm("".join(read_svg_texts(svg_path)))
+    if want == got:
+        return []
+    problems = []
+    for t in [spec.get("kicker", ""), spec.get("title", "")] + list(spec.get("facts") or []):
+        if t and _norm(t) not in got:
+            problems.append("焼かれていない: %s" % str(t)[:50])
+    if not problems:
+        problems.append("焼かれた文字が台帳と違う（描き直し忘れ／余分な文字）")
+    return problems
+
+
+def backfill(specs_path: str, site_dir: str, svg_dir: str, dry: bool = False) -> list[str]:
+    """既存カードの `burned` / `png_md5` を、SVGとPNGの実物から埋める（2026-12-06）。
+
+    描き直さずに「今のSVGに何が焼かれているか」を台帳へ記録する。
+    同時に台帳との食い違いを返すので、古いカードはそのまま欠陥として見える。
+    """
+    data = load_specs(specs_path)
+    rows = []
+    for page, spec in sorted((data.get("pages") or {}).items()):
+        svg = os.path.join(svg_dir, os.path.splitext(spec["image"])[0] + ".svg")
+        png = os.path.join(site_dir, "assets", "og", spec["image"])
+        if not os.path.isfile(png):
+            png = os.path.join(site_dir, spec["image"])      # og ディレクトリ直指定も許す
+        if not os.path.isfile(svg):
+            rows.append("%-42s SVG原本なし（描き直しが必要）" % page)
+            continue
+        texts = read_svg_texts(svg)
+        spec["burned"] = texts
+        spec["burned_sha"] = hashlib.sha256(
+            "\n".join(texts).encode("utf-8")).hexdigest()[:12]
+        if os.path.isfile(png):
+            with open(png, "rb") as fh:
+                spec["png_md5"] = hashlib.md5(fh.read()).hexdigest()
+        bad = spec_vs_svg(spec, svg)
+        if bad:
+            rows.append("%-42s 食い違い%d件: %s" % (page, len(bad), " / ".join(bad[:2])))
+        else:
+            rows.append("%-42s OK（焼いた文字=%d行）" % (page, len(texts)))
+    if not dry:
+        save_specs(specs_path, data)
+    return rows
 
 
 def _prepare_fontconfig() -> str | None:
@@ -347,7 +447,13 @@ def render(spec: dict, out_path: str, svg_path: str | None = None,
            get=None, lay: dict | None = None) -> dict:
     """1枚描く。SVG（原本）を保存してから、そこから PNG を焼く。
 
-    Returns: {image, svg, bytes, title_size, fact_size, bottom_y}
+    Returns: {image, svg, bytes, title_size, fact_size, bottom_y,
+              burned（焼いた文字の並び）, burned_sha, png_md5, dropped_facts}
+
+    2026-12-06: 描いた後にSVGを**読み戻して**仕様と照合する（`verify_svg`）。
+        文字のエスケープミスや組み立て退行はここで落ちる。
+        `burned` を台帳に残せば、「今のSVGに何が焼かれているか」をフォント無しでも
+        照合できる（GeminiのOCRに頼らない監査の土台）。
     """
     assert_no_dates(spec)
     get = get or _fonts()
@@ -359,8 +465,17 @@ def render(spec: dict, out_path: str, svg_path: str | None = None,
         os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
     with open(svg_path, "w", encoding="utf-8") as fh:
         fh.write(svg)
+    verify_svg(svg_path, lay["lines"])
     _rasterize(svg_path, out_path)
     _verify_png(out_path)
+    with open(out_path, "rb") as fh:
+        png_md5 = hashlib.md5(fh.read()).hexdigest()
+    return {"image": out_path, "svg": svg_path, "bytes": os.path.getsize(out_path),
+            "title_size": lay["title_size"], "fact_size": lay["fact_size"],
+            "bottom_y": lay["bottom_y"], "burned": lay["lines"],
+            "burned_sha": hashlib.sha256("\n".join(lay["lines"]).encode("utf-8"))
+            .hexdigest()[:12],
+            "png_md5": png_md5, "dropped_facts": lay.get("dropped_facts") or []}
     return {"image": out_path, "svg": svg_path, "bytes": os.path.getsize(out_path),
             "title_size": lay["title_size"], "fact_size": lay["fact_size"],
             "bottom_y": lay["bottom_y"]}
@@ -454,9 +569,13 @@ def date_like_phrases(spec: dict) -> list:
         「2025年1月〜2026年11月。発表日・料金・出典を1行ずつ」「GLM-5.4（2026-11-23）…」
         を焼き、okamo から「OG画像に日付を入れないルールだったはず」と指摘された。
         描画側で as_of を消すだけでは足りない。**文面そのもの**を見る。
+
+    2026-12-06: `kicker` を見ていなかった。`/speech-api-pricing/` の kicker に
+        「2026年11月版」「Nov 2026」が焼かれたまま公開された（描画は通っていた）。
     """
     out = []
-    for t in [spec.get("title") or ""] + list(spec.get("facts") or []):
+    texts = [spec.get("kicker") or "", spec.get("title") or ""] + list(spec.get("facts") or [])
+    for t in texts:
         if DATE_LIKE_RE.search(str(t)):
             out.append(str(t))
     return out
@@ -496,11 +615,19 @@ def render_page(specs_path: str, page: str, out_dir: str, today: str | None = No
     meta = {}
     if not dry:
         meta = render(spec, out, svg_path=svg_out)
+        spec["burned"] = meta["burned"]
+        spec["burned_sha"] = meta["burned_sha"]
+        spec["png_md5"] = meta["png_md5"]
+        if meta.get("dropped_facts"):
+            spec["dropped_facts"] = meta["dropped_facts"]
+        else:
+            spec.pop("dropped_facts", None)
         save_specs(specs_path, data)
     return {"page": page, "image": out, "svg": svg_out, "generated": today,
             "digest": spec["digest"],
             "bytes": os.path.getsize(out) if not dry and os.path.exists(out) else 0,
-            "title_size": meta.get("title_size"), "fact_size": meta.get("fact_size")}
+            "title_size": meta.get("title_size"), "fact_size": meta.get("fact_size"),
+            "dropped": meta.get("dropped_facts") or []}
 
 
 def main(argv: list[str]) -> int:
@@ -514,12 +641,21 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--wire", default=None, metavar="SITE_DIR",
                     help="HTMLのog:image等を ?v=<生成日> に合わせる（描き直した後に実行）")
+    ap.add_argument("--backfill", default=None, metavar="SITE_DIR",
+                    help="既存カードの burned/png_md5 をSVG・PNGの実物から台帳へ埋める")
     ap.add_argument("pages", nargs="*")
     args = ap.parse_args(argv)
 
     if args.wire:
         for line in wire_site(args.wire, args.specs, only=args.pages or None):
             print("wire: " + line)
+        return 0
+
+    if args.backfill:
+        svg_dir = args.svg_dir or os.path.join(
+            os.path.dirname(os.path.abspath(args.specs)), "og_svg")
+        for line in backfill(args.specs, args.backfill, svg_dir, dry=args.dry):
+            print(line)
         return 0
 
     data = load_specs(args.specs)
