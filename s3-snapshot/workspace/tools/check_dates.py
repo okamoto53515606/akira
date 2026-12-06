@@ -74,6 +74,41 @@ def _jsonld_date(html: str) -> Optional[str]:
     return m.group(1) if m else None
 
 
+# 見出し・タイトルの「2026年11月版」「November 2026」のような**年月ラベル**が、
+# そのページの dateModified より古くないか（2026-12-06 追加）。
+#   12-06、/china-ai/ は 11-24 のままの dateModified を直したが、H1 の
+#   「【2026年11月版】」と <title> の「2026年11月版」が残った。R9 は page_audit に
+#   あったが、監査対象に選ばれたページしか見ない。ここは毎日・全ページで見る。
+_RE_LABEL_JP = re.compile(r"(20\d{2})\s*年\s*(\d{1,2})\s*月")
+_RE_LABEL_EN = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(20\d{2})\b")
+
+
+def label_marks(html: str) -> list:
+    """<title> と <h1> に入った年月ラベルを (y, m, 表示) で返す。"""
+    texts = []
+    m = re.search(r"<title[^>]*>(.*?)</title>", html, re.S)
+    if m:
+        texts.append(("title", m.group(1)))
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    if m:
+        texts.append(("h1", m.group(1)))
+    out = []
+    for where, t in texts:
+        t = re.sub(r"<[^>]+>", "", t)
+        for mm in _RE_LABEL_JP.finditer(t):
+            tail = t[mm.end():mm.end() + 6]
+            if tail[:1] in "〜～~–—-" or tail.startswith(("から", "より", "以降")):
+                continue          # 「2025年1月〜2026年12月」のような範囲は対象外
+            out.append((int(mm.group(1)), int(mm.group(2)), "%s「%s」" % (where, mm.group(0))))
+        for mm in _RE_LABEL_EN.finditer(t):
+            mon = _MONTHS.get(mm.group(1)[:3].lower())
+            tail = t[mm.end():mm.end() + 8]
+            if not mon or tail[:2].strip() in ("–", "-", "—") or tail.lstrip().lower().startswith(("to ", "through")):
+                continue
+            out.append((int(mm.group(2)), mon, "%s「%s」" % (where, mm.group(0))))
+    return out
+
+
 def _visible_date(html: str) -> Optional[str]:
     m = re.search(r'<time[^>]+datetime="(\d{4}-\d{2}-\d{2})"', html)
     return m.group(1) if m else None
@@ -146,6 +181,12 @@ def report(site_dir: str) -> str:
                     % (lastmod, jd or "-", vd or "-")
                 )
             declared = jd or vd
+            # 見出し・タイトルの年月ラベルが古くないか（2026-12-06 追加）
+            if jd and jd != "MISSING":
+                html_now = _read(fp) or ""
+                for y, mo, shown in label_marks(html_now):
+                    if (y, mo) < (int(jd[:4]), int(jd[5:7])):
+                        problems.append("古い年月ラベル %s（dateModified=%s）" % (shown, jd))
         for key, iso in descs:
             desc_seen += 1
             if not declared:
