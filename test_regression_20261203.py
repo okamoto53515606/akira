@@ -117,10 +117,29 @@ def make_facts(tmp: Path, models: dict) -> dict:
             "features": {k: {"blocks": [], "covers": v} for k, v in COVERS.items()}}
 
 
+def gate_source() -> Path:
+    """判定スクリプトの現物。実ランの /tmp/ws が無ければリポジトリの控えを使う。
+
+    2026-12-06 修正: ROOT は `os.path.dirname` の文字列なので、素の `/` は
+    `str / str` で TypeError になり、テスト自体が落ちていた。また ⑥ は
+    `/tmp/ws`（前回ランのワークスペース）を直接コピーしていて、片付け済みの環境では
+    FileNotFoundError になっていた。どちらも「テストが落ちる＝コードが壊れている」と
+    誤読させるので、控え（s3-snapshot）へフォールバックさせる。
+    控えは S3 の現物と md5 一致を確認済み（2026-12-06）。
+    """
+    return ws_tool("check_facts_consistency.py")
+
+
+def ws_tool(name: str) -> Path:
+    """ワークスペース側ツールの実物。無ければリポジトリの控え。"""
+    live = Path("/tmp/ws/tools") / name
+    if live.exists():
+        return live
+    return Path(ROOT) / "s3-snapshot" / "workspace" / "tools" / name
+
+
 def load_gate():
-    path = Path("/tmp/ws/tools/check_facts_consistency.py")
-    if not path.exists():  # 生成物に依存しないよう、リポジトリ側の控えも許す
-        path = ROOT / "s3-snapshot" / "workspace" / "tools" / "check_facts_consistency.py"
+    path = gate_source()
     spec = importlib.util.spec_from_file_location("cfc_1203", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -250,8 +269,7 @@ def test_mission_has_topic_block():
         ws = tmp / "ws"
         (ws / "data").mkdir(parents=True)
         (ws / "tools").mkdir()
-        shutil.copy("/tmp/ws/tools/check_facts_consistency.py",
-                    ws / "tools" / "check_facts_consistency.py")
+        shutil.copy(gate_source(), ws / "tools" / "check_facts_consistency.py")
         (ws / "data" / "facts.json").write_text(
             json.dumps(make_facts(tmp, {"gemini-4-live": MODELS["gemini-4-live"]}),
                        ensure_ascii=False), encoding="utf-8")
@@ -317,7 +335,7 @@ def test_og_card_has_no_date():
 
     # ワークスペース側（実際に描く道具）と同じ判定であること
     spec = importlib.util.spec_from_file_location(
-        "mog_1203", "/tmp/ws/tools/make_og_cards.py")
+        "mog_1203", ws_tool("make_og_cards.py"))
     mog = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mog)
     for probe in (bad, ok, {"facts": natural}):
