@@ -47,6 +47,9 @@ MODEL_PRICING_USD: dict[str, tuple[float, float]] = {
     # 2026-09-05確認の現行料金。新しいモデルIDを料金テーブルに追加。
     "gemini-3.5-flash-lite": (0.3, 2.5),
     "gemini-3.8-flash": (0.75, 3.75), # 導入価格。2027-01-01以降は2倍
+    # Qwen Cloud（2026-12-06 追加）。gemini-3.8-flash の約1/10。
+    # 未登録だと DEFAULT_PRICING_USD (10/50) で計上され、実費の数十倍で記録される
+    "qwen4-35b-a3b": (0.06, 0.36),
     # 画像生成（Nano Banana 2.1）。数値はテキスト/画像トークンの単価で、画像出力は別建て
     # （画像出力 $30/1M画像トークン = 1K画像 1,120tok で $0.0336・2K $0.0504）。
     # 1枚あたりの計上は IMAGE_PRICE_USD 側で行う。
@@ -68,6 +71,28 @@ AKIRA_MODEL_ID = os.getenv("AKIRA_MODEL_ID", "claude-fable-5-2")
 CLAUDE_MODEL_ID = os.getenv("CLAUDE_MODEL_ID", "claude-sonnet-5-5")
 OPENAI_MODEL_ID = os.getenv("OPEN_AI_MODEL_ID", "gpt-6.1-terra")
 GEMINI_MODEL_ID = os.getenv("GEMINI_MODEL_ID", "gemini-3.8-flash")
+
+# --- Qwen Cloud（Gemini子育てママのテキスト/視認だけを置き換える）---
+# 画像生成は google-genai + GEMINI_API_KEY（IMAGE_MODEL_ID / BANNER_MODEL）のままで、
+# ここを切り替えても画像生成には影響しない。
+# false にすれば Gemini（GEMINI_MODEL_ID）へ戻る＝ロールバックは env 1つ。
+GEMINI_USE_QWEN = os.getenv("GEMINI_USE_QWEN", "true").lower() == "true"
+# ※import 時点の値。Secrets Manager の展開は import より後なので、
+#   実際のキーは main._create_qwen_model() が os.getenv で都度読む。
+QWEN_CLOUD_API_KEY = os.getenv("QWEN_CLOUD_API_KEY", "")
+# APIキーはリージョンに紐づく（キーと Base URL のリージョンが違うと 401）。
+# 無料枠が付くのは Singapore のみ。
+QWEN_BASE_URL = os.getenv(
+    "QWEN_BASE_URL",
+    "https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1",
+)
+QWEN_MODEL_ID = os.getenv("QWEN_MODEL_ID", "qwen4-35b-a3b")
+# thinking は**既定で有効**。有効なままだと推論トークン分だけ遅く高くつき、
+# 出力上限に達すると content が空になる（実測: 「1+1」で出力245トークン）。
+QWEN_ENABLE_THINKING = os.getenv("QWEN_ENABLE_THINKING", "false").lower() == "true"
+# 1回の応答の出力上限。ツール引数のJSONが途中で切れない程度に余裕を持たせる。
+QWEN_MAX_TOKENS = int(os.getenv("QWEN_MAX_TOKENS", "8192"))
+
 # 画像生成モデル。2026-10 に Nano Banana 2（gemini-3.1-flash-image）から
 # Nano Banana 2.1（gemini-nano-banana-2.1）へ移行。
 # ※Fargateではタスク定義の BANNER_MODEL が優先されるため、切り替えには

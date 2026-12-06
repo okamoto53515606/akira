@@ -45,10 +45,15 @@ from settings import (
     ENABLE_BIGQUERY_MCP,
     ENABLE_GA4_MCP,
     GEMINI_MODEL_ID,
+    GEMINI_USE_QWEN,
     GOOGLE_BIGQUERY_PROJECT,
     JST,
     LLM_SITE_URL,
     OPENAI_MODEL_ID,
+    QWEN_BASE_URL,
+    QWEN_ENABLE_THINKING,
+    QWEN_MAX_TOKENS,
+    QWEN_MODEL_ID,
     REPORTS_SITE_URL,
     WORKSPACE_LOCAL_DIR,
     load_secrets_into_env,
@@ -466,6 +471,84 @@ def _record_delegation_usage(agent, model_id: str, name: str, result=None) -> fl
 # =====================================================================
 # モデル / エージェント生成
 # =====================================================================
+# Gemini子育てママに実際に載ったモデルID（Qwen / Gemini）。予算計上のキーになる。
+_created_gemini_agent_model_id: str | None = None
+
+
+def _create_qwen_model():
+    """Gemini子育てママの頭脳を Qwen Cloud（OpenAI互換）で作る。
+
+    実測（2026-12-06 / qwen4-35b-a3b）:
+      - ツール呼び出し→最終応答まで 2.0 秒／input 475, output 33
+      - `extra_body={"enable_thinking": False}` が効く（付けないと推論トークンを
+        出力として食う。"1+1" で出力245トークン）
+      - 画像入力（image_url）も通る（image_reader / スクショの視認に使える）
+
+    **画像生成はここではなく tools.generate_and_publish_image（google-genai +
+    GEMINI_API_KEY / BANNER_MODEL）**。この関数を切り替えても画像生成は変わらない。
+    """
+    from strands.models.openai import OpenAIModel
+
+    key = os.getenv("QWEN_CLOUD_API_KEY", "")
+    if not key:
+        raise RuntimeError(
+            "QWEN_CLOUD_API_KEY が未設定です（Secrets Manager に入れるか、"
+            "GEMINI_USE_QWEN=false で Gemini に戻してください）"
+        )
+    logger.info("🍼 Gemini子育てママ → Qwen Cloud (%s) に切替。画像生成は Gemini のまま", QWEN_MODEL_ID)
+    return OpenAIModel(
+        client_args={"api_key": key, "base_url": QWEN_BASE_URL},
+        model_id=QWEN_MODEL_ID,
+        params={
+            "max_tokens": QWEN_MAX_TOKENS,
+            # strands の OpenAIModel は params を chat.completions.create にそのまま渡す。
+            # extra_body はリクエストボディのトップレベルにマージされる（OpenAI SDK 仕様）。
+            "extra_body": {"enable_thinking": QWEN_ENABLE_THINKING},
+        },
+    )
+
+
+def _gemini_agent_model_id() -> str:
+    """Gemini子育てママが実際に使っているモデルIDを返す（予算計上のキー）。
+
+    `_run(..., model_id, ...)` の model_id はそのまま akira-usage に記録され、
+    単価表の引き当てに使われる。切替時に GEMINI_MODEL_ID を渡すと
+    Gemini の単価（0.75/3.75）で計上され、Qwen の実費と乖離する。
+
+    実際に構築したモデル（`_created_gemini_agent_model_id`）を優先する。Qwen の
+    初期化に失敗して Gemini へフォールバックした場合も、記録が実態と合う。
+    """
+    if _created_gemini_agent_model_id:
+        return _created_gemini_agent_model_id
+    return QWEN_MODEL_ID if GEMINI_USE_QWEN else GEMINI_MODEL_ID
+
+
+def _create_gemini_or_qwen_model():
+    """Gemini子育てママのモデルを作る。既定は Qwen、失敗したら Gemini で続行する。
+
+    キー未設定などの設定ミスで**日次ラン全体を落とさない**（＝日報も出なくなる）
+    ことを優先する。落ちたことは ERROR ログと日報の材料として残る。
+    """
+    global _created_gemini_agent_model_id
+    if GEMINI_USE_QWEN:
+        try:
+            model = _create_qwen_model()
+            _created_gemini_agent_model_id = QWEN_MODEL_ID
+            return model
+        except Exception as e:  # noqa: BLE001
+            logger.error(
+                "Qwen に切り替えられませんでした（%s: %s）。Gemini (%s) で続行します",
+                type(e).__name__, str(e)[:200], GEMINI_MODEL_ID,
+            )
+    from strands.models.gemini import GeminiModel
+
+    _created_gemini_agent_model_id = GEMINI_MODEL_ID
+    return GeminiModel(
+        client_args={"api_key": os.getenv("GEMINI_API_KEY")},
+        model_id=GEMINI_MODEL_ID,
+    )
+
+
 def _create_models():
     import httpx
     from strands.models.anthropic import AnthropicModel
@@ -505,10 +588,7 @@ def _create_models():
                 "reasoning": {"effort": "low"},
             },
         ),
-        "gemini": GeminiModel(
-            client_args={"api_key": os.getenv("GEMINI_API_KEY")},
-            model_id=GEMINI_MODEL_ID,
-        ),
+        "gemini": _create_gemini_or_qwen_model(),
     }
 
 
@@ -1145,7 +1225,11 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
 
     @tool
     def ask_gemini_mother(request: str) -> str:
-        """Gemini子育てママに依頼する（画像生成・初心者目線のわかりやすさチェック）。
+        """Gemini子育てママに依頼する（初心者目線のわかりやすさチェック・画像の視認）。
+
+        頭脳は 2026-12-06 から Qwen Cloud（qwen4-35b-a3b）。画像の**生成**は
+        generate_and_publish_image（Gemini / Nano Banana）の担当で、ここは
+        テキストのレビューと、できあがった画像の視認が仕事。
 
         Args:
             request: 依頼内容。画像なら目的と公開先パス、チェックなら対象ページ。
@@ -1153,7 +1237,7 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
                      （並列の大量file_readや複数画像は入力トークンが爆発する。
                      2026-09-05実績: 1回のUXレビューで約1,245円消費）
         """
-        return _run(_new_gemini_agent, GEMINI_MODEL_ID, "Gemini子育てママ", request)
+        return _run(_new_gemini_agent, _gemini_agent_model_id(), "Gemini子育てママ", request)
 
     # Claudeエンジニアの追加ツール（オプショナル）
     # 2026-11-14: ドライランは「Akiraへの一文」だけで、エンジニアは普通に公開できた。
@@ -2552,6 +2636,27 @@ def run_wi_test() -> None:
     logger.info("=== Workload Identity 疎通テスト終了 ===")
 
 
+def run_llm_test() -> None:
+    """委任先モデルの疎通だけを検証する（短い応答1回。公開も予算ゲートも通さない）。
+
+    Secrets Manager から QWEN_CLOUD_API_KEY が展開できるか（＝本番にキーを足した
+    効果が出ているか）と、Gemini子育てママに実際に載ったモデルが応答するかを、
+    Fargate 上で確かめるためのもの。ツールは渡さない（MCP を起動しない）。
+    """
+    load_secrets_into_env()
+    logger.info("=== LLM 疎通テスト開始（Gemini子育てママ）===")
+    from strands import Agent
+
+    model = _create_gemini_or_qwen_model()
+    logger.info("実効モデル: %s", _gemini_agent_model_id())
+    agent = Agent(model=model, tools=[], system_prompt="日本語で短く答える。")
+    result = agent("「OK」とだけ返してください。")
+    usage = getattr(getattr(agent, "event_loop_metrics", None), "accumulated_usage", {})
+    logger.info("応答: %s", str(result).strip()[:200])
+    logger.info("usage: %s", usage)
+    logger.info("=== LLM 疎通テスト終了 ===")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Akira — LLM Data Hub 運営エージェント")
     parser.add_argument("--dry-run", action="store_true", help="公開せず計画のみ")
@@ -2560,6 +2665,9 @@ def main():
                              "site_upload/publish_file_to_site を無効化し、日報も出さない")
     parser.add_argument("--test-wi", action="store_true",
                          help="GCP Workload Identityの疎通テストのみ実行（LLM呼び出し・予算ゲートなし）")
+    parser.add_argument("--test-llm", action="store_true",
+                         help="Gemini子育てママの頭脳（Qwen/Gemini）の疎通テストのみ実行"
+                              "（短い応答1回・公開なし）")
     args = parser.parse_args()
     # 秘匿情報の最後の網（2026-11-28）。エンジニアが `env` を叩いて
     # OPENAI_API_KEY の実値をツール結果に載せ、それが CloudWatch に流れた。
@@ -2572,6 +2680,9 @@ def main():
         logger.exception("出力の伏字を設定できませんでした（続行します）")
     if args.test_wi:
         run_wi_test()
+        return
+    if args.test_llm:
+        run_llm_test()
         return
     run_daily(dry_run=args.dry_run, no_publish=args.no_publish)
 

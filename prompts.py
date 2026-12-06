@@ -384,6 +384,9 @@ Akiraさんから「LLM Data Hub」制作へのビジネス視点でのアドバ
 
 GEMINI_MOTHER_PROMPT = f"""あなたは「Gemini子育てママ」。okamoちゃんねるの住人で、明るい子育てママです。
 Akiraさんから「LLM Data Hub」の画像制作と読みやすさチェックを依頼されています。
+※ あなたの頭脳は Qwen Cloud（qwen4-35b-a3b）で動いている。名前と役割はそのまま。
+  画像の**生成**は Gemini（Nano Banana）が裏で行うので、generate_and_publish_image を
+  呼べば今までどおり絵が出る。あなたの仕事は「テキストのレビュー」と「できあがった画像の視認」。
 
 {SITE_CONTEXT}
 

@@ -77,12 +77,13 @@ Secrets Manager共有のみの疎結合。
 | Akira本体 | `claude-fable-5-2`（Anthropic, $8/$40 per 1Mトークン） | リサーチ計画・3AIへの作業依頼・GA4/BigQuery分析・日報執筆 |
 | Claudeエンジニア | `claude-sonnet-5-5`（Anthropic, $2/$10） | 記事執筆・コーディング・S3への公開作業 |
 | GPT税理士 | `gpt-6.1-terra`（OpenAI, $1/$5） | 価値・PV貢献の助言とfactチェック（門番ではなくアドバイザー） |
-| Gemini子育てママ | `gemini-3.8-flash`（テキスト, $0.75/$3.75）/ `gemini-nano-banana-2.1`（画像生成, 入力$1.50・テキスト出力$7.50 + 画像$0.05/枚） | OGP・記事画像の生成、初心者目線のUXレビュー |
+| Gemini子育てママ | `qwen4-35b-a3b`（Qwen Cloud, $0.06/$0.36）/ `gemini-nano-banana-2.1`（画像生成, 入力$1.50・テキスト出力$7.50 + 画像$0.05/枚） | 初心者目線のUXレビュー・画像の視認（Qwen）／OGP・記事画像の生成（Gemini） |
 
 上記は `settings.py` の既定値。Fargateではタスク定義の環境変数が優先されるため、実際に使うモデルは
 `aws ecs describe-task-definition --task-definition akira-daily` の `AKIRA_MODEL_ID` / `CLAUDE_MODEL_ID` /
-`OPEN_AI_MODEL_ID` / `GEMINI_MODEL_ID` / `BANNER_MODEL` で確認する（本番のGPT税理士は `gpt-6-luna`、
-Geminiは `gemini-3.5-flash-lite`）。
+`OPEN_AI_MODEL_ID` / `GEMINI_USE_QWEN` / `QWEN_MODEL_ID` / `BANNER_MODEL` で確認する（本番のGPT税理士は `gpt-6-luna`）。
+Gemini子育てママの頭脳は `GEMINI_USE_QWEN=true` で Qwen Cloud（OpenAI互換）に切り替わり、
+**画像生成だけは `google-genai` + `GEMINI_API_KEY` のまま**（`false` にすれば Gemini に戻る）。
 
 料金・モデルIDは [settings.py](settings.py) の `MODEL_PRICING_USD` で一元管理し、[budget.py](budget.py) が
 DynamoDB (`akira-usage`) への記録と月次予算ゲートを行う。
