@@ -7,7 +7,7 @@ requires-python = ">=3.10"
 dependencies = [
     "boto3>=1.43.29",
     "google-genai>=1.75.0",
-    "mcp>=1.27.2",
+    "mcp>=1.30.0",
     "python-dotenv>=1.2.2",
     "strands-agents-tools>=0.8.2",
     "strands-agents[anthropic,gemini,openai,litellm]>=1.43.0",
