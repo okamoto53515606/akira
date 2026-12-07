@@ -3,10 +3,12 @@ name = "akira"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-# 2026-12-08: >=3.10 から >=3.11 へ。Pillow 13.0.0（critical 4件の修正版）が
-# Python 3.11 以上しか提供していないため。本番イメージは元から python:3.12-slim で、
-# 3.10 で動かしていたのは開発機の .venv だけだった（宣言と実態を合わせた）。
-requires-python = ">=3.11"
+# 2026-12-08: >=3.10 から >=3.11.5 へ。
+#   - Pillow 13.0.0（critical 4件の修正版）が Python 3.11 以上のみ
+#   - soupsieve 2.10（high ReDoS 2件）は `python_full_version < '3.11.5'` 用に
+#     lock に入っている。実行環境は 3.12 なので使われていないが、Dependabot は
+#     lock 全体を見て警抣する。下限を実態（3.12）に合わせて、死んだ枝を消す。
+requires-python = ">=3.11.5"
 dependencies = [
     "boto3>=1.43.29",
     "google-genai>=1.75.0",
@@ -20,9 +22,13 @@ dependencies = [
     "strands-agents-tools>=0.8.2,<0.9",
     # 上と同じ理由でメジャー/マイナーを固定（1.43 で動作確認済み）。
     # 上げる時は vended_tools への移行とセットで。
-    "strands-agents[anthropic,gemini,openai,litellm]>=1.43.0,<1.44",
-    "fastapi", # LiteLLM DeepSeekプロバイダが内部的に要求（節約モード用）
-    "orjson", # LiteLLM DeepSeekプロバイダが内部的に要求（節約モード用）
+    # 2026-12-08: `litellm` extra を外した。main.py の `_create_deepseek_model()` に
+    #   「LiteLLM+Chat Completions は reasoning_content がマルチターンで欠落するため
+    #   使わない」と書いてある通り、**実際には一度も使っていない**（DeepSeek は
+    #   Anthropic互換、Qwen は OpenAI互換、Gemini は GeminiModel）。
+    #   extra を外すと litellm の CVE 17件（critical 3 を含む）が消える。
+    #   使う判断をしたら extra を戻すこと。
+    "strands-agents[anthropic,gemini,openai]>=1.43.0,<1.44",
     "cairosvg>=2.9.1",
 ]
 
