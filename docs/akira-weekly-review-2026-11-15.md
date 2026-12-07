@@ -702,3 +702,52 @@ OGカードの日付の指摘（§14.4）。
   到達しうるのは **certifi**（CAバンドル）だけだったので、PR #5 をマージし、
   **同じ日にイメージを再ビルド**して `certifi 2026.10.18` を実測した。
   残りは「到達しないこと」を根拠に、上げるときは回帰テストと一緒に行う。
+
+### 15.9 同日のうちにアラート 0 件まで持っていった（okamo依頼）
+
+12-08 の終業時点で **Dependabot のアラート 0 件 / オープンPR 0 本**。
+
+| 何をしたか | 消えたアラート |
+|---|---|
+| **LiteLLM を依存ごと削除** | **17**（critical 3・high 5・medium 5・low 1） |
+| pillow 12.3 → **13.0.0**（+ override） | 36（critical 4・high 20・medium 12） |
+| aiohttp / cryptography / pyjwt / pyasn1 / urllib3 / soupsieve / certifi / idna / multidict / yarl / propcache | 約20 |
+| filelock 4.3.3 | 36（low/medium の Windows 共有ロック競合） |
+| opentelemetry 一式 / anyio / pydantic-settings | 4 |
+| mcp 1.27 → 1.30 / boto3 1.44 / dotenv / strands-agents-tools 0.8.12 | PR #16 と #20 |
+| strands-agents 1.43 → **1.48.0** | 2（`FileSessionManager` の high/moderate） |
+
+- **LiteLLM は本当に使っていなかった**。自コードに import は 0件、唯一の言及は
+  `main.py` の「LiteLLM+Chat Completions は reasoning_content がマルチターンで
+  欠落するため使わない」＝**検討して採らなかった記録**。使っているのは strands の
+  Anthropic / OpenAI / OpenAIResponses / Gemini の4アダプタだけ。
+  `fastapi` と `orjson` も「LiteLLM の DeepSeek プロバイダ用」という理由で
+  入っていたもので、DeepSeek を Anthropic互換へ移した時点で不要になっていた。
+  **パッケージを消せば、strands の `litellm<=1.83.13` という頭打ちにも縛られない。**
+- **Pillow 13 は `[tool.uv] override-dependencies` で強制**した。strands-agents-tools
+  0.8.12 が `pillow<13.0.0` を要求するが、critical 4件は 13.0.0 でしか直らない。
+  外部URLの画像が `fetch_image_from_url` → `image_reader` → Pillow に届く経路がある
+  ため、制約を理由に残さない。Image API は12系から互換（非推奨の削除のみ）。
+  `image_reader` で PNG を読めること、`og_card.render` が 1200×630 を描けることを実測。
+- **strands-agents 1.48 は上げて正解だった**が、`strands-agents-tools` は
+  **0.8.12 で止めてある**。0.9.0 で `shell` / `editor` / `file_read` / `file_write` /
+  `image_reader` が削除され（移行先 `strands.vended_tools` は strands 1.69 以降）、
+  この5本は日次ランの実行部隊が使っている。**上げると `from strands_tools import
+  file_read` が ImportError になってエンジニア委任が起動しない**（実際に再現した）。
+  `pyproject.toml` の `>=0.8.12,<0.9` がその防波堤。
+- `requires-python` を `>=3.10` → `>=3.11.5`。Pillow 13 が 3.11 以上のみであること、
+  と soupsieve 2.10（high 2件）が `python_full_version < '3.11.5'` 用に lock へ
+  残る（実行環境は 3.12 なので死んだ枝）ことの両方を消すため。`.python-version` も 3.12。
+- **Dependabot の PR 9本は全部クローズ**（内容は #16／#17／#19／#20 で取り込み済み、
+  または方針として見送り）。理由をそれぞれコメントに残した。閉じたPRを放置すると
+  「レビュー待ちが9本」に見えて、次に来た本物の1本が埋もれる。
+
+**運用の型**（今回わかったこと）:
+1. `uv.lock` はイメージの `uv sync --frozen` が読む。**PRをマージしただけでは本番に
+   入らず、次のビルドで初めて効く**＝遅れて壊れる型。マージしたら同じ日にイメージを
+   作り直して、中のバージョンを実測する。
+2. セキュリティ更新は「到達するか」で分ける。到達しないものは**根拠を書いて**残す。
+   到達するものは制約を override してでも上げる（Pillow がこれ）。
+3. **使っていない依存は、上げるより消す**。LiteLLM の17件は 1コミットで消えた。
+4. 検証は3層: 回帰テスト16本 → 実LLM呼び出し（`--test-llm` /
+   `test_deepseek_akira.py` の tool ループ）→ イメージ内 import 検品。

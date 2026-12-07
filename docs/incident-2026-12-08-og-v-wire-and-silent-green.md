@@ -157,3 +157,42 @@ R5 の旧実装: gen = spec["as_of"] or spec["generated"]   ← as_of が無い�
   到達しうるのは **certifi**（CAバンドル）だけだったので PR #5 をマージし、
   **同じ日にイメージを再ビルド**して `certifi 2026.10.18` を実測した
   （`sha256:c7c901bd…`）。残りは「到達しない」を根拠に、上げるときは回帰テストと一緒に。
+
+### 8.1 同日のうちに 0 件まで（okamo依頼）
+
+12-08 終業時点で **Dependabot アラート 0 件 / オープンPR 0 本**。
+
+| 手 | 消えたアラート |
+|---|---|
+| **LiteLLM を依存ごと削除**（未使用） | **17**（critical 3） |
+| pillow 12.3 → 13.0.0（`override-dependencies` で制約を外す） | 36（critical 4） |
+| aiohttp・cryptography・pyjwt・pyasn1・urllib3・soupsieve・certifi・idna・multidict・yarl | 約20 |
+| filelock 4.3.3 | 36 |
+| mcp 1.30 / boto3 1.44 / dotenv / strands-agents-tools 0.8.12 / opentelemetry / anyio / pydantic-settings | 8 |
+| strands-agents 1.43 → 1.48.0 | 2 |
+
+判断の分かれ目は3つ。
+
+1. **到達するか**。litellm の17件はすべて Proxy／APIサーバー機能の穴で、ここは
+   Proxy を立てていない＝到達しない。ただし「到達しないから残す」ではなく、
+   **使っていないのでパッケージを消した**。`fastapi` / `orjson` も同じ理由で消えた
+   （DeepSeek を Anthropic互換へ移した時点で不要になっていた）。
+2. **制約が邪魔をするとき**。Pillow の critical 4件は 13.0.0 でしか直らないが、
+   strands-agents-tools が `pillow<13.0.0` を要求する。外部URLの画像が
+   `fetch_image_from_url` → `image_reader` → Pillow に届く以上、制約を理由に
+   残す判断はしない。`[tool.uv] override-dependencies` で外し、
+   `image_reader` と `og_card.render` を個別に実測した。
+3. **どこで止めるか**。`strands-agents-tools` は **0.8.12 で止めた**。0.9.0 で
+   `shell` / `editor` / `file_read` / `file_write` / `image_reader` が削除され、
+   移行先の `strands.vended_tools` は strands 1.69 以降にしか無い。日次ランの
+   実行部隊がこの5本を使うので、**上げるとエンジニア委任が起動しない**（再現済み）。
+   strands-agents 本体は 1.48 に上げても tools 0.8.12 と共存できたので、そちらだけ
+   上げて `FileSessionManager` の2件を解消した（当ハーネスは `session_manager` を
+   一度も渡していないため、元から到達しない2件ではある）。
+
+PR 9本は内容を取り込み済み／方針として見送りのうえで全部クローズし、理由を
+それぞれに残した。**閉じたPRを放置すると「レビュー待ち9本」に見えて、次に来た
+本物の1本が埋もれる。**
+
+デプロイ: ECR `:latest` `sha256:c02127d4…`（py 3.12.16 / strands 1.48.0 /
+strands-agents-tools 0.8.12 / pillow 13.0.0 / boto3 1.44.20 / mcp 1.30.0）。
