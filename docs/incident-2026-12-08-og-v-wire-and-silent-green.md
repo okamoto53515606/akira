@@ -150,3 +150,10 @@ R5 の旧実装: gen = spec["as_of"] or spec["generated"]   ← as_of が無い�
   `strands-agents` / `litellm` / `mcp` は基幹なので、回帰テストとイメージ内検品を通してから。
   ノイズ対策として `.github/dependabot.yml` を追加（週1・パッチ/マイナーは1本に集約・
   同時3本まで・基幹4つはメジャー/マイナーの自動PRを出さない）。
+- **critical 11件の内訳**（12-08 実測）: Pillow 5（Ghostscript 経由の RCE・ヒープ破壊）／
+  litellm 3（Proxy の認証バイパス・SQLi・SSTI）／PyJWT 1／certifi 1／anyio 1。
+  litellm の3件は **Proxy機能の穴**で、ここはライブラリとしてプロバイダ接続に使うだけ
+  （Proxy を立てていない）＝到達しない。Pillow も Ghostscript を呼ばない。
+  到達しうるのは **certifi**（CAバンドル）だけだったので PR #5 をマージし、
+  **同じ日にイメージを再ビルド**して `certifi 2026.10.18` を実測した
+  （`sha256:c7c901bd…`）。残りは「到達しない」を根拠に、上げるときは回帰テストと一緒に。
