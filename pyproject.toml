@@ -20,15 +20,21 @@ dependencies = [
     # 使っているので、移行が済むまで 0.8.x に留める。上げると `from strands_tools
     # import file_read` が ImportError になり、エンジニア委任が起動しない。
     "strands-agents-tools>=0.8.2,<0.9",
-    # 上と同じ理由でメジャー/マイナーを固定（1.43 で動作確認済み）。
-    # 上げる時は vended_tools への移行とセットで。
+    # 上と同じ理由で 0.8.x に留めている（1.43 以降で動作確認済み）。
+    # 2026-12-08(2): strands-agents は **1.48.0 以上**に上げた。FileSessionManager の
+    #   2件（high: 既定セッション保存のシンボリックリンク経由の権限昇格 /
+    #   moderate: world-readable）が 1.48.0 で直るため。tools 側は 0.8.2 のままでも
+    #   動く（下の tools の上限はそのまま）。
+    #   なお当ハーネスは `session_manager` を一度も渡していない（FileSessionManager を
+    #   使っていない）ので、この2件は元から到達しない。それでも上げるのは、上げても
+    #   壊れないことを確認できたから（全16本＋実呼び出しで検証）。
     # 2026-12-08: `litellm` extra を外した。main.py の `_create_deepseek_model()` に
     #   「LiteLLM+Chat Completions は reasoning_content がマルチターンで欠落するため
     #   使わない」と書いてある通り、**実際には一度も使っていない**（DeepSeek は
     #   Anthropic互換、Qwen は OpenAI互換、Gemini は GeminiModel）。
     #   extra を外すと litellm の CVE 17件（critical 3 を含む）が消える。
     #   使う判断をしたら extra を戻すこと。
-    "strands-agents[anthropic,gemini,openai]>=1.43.0,<1.44",
+    "strands-agents[anthropic,gemini,openai]>=1.48.0,<1.49",
     "cairosvg>=2.9.1",
 ]
 
