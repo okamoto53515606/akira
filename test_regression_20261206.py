@@ -168,7 +168,8 @@ def test_audit_reads_svg_not_spec():
         og_card.render(spec, os.path.join(site, "assets", "og", "x.png"),
                        svg_path=os.path.join(svg_dir, "x.svg"))
         open(os.path.join(site, "x", "index.html"), "w", encoding="utf-8").write(
-            '<meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/x.png?v=20261206">')
+            '<meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/x.png?v=20261206">'
+            '<meta property="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/x.png?v=20261206">')
         specs = os.path.join(d, "og_specs.json")
         spec_ok = dict(spec, digest=og_card.facts_digest(spec))
         json.dump({"pages": {"x/index.html": spec_ok}}, open(specs, "w"), ensure_ascii=False)

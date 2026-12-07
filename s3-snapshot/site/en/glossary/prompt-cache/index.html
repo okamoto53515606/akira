@@ -23,7 +23,7 @@
   <meta property="og:description" content="With DeepSeek, the same input is billed at 1/50 the price. The mechanism, TTLs, minimum cacheable length and write multipliers, from four providers' own docs.">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is Prompt Caching? cache hit, cache miss and cache writes, in dollars","datePublished":"2026-09-17","dateModified": "2026-11-12","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/en/glossary/prompt-cache/","inLanguage":"en","about":"Prompt caching: how cache hits, cache misses and cache writes are billed"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is Prompt Caching? cache hit, cache miss and cache writes, in dollars","datePublished":"2026-09-17","dateModified": "2026-12-08","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/en/glossary/prompt-cache/","inLanguage":"en","about":"Prompt caching: how cache hits, cache misses and cache writes are billed"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://llm.okamomedia.tokyo/en/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://llm.okamomedia.tokyo/en/glossary/"},{"@type":"ListItem","position":3,"name":"What is prompt caching?","item":"https://llm.okamomedia.tokyo/en/glossary/prompt-cache/"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
@@ -63,7 +63,7 @@
     </div>
     <div class="updated-bar">
       <span class="dot">●</span>
-      Last updated: <time datetime="2026-11-12">2026年11月12日</time>
+      Last updated: <time datetime="2026-12-08">December 8, 2026</time>
       &ensp;|&ensp; Primary sources: <a href="https://platform.openai.com/docs/guides/prompt-caching" target="_blank" rel="noopener">OpenAI prompt caching</a> ・ <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic prompt caching</a> ・ <a href="https://ai.google.dev/gemini-api/docs/caching" target="_blank" rel="noopener">Gemini context caching</a> ・ <a href="https://api-docs.deepseek.com/guides/kv_cache" target="_blank" rel="noopener">DeepSeek context caching</a>
       &ensp;|&ensp; Checked: 2026-09-17
     </div>
@@ -149,7 +149,7 @@
     <p class="section-sub" style="max-width:760px;">Write charges, lifetimes and the minimum cacheable length all differ. These are the figures exactly as the official documentation states them.</p>
     <div class="table-wrap"><table class="cmp-table"><thead><tr><th>Provider</th><th>Write charge</th><th>Read (cache hit)</th><th>Cache lifetime (TTL)</th><th>Minimum cacheable</th></tr></thead><tbody>
       <tr><td class="model-name">OpenAI<br>(GPT-5.6 and later)</td><td>1.25x the standard input rate</td><td>0.1x &mdash; up to 90% off</td><td>30 minutes (<code>prompt_cache_options.ttl</code> supports only "30m", which is also the default)</td><td>&mdash; (model-dependent, automatic)</td></tr>
-      <tr><td class="model-name">Anthropic<br>(Claude)</td><td>5-minute TTL: 1.25x<br>1-hour TTL: 2x</td><td>0.1x<br>Except Fable 5.1 / Mythos 5.1: <strong>0.025x</strong></td><td>5 minutes by default (refreshed free on each use); 1 hour costs extra</td><td>512 tokens (Fable 5.1, Mythos 5.1, Opus 5) / 2,048 (others) / 4,096 (Haiku 4.5)</td></tr>
+      <tr><td class="model-name">Anthropic<br>(Claude)</td><td>5-minute TTL: 1.25x<br>1-hour TTL: 2x</td><td>0.1x<br>Except Fable 5.2 / Mythos 5.2 / Fable 5.1 / Mythos 5.1: <strong>0.025x</strong>; Opus 5.5 / Sonnet 5.5: <strong>0.05x</strong></td><td>5 minutes by default (refreshed free on each use); 1 hour costs extra</td><td>512 (Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 and others) / 1,024 (Opus 4.8, Sonnet 4.6 and others) / 2,048 (Opus 4.7, Mythos Preview) / 4,096 (Haiku 4.5, Opus 4.5 and other previous-generation models)</td></tr>
       <tr><td class="model-name">Google<br>(Gemini)</td><td>Explicit caching adds a separate storage charge</td><td>10% of input</td><td>Implicit caching is automatic; explicit caches take a TTL</td><td>4,096 (3.x Flash family, 3.1 Pro Preview) / 2,048 (2.5 family)</td></tr>
       <tr><td class="model-name">DeepSeek</td><td>No write charge documented (the first send bills as normal input)</td><td>1/50 of a cache miss</td><td>Automatic (on by default, no code change)</td><td>&mdash; (prefix units, automatic)</td></tr>
     </tbody></table></div>
@@ -203,7 +203,7 @@
     </div>
     <div class="read-box">
       <strong>3. &ldquo;Any prompt can be cached.&rdquo;</strong>
-      <strong>Below the minimum length, nothing is cached at all.</strong> Anthropic documents 512 / 2,048 / 4,096 tokens depending on model; Gemini 3.x Flash requires 4,096. Reusing a short instruction block generates no cache hits.
+      <strong>Below the minimum length, nothing is cached at all.</strong> Anthropic documents 512 / 1,024 / 2,048 / 4,096 tokens depending on model; Gemini 3.x Flash requires 4,096. Reusing a short instruction block generates no cache hits.
     </div>
     <div class="read-box">
       <strong>4. &ldquo;A cache hit cuts my bill by the same percentage.&rdquo;</strong>

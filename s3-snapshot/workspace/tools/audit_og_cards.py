@@ -30,10 +30,32 @@
     7. PNG の実寸 1200x630（IHDR を直接読む）
     8. kicker / title / facts / **焼かれた文字** の日付・年月
     9. 切り詰め「…」、日付除去の残骸（"as of" 末尾、"はでも"、"GA 。" 等）
-   10. og:image / twitter:image / figure.key-visual の**3点**が `?v=<今日 YYYYMMDD>`
+   10. og:image / twitter:image / figure.key-visual の**3点**が `?v=<spec.generated>`
+       （2026-12-08 修正。それまでは `?v=<今日>` を要求していた）
+
+2026-12-08 の修正（毎朝 ERROR 150件スタートの廃止）:
+    それまでの rule 10 は `?v=` が**その日の日付**であることを要求していた。
+    そのため毎朝の自己点検が必ず ERROR 約150件で始まり（前日以前の `?v=` が残るだけ）、
+    Akira は「消すためだけに」`make_og_cards --all` を叩いていた。12-08 の実測では
+    **52枚の PNG を再描画し、52ページの HTML を書き換え**、そのぶんの金と時間を捨てた。
+    さらに `generated` が全ページ当日に揃ったため、`as_of` を持たない28ページで
+    page_audit R5（キービジュアルの鮮度）が**永久に緑**になった（静かな緑の再来）。
+
+    正しい意味:
+        `?v=` は**キャッシュバスター**であって「今日」ではない。値は `generated`
+        （その画像を最後に描いた日）。画像の中身が変わったときだけ動けばよい。
+        render_site.py / check_site_pages.py も元から `generated` を見ている
+        ＝ここの「今日」だけが他の3本と食い違っていた。
+
+    したがって:
+        ・`?v=` != `generated` → ERROR（配線忘れ・手編集。これは本物の不整合）
+        ・`generated` がページの dateModified より古い → page_audit R5 の担当
+          （カードを描き直すべきかは「本文が変わったか」で決める。日付では決めない）
+        ・`as_of` が無い spec は R5 が判定できない → R5 が WARN で名指しする
 
 CLI: python3 audit_og_cards.py [--verbose] [--site DIR] [--workspace DIR] [--allow-stale-v]
      終了コード 0=ERROR 0 / 1=ERROR あり（self_check がこの rc を見る）
+     --allow-stale-v は配線ズレを WARN に落とす（従来どおり・緊急時のみ）
 """
 import hashlib
 import json
@@ -227,6 +249,56 @@ def _find_token(token, page_sq, page_cp, ledger_sq, ledger_cp):
     return in_page, core_in_page, in_ledger, core_in_ledger
 
 
+def v_wire_errors(key, spec, flat_html):
+    """`?v=` 配線の検査（純関数・2026-12-08 に切り出した）。
+
+    期待するのは `?v=<spec.generated>`（その画像を最後に描いた日）。
+    **「今日」ではない。** 今日を要求すると、描き直していないページが毎朝 ERROR に
+    なり（12-08 の実測で ERROR 約150件）、消すためだけに `make_og_cards --all` で
+    全52枚を描き直す羽目になっていた。
+
+    戻り値: (errors, ok_counts, figure_missing)
+      errors          … 配線ズレ・タグ欠落（og:image / twitter:image）
+      ok_counts       … {'og:image': n, 'twitter:image': n, 'figure.key-visual': n}
+      figure_missing  … ヒーローを置かないテンプレート（トップ・更新履歴）→ WARN
+    """
+    errors, figs = [], []
+    ok = {'og:image': 0, 'twitter:image': 0, 'figure.key-visual': 0}
+    gen = str(spec.get('generated') or '').strip()
+    want_v = '?v=' + gen.replace('-', '') if gen else ''
+    if not want_v:
+        errors.append('%s: 台帳に generated が無い（?v= を決められない）' % key)
+    fname = re.escape(spec.get('image', ''))
+    targets = (
+        ('og:image', r'og:image"\s+content="[^"]*?/assets/og/%s[^"]*"' % fname),
+        ('twitter:image', r'twitter:image"\s+content="[^"]*?/assets/og/%s[^"]*"' % fname),
+        ('figure.key-visual', r'<figure class="key-visual".*?</figure>'),
+    )
+    flat = re.sub(r'\s+', ' ', flat_html or '')
+    for label, pat in targets:
+        m = re.search(pat, flat)
+        if not m:
+            # トップ・更新履歴など、ヒーローを置かないテンプレートもある → WARN
+            if label == 'figure.key-visual':
+                figs.append('%s: %s が無い' % (key, label))
+            else:
+                errors.append('%s: %s が無い' % (key, label))
+            continue
+        if not want_v:
+            continue                      # generated 不明は上で1件だけ数えた
+        seg = m.group(0)
+        if label == 'figure.key-visual':
+            img = re.search(r'<img[^>]*src="[^"]*"', seg)
+            seg = img.group(0) if img else seg
+        if want_v not in seg:
+            got = re.search(r'\?v=(\d+)?', seg)
+            errors.append('%s: %s が %s でない（%s）'
+                          % (key, label, want_v, got.group(0) if got else 'なし'))
+        else:
+            ok[label] += 1
+    return errors, ok, figs
+
+
 def _audit(specs_path=None, site_dir=None, svg_dir=None, facts_path=None,
            today=None, strict_v=True, verbose=False):
     """監査本体。(report_text, error_count) を返す。テストから直接呼ぶ。"""
@@ -236,7 +308,6 @@ def _audit(specs_path=None, site_dir=None, svg_dir=None, facts_path=None,
     SVG_DIR = svg_dir or SVG_DIR
     FACTS = facts_path or FACTS
     today = today or datetime.now(JST).date().isoformat()
-    want_v = '?v=' + today.replace('-', '')
 
     og = _load_og_card()
     data = json.load(open(OG_SPECS, encoding='utf-8'))
@@ -360,29 +431,11 @@ def _audit(specs_path=None, site_dir=None, svg_dir=None, facts_path=None,
 
         # ---- 3点配線（og:image / twitter:image / figure.key-visual）
         flat = re.sub(r'\s+', ' ', open(page, encoding='utf-8').read())
-        fname = re.escape(s.get('image', ''))
-        targets = (
-            ('og:image', r'og:image"\s+content="[^"]*?/assets/og/%s[^"]*"' % fname),
-            ('twitter:image', r'twitter:image"\s+content="[^"]*?/assets/og/%s[^"]*"' % fname),
-            ('figure.key-visual', r'<figure class="key-visual".*?</figure>'),
-        )
-        for label, pat in targets:
-            m = re.search(pat, flat)
-            if not m:
-                # トップ・更新履歴など、ヒーローを置かないテンプレートもある → WARN
-                (fig_missing if label == 'figure.key-visual' else wire_bad).append(
-                    '%s: %s が無い' % (k, label))
-                continue
-            seg = m.group(0)
-            if label == 'figure.key-visual':
-                seg = re.search(r'<img[^>]*src="[^"]*"', seg).group(0) \
-                    if re.search(r'<img[^>]*src="[^"]*"', seg) else seg
-            if want_v not in seg:
-                got = re.search(r'\?v=(\d+)?', seg)
-                wire_bad.append('%s: %s が %s でない（%s）'
-                                % (k, label, want_v, (got.group(0) if got else 'なし')))
-            else:
-                wire_ok[label] += 1
+        errs, oks, figs = v_wire_errors(k, s, flat)
+        wire_bad.extend(errs)
+        fig_missing.extend(figs)
+        for _lbl, _n in oks.items():
+            wire_ok[_lbl] += _n
 
     # ---- 日英ペアの集合一致（片方だけ直したを捕まえる）
     for k in sorted(pages):
@@ -414,22 +467,24 @@ def _audit(specs_path=None, site_dir=None, svg_dir=None, facts_path=None,
         'remnant': remn_bad,
         'png-md5': md_bad,
         'png-size': size_bad,
-        'v-today': wire_bad if strict_v else [],
+        'v-wire': wire_bad if strict_v else [],
         'spec-vs-svg': text_bad,
         'dropped': drop_bad,
         'svg-missing': missing_svg,
         'burned-sha': sha_bad,
         'digest': dig_bad,
     }
-    warns = {'v-today(stale)': wire_bad if not strict_v else [],
+    warns = {'v-wire(stale)': wire_bad if not strict_v else [],
              'name-short': name_soft,
              'figure-missing': fig_missing}
     n_err = sum(len(v) for v in errors.values())
     n_warn = sum(len(v) for v in warns.values())
     total = len(pages)
+    n_asof = sum(1 for s in pages.values() if str(s.get('as_of') or '').strip())
 
     out = [
-        'OGカード台帳チェック: %d ページ（今日=%s / 期待 ?v=%s）' % (total, today, want_v),
+        'OGカード台帳チェック: %d ページ（今日=%s / ?v= は各ページの generated と比較）'
+        % (total, today),
         '1) spec の金額 → そのページ本文に実在: %d/%d ページ'
         % (money_pages_ok, total),
         '2) spec のモデル名 → そのページ本文に実在: %d/%d ページ'
@@ -441,13 +496,15 @@ def _audit(specs_path=None, site_dir=None, svg_dir=None, facts_path=None,
         '7) 日付除去の残骸: %d 件' % len(remn_bad),
         '8) PNG md5 一致 %d/%d / 実寸 1200x630 %d/%d'
         % (md_ok, total, size_ok, total),
-        '9) 3点配線 ?v=%s: og:image %d/%d・twitter:image %d/%d・key-visual %d/%d'
-        % (today.replace('-', ''), wire_ok['og:image'], total,
-           wire_ok['twitter:image'], total, wire_ok['figure.key-visual'], total),
+        '9) 3点配線 ?v=<generated>: og:image %d/%d・twitter:image %d/%d・key-visual %d/%d'
+        % (wire_ok['og:image'], total, wire_ok['twitter:image'], total,
+           wire_ok['figure.key-visual'], total),
         '10) 台帳文面 × SVGの文字: 不一致 %d 件 / burned_sha 一致 %d / off %d'
         % (len(text_bad), sha_ok, len(sha_bad)),
         '11) digest 一致 %d/%d / 落とした箇条書き %d 件'
         % (dig_ok, total, len(drop_bad)),
+        '12) 内容日付 as_of を持つページ: %d/%d（無いと page_audit R5 が鮮度を判定できない）'
+        % (n_asof, total),
         '（内訳: 金額 %d 個・モデル名 %d 個を本文と突き合わせ）' % (money_total, name_total),
     ]
     for kind, items in list(errors.items()) + list(warns.items()):
@@ -456,7 +513,8 @@ def _audit(specs_path=None, site_dir=None, svg_dir=None, facts_path=None,
             out.append('[%s] %s: %s' % (tag, kind, i))
     out.append('ERROR: %d / WARN: %d' % (n_err, n_warn))
     out.append('判定: ' + ('ERROR 0（spec・本文・台帳・画像が一致）' if n_err == 0
-                          else '**ERROR %d 件**（該当ページを make_og_cards で描き直す）' % n_err))
+                          else '**ERROR %d 件**（`v-wire` は配線だけ、'
+                               'それ以外は該当ページを make_og_cards で描き直す）' % n_err))
     if verbose:
         out.append('-- 詳細 --')
         out.extend('   %s: %d 件' % (kk, len(vv))

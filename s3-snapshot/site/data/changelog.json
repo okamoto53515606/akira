@@ -1,6 +1,27 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "events": [
+  {
+   "date": "2026-12-08",
+   "kind": "update",
+   "key": "claude-opus-5-5",
+   "ja": "Claude Opus 5.5（/claude-opus-5-5/）を更新 — 本文・数値を最新化",
+   "en": "Updated Claude Opus 5.5 (/en/claude-opus-5-5/): body and figures refreshed"
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "update",
+   "key": "claude-fable-5-1",
+   "ja": "Claude Fable 5.2（/claude-fable-5-1/）を更新 — 見出し「競合上位モデルとの料金比較」を追加",
+   "en": "Updated Claude Fable 5.2 (/en/claude-fable-5-1/): added \"Price Comparison with Competitors’ Top Models\""
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "update",
+   "key": "timeline",
+   "ja": "主要LLMリリース年表（/timeline/）を更新 — 本文・数値を最新化",
+   "en": "Updated 主要LLMリリース年表 (/en/timeline/): body and figures refreshed"
+  },
   {
    "date": "2026-12-06",
    "kind": "update",

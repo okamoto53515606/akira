@@ -156,10 +156,21 @@ def main():
     check("R5b は WARN で出る（移行途中のため公開は止めない）", "R5b" in warn_codes)
 
     # 仕様があり、生成日が本文より古い → R5(ERROR)
-    specs = {"pages": {"timeline/index.html": {"image": "ja-timeline.png", "generated": "2026-10-31"}}}
+    # 2026-12-08: R5 は `as_of`（本文の日付）で判定する。`generated`（描いた日）で
+    #   代用すると、make_og_cards --all を叩いた日に全ページが緑になる（12-08 に
+    #   28ページで実際に起きた）。as_of が無い場合は WARN で「判定できない」と言う。
+    specs = {"pages": {"timeline/index.html": {"image": "ja-timeline.png",
+                                              "as_of": "2026-10-31"}}}
     codes = pa.error_codes("timeline/index.html",
                            page("年表", ["Qwen4-Max"], fig, updated="2026-11-19"), specs, FACTS)
     check("R5（画像が本文より古い）", "R5" in codes, str(sorted(codes)))
+
+    specs = {"pages": {"timeline/index.html": {"image": "ja-timeline.png",
+                                              "generated": "2026-10-31"}}}
+    codes = pa.error_codes("timeline/index.html",
+                           page("年表", ["Qwen4-Max"], fig, updated="2026-11-19"), specs, FACTS)
+    check("R5 は generated で代用しない（描いた日では鮮度を判定できない）",
+          "R5" not in codes, str(sorted(codes)))
 
     # --- 1/2. 更新の検知と site_events 登録 --------------------------
     print("[1][2] 既存ページの更新が更新履歴に載る")

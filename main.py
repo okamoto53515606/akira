@@ -1179,6 +1179,7 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
         akira_tools.list_local_files,
         akira_tools.list_workspace_files,
         akira_tools.read_site_file,
+        akira_tools.grep_workspace,
         file_read,
         brave,
         screenshot_tool,
@@ -1297,8 +1298,7 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
         # 使えるべき。Gemini子育てママの役割は「生成」より「視認チェック」に寄せる。
         akira_tools.generate_and_publish_image,
         akira_tools.update_akira_config,
-        akira_tools.get_site_plan,
-        # 健全性チェックと決定論的修復（エンジニアも公開前後に使う）
+        akira_tools.get_site_plan,        # 健全性チェックと決定論的修復（エンジニアも公開前後に使う）
         akira_tools.verify_published_contracts,
         _restore_data,
         # 計算機の円換算レート欠落の修復（2026-11-22: 全行¥0 が7日間見逃された）
@@ -1315,6 +1315,11 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
     ]
     if firecrawl:
         claude_tools.append(firecrawl)
+    # 2026-12-08: 作業場（/workspace/tools・data・notes）を正規表現で引く手段。
+    #   read_site_file は SITE_LOCAL_DIR 専用で、file_read の search は引数名が
+    #   `search_pattern`（`pattern` で渡すと空扱い）。ゲート実装を読むのに毎回
+    #   詰まっていたので専用ツールを配る。
+    claude_tools.append(akira_tools.grep_workspace)
     # GitHub MCP（公開リポジトリ読み取り専用）
     github = _create_github_mcp()
     if github:
@@ -2331,6 +2336,9 @@ def run_daily(dry_run: bool = False, no_publish: bool = False) -> None:
         akira_tools.list_site_files,
         akira_tools.list_local_files,
         akira_tools.read_site_file,
+        # 2026-12-08: /workspace を検索する手段が無く、Akira が file_read の
+        # search（引数名は search_pattern）を10回以上空振りさせた。
+        akira_tools.grep_workspace,
         # 公開サイトの健全性チェック（読取のみ）
         akira_tools.verify_published_contracts,
         # ページ監査（今日の対象はコードが優先度順に選んでいる）

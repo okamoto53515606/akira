@@ -1,9 +1,9 @@
 {
  "schema_note": "ページ監査の状態（page_audit.py が読み書きする）。pages[パス].last=最後に監査した日、assignments[日付]=その日にコードが割り当てた対象、last_run=直近の実行結果。",
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "pages": {
   "china-ai/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -23,7 +23,7 @@
    "codes": []
   },
   "timeline/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -33,19 +33,17 @@
    "codes": []
   },
   "en/timeline/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
   "en/pricing/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-08",
    "result": "ok",
-   "codes": [
-    "R7"
-   ]
+   "codes": []
   },
   "en/multimodal/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -55,12 +53,12 @@
    "codes": []
   },
   "pricing/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
   "index.html": {
-   "last": "2026-12-06",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -89,7 +87,7 @@
    ]
   },
   "multimodal/index.html": {
-   "last": "2026-11-28",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -139,12 +137,12 @@
    "codes": []
   },
   "image-api-pricing/index.html": {
-   "last": "2026-11-25",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
   "en/image-api-pricing/index.html": {
-   "last": "2026-11-25",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -214,7 +212,7 @@
    "codes": []
   },
   "prompt-cache-pricing/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -258,12 +256,12 @@
    "codes": []
   },
   "claude-fable-5-1/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
   "en/claude-fable-5-1/index.html": {
-   "last": "2026-12-01",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -283,7 +281,7 @@
    "codes": []
   },
   "claude-opus-5-5/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-08",
    "result": "ok",
    "codes": []
   },
@@ -371,6 +369,11 @@
    "last": "2026-12-06",
    "result": "ok",
    "codes": []
+  },
+  "en/claude-opus-5-5/index.html": {
+   "last": "2026-12-08",
+   "result": "ok",
+   "codes": []
   }
  },
  "assignments": {
@@ -413,189 +416,125 @@
   "2026-12-06": [
    "gemini-3-7-flash/index.html",
    "en/deepseek-v4-pro/index.html"
+  ],
+  "2026-12-08": [
+   "index.html",
+   "china-ai/index.html"
   ]
  },
  "last_run": [
   {
-   "page": "en/china-ai/index.html",
-   "date": "2026-12-06",
+   "page": "prompt-cache-pricing/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "en/deepseek-v4-1-flash/index.html",
-   "date": "2026-12-06",
+   "page": "timeline/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "changelog/index.html",
-   "date": "2026-12-06",
+   "page": "en/timeline/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "en/changelog/index.html",
-   "date": "2026-12-06",
+   "page": "claude-fable-5-1/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "frontier-model-comparison/index.html",
-   "date": "2026-12-06",
+   "page": "en/claude-fable-5-1/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "en/frontier-model-comparison/index.html",
-   "date": "2026-12-06",
+   "page": "claude-opus-5-5/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "gemini-3-5-flash-lite/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "en/gemini-3-5-flash-lite/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "glm-5-3-flash/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "en/glm-5-3-flash/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "speech-api-pricing/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "en/speech-api-pricing/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "en/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "glossary/zero-data-retention/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "en/glossary/zero-data-retention/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "glossary/zero-operator-access/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "en/glossary/zero-operator-access/index.html",
-   "date": "2026-12-06",
+   "page": "en/claude-opus-5-5/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
    "page": "index.html",
-   "date": "2026-12-06",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "deepseek-v4-1-flash/index.html",
-   "date": "2026-12-06",
+   "page": "china-ai/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "gemini-3-7-flash/index.html",
-   "date": "2026-12-06",
+   "page": "pricing/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "en/deepseek-v4-pro/index.html",
-   "date": "2026-12-06",
+   "page": "en/pricing/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "glossary/gpt-6-astra-benchmarks/index.html",
-   "date": "2026-12-06",
+   "page": "multimodal/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "en/glossary/gpt-6-astra-benchmarks/index.html",
-   "date": "2026-12-06",
+   "page": "en/multimodal/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "glossary/harness/index.html",
-   "date": "2026-12-06",
+   "page": "image-api-pricing/index.html",
+   "date": "2026-12-08",
    "codes": []
   },
   {
-   "page": "en/glossary/harness/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "glossary/one-million-context/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "en/glossary/one-million-context/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "glossary/benchmarks/index.html",
-   "date": "2026-12-06",
-   "codes": []
-  },
-  {
-   "page": "en/glossary/benchmarks/index.html",
-   "date": "2026-12-06",
+   "page": "en/image-api-pricing/index.html",
+   "date": "2026-12-08",
    "codes": []
   }
  ],
  "pending": [
-  "timeline/index.html",
-  "prompt-cache-pricing/index.html",
-  "jpy-pricing/index.html",
-  "china-ai/index.html",
-  "gpt-6-sol-luna/index.html",
+  "calculator/index.html",
   "gpt-5-6-sol/index.html",
+  "grok-4-7/index.html",
+  "glm-5-3-flash/index.html",
+  "deepseek-v4-1-flash/index.html",
   "speech-api-pricing/index.html",
-  "claude-haiku-5-5/index.html",
-  "glossary/index.html",
-  "glossary/data-residency/index.html",
-  "glossary/prompt-cache/index.html",
-  "glossary/no-training/index.html",
-  "glossary/zero-data-retention/index.html",
-  "glossary/four-data-requirements/index.html",
-  "glossary/benchmark-orgs/index.html",
-  "glossary/zero-operator-access/index.html",
-  "deepseek-v4-pro/index.html",
-  "gemini-4-argon/index.html",
-  "gemini-3-5-flash-lite/index.html",
-  "gpt-6/index.html",
-  "claude-fable-5-1/index.html",
-  "claude-sonnet-5-5/index.html",
   "batch-api-pricing/index.html",
+  "grok-4-6/index.html",
+  "changelog/index.html",
+  "gpt-5-6-luna/index.html",
   "frontier-model-comparison/index.html",
-  "claude-opus-5-5/index.html",
-  "en/index.html",
-  "en/timeline/index.html",
-  "en/gemini-3-7-flash/index.html",
-  "en/prompt-cache-pricing/index.html",
-  "en/jpy-pricing/index.html",
-  "en/china-ai/index.html",
-  "en/gpt-6-sol-luna/index.html",
-  "en/gpt-5-6-sol/index.html",
-  "en/speech-api-pricing/index.html"
+  "gpt-6-sol-luna/index.html",
+  "prompt-cache-pricing/index.html",
+  "gpt-6/index.html",
+  "gpt-6-1-sol/index.html",
+  "claude-haiku-5-5/index.html",
+  "mai/index.html",
+  "qwen-3-8-flash/index.html",
+  "gemini-3-7-flash/index.html",
+  "claude-mythos-5-1/index.html",
+  "deepseek-v4-pro/index.html",
+  "gemini-3-1-flash-lite/index.html",
+  "kimi-k3-1-pro/index.html",
+  "claude-sonnet-5-5/index.html",
+  "gemini-4-argon/index.html",
+  "glossary/index.html",
+  "glossary/four-data-requirements/index.html",
+  "glossary/one-million-context/index.html",
+  "glossary/no-training/index.html",
+  "glossary/harness/index.html",
+  "glossary/zero-operator-access/index.html",
+  "glossary/zero-data-retention/index.html",
+  "glossary/prompt-cache/index.html",
+  "glossary/benchmarks/index.html",
+  "glossary/data-residency/index.html",
+  "glossary/benchmark-orgs/index.html"
  ]
 }

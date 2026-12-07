@@ -225,7 +225,14 @@ def test_make_og_cards_match_and_wire() -> None:
         moc.JST = __import__("datetime").timezone(
             __import__("datetime").timedelta(hours=9))
         # フォントDLを避けるため描画は差し替える（配線と選択だけを見る）
-        moc._render = lambda spec, out: (68, 30, 405)
+        # 2026-12-08: `_render` の戻り値は 12-05 に og_card.render の dict へ変わった。
+        #   ここは tuple (68,30,405) のままで TypeError になり、テストが赤のまま
+        #   放置されていた（＝赤いテストは誰も見ない）。契約に合わせる。
+        moc._render = lambda spec, out: {
+            "burned": list(spec.get("facts") or []),
+            "burned_sha": "stub", "png_md5": "stub", "dropped_facts": [],
+            "title_size": 68, "fact_size": 30, "bottom_y": 405,
+        }
 
         keys = list(specs["pages"])
         check("pricing は /pricing/ と /en/pricing/ に当たる",
@@ -332,43 +339,9 @@ def test_site_rules_and_no_false_done() -> None:
 
 def test_og_card_has_no_date_and_s10_is_scoped() -> None:
     print("\n[⑥ キービジュアルに日付を焼かない（キャッシュ対策）／S10 の判定範囲]")
-    moc = _load("tools/make_og_cards.py", "moc_date_%d" % os.getpid())
-
-    class FakeDraw:
-        def __init__(self):
-            self.texts = []
-
-        def line(self, *a, **k):
-            pass
-
-        def rectangle(self, *a, **k):
-            pass
-
-        def text(self, xy, s, **k):
-            self.texts.append((xy, str(s)))
-
-        def textlength(self, s, **k):
-            return len(s) * 10
-
-    class FakeImg:
-        def save(self, *a, **k):
-            pass
-
-    d = FakeDraw()
-    moc._bg = lambda: (FakeImg(), d)
-    moc._font = lambda kind, size: object()
-    spec = {"title": "T", "facts": ["f"], "url": "llm.okamomedia.tokyo/x/",
-            "as_of": "2026-11-28", "generated": "2026-12-01", "image": "x.png"}
-    moc._render(spec, "/tmp/unused.png")
-    drawn = [t for _, t in d.texts]
-    check("as_of を焼かない", "2026-11-28" not in drawn, str(drawn[-3:]))
-    check("generated も焼かない", "2026-12-01" not in drawn, str(drawn[-3:]))
-    check("年月表記も焼かない",
-          not any(("年" in t and "月" in t) or t.endswith("版") for t in drawn), str(drawn[-3:]))
-    check("事実（タイトル・箇条書き・URL）は焼く",
-          "T" in drawn and any("f" in t for t in drawn)
-          and any("llm.okamomedia.tokyo" in t for t in drawn), str(drawn[-4:]))
-
+    # 2026-12-08: 描画コードは 12-05 に og_card.py へ一本化され、make_og_cards 側の
+    #   _bg / _font は消えた。ここにあった FakeDraw の検証は **og_card.py の原本**を
+    #   見る形に置き換えた（同じことを2箇所で確かめない）。
     # og_card.py（リポジトリ側）も同じ方針
     src = open(os.path.join(ROOT, "og_card.py"), encoding="utf-8").read()
     body = src.split("def render_page", 1)[0]
@@ -377,9 +350,12 @@ def test_og_card_has_no_date_and_s10_is_scoped() -> None:
 
     import prompts
     g = prompts.GEMINI_MOTHER_PROMPT
-    check("S10 が『カードには日付を焼かない方針』と書いている", "カードには日付を焼かない方針" in g)
-    check("S10 が『日付が無いことは不一致ではない』と書いている", "日付が無いことは不一致ではない" in g)
-    check("画像1枚の依頼では S10 だけ見ると書いている", "画像1枚だけを見る依頼では S1〜S9" in g)
+    # 2026-12-06: S10 の役割が「目視で照合」→「OGカードは判定しない（機械が見る）」へ
+    #   変わった。12-08 に古い文言を期待していた3件を現行に合わせた。
+    check("S10 が『OGカードは判定しない』と書いている", "S10 キービジュアル（OGカード）は判定しない" in g)
+    check("S10 が『画像から読み取って判定するな』と書いている",
+          "画像からモデル名・数値を読み取って判定してはいけない" in g)
+    check("S10 が機械（audit_og_cards）に振っている", "audit_og_cards" in g)
     check("読めない文字を『無い』と断定するなと書いている", "読めなかった" in g)
     check("SITE_RULES に『カードに日付は焼かない』がある",
           "カードに日付は焼かない" in prompts.SITE_RULES)

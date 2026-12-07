@@ -595,3 +595,100 @@ OGカードの日付の指摘（§14.4）。
   画像4枚を S3 へ差し替え・CloudFront 無効化（`I9IX1E71K9OVBR0FEZJS0H4XQA`）。
   実URLとローカルPNGの md5 一致を確認。
 
+
+## 15. 2026-12-08 追記（監査が「?v=今日」を全ページに要求し、毎朝52枚のカードを描き直させていた）
+
+### 15.1 朝のラン（05:11:24〜05:26:05／exit 0／79.3円）は緑だったが、日報にこう書かれていた
+
+> `audit_og_cards` の `v-today` は「?v=今日」を全50ページに要求する。だから毎朝の自己点検は
+> ERROR 150件前後で始まる。故障じゃない、前日の `?v=` が残っているだけだ。ただし今日は
+> そのせいで **PNG 52枚の再描画**を強いられた。毎日これをやるのは馬鹿げている。
+
+ゲートが毎日「異常」と言い、その"修理"（何も変わっていない画像を描き直し、URLのクエリだけ
+今日にする）がルーチンになっていた。読者には何の影響も無い。金と時間だけが消える。
+**赤が常態化すると「赤は故障ではない」と学習する**——これが一番高い損害。
+
+### 15.2 真因
+
+`?v=` の期待値が1本だけ違っていた。
+
+| 道具 | `?v=` の期待値 |
+|---|---|
+| `render_site.py` | `spec["generated"]` |
+| `check_site_pages.py` | `spec["generated"]` |
+| `make_og_cards.py`（`_wire_page`） | `spec["generated"]` |
+| **`audit_og_cards.py` rule 10** | **`today`** ← ここだけ |
+
+### 15.3 巻き添え（むしろこちらが本体）
+
+`make_og_cards --all` は `generated` を全ページ当日にする。`page_audit` の R5 は
+`spec["as_of"] or spec["generated"]` で判定していたため、`as_of` を持たない
+**28ページで R5 が永久に緑**になった。**毎朝の無駄な再描画が、鮮度チェックを殺していた**。
+
+### 15.4 直したこと
+
+- `audit_og_cards`: rule 10 を `v-today` → `v-wire`。期待値は各ページの `generated`。
+  検査本体を純関数 `v_wire_errors()` に切り出した（テストできる形に）。
+- `make_og_cards`: `as_of` をページの `dateModified` から埋める。進めるのは
+  **digest が変わったとき（＝facts を直したとき）だけ**。画素が前回と一致したら
+  `generated` を据え置く（`?v=` を無駄に変えない）。
+- `page_audit` R5: `as_of` のみで判定。無ければ WARN「判定できない」（黙って緑にしない）。
+- `og_specs.json`: `as_of` 欠落 28ページを公開HTMLから補完（52/52）。
+- `tools.grep_workspace` を追加。`file_read(mode="search")` の引数名は `search_pattern` で、
+  `pattern` で渡すと「Search pattern cannot be empty」になる。`read_site_file` は
+  `SITE_LOCAL_DIR` 専用なので、**作業場を検索する手段が無かった**（12-08 に10回以上空振り）。
+- prompts.py の規約（`?v=` は generated／`--all` を毎朝叩くな／as_of の意味／grep_workspace）。
+
+### 15.5 検証
+
+- 新規 `test_regression_20261208.py` **26項目**。
+- 既存の赤も直した（**すべて 12-05〜12-08 の変更で静かに腐っていた**）:
+  - `20261119`: R5 の期待を `as_of` に（`generated` では鳴らないことを追加）
+  - `20261201`: `_render` の戻り値が tuple のまま（12-05 に dict へ）／S10 の役割変更（12-06）／
+    `og_card` へ移った `_bg`・`_font` を参照していた節
+  - `20261206`: 監査 fixture に `twitter:image` が無く、12-06 以外の日は必ず赤
+- 全15本 green（11-19/21/22/24/27/28/29/12-01/02/02b/03/05/06/06b/08）。
+- ECR `:latest` `sha256:dad4213b…`。タスク定義は `:latest` 参照＝更新不要。
+
+### 15.6 自律再実行（Fargate 手動 run-task・05:57:01〜06:08:43／11分42秒／exit 0／55.4円）
+
+依頼文は書かず、site_plan（`?v=` の新仕様と「R5 の6ページ」を明記）から選ばせた。**2件とも DONE**。
+
+| item | 何をしたか | 実測 |
+|---|---|---|
+| R5-1208 | `/pricing/`・`/multimodal/`・`/image-api-pricing/` の日英6ページ。**先に facts を現行値へ**（Qwen4-Max $1.50/$4.50、Haiku 5.5 $0.10/$0.50、Gemini 4 Live 音声 $3.00/$12.00、Nano Banana 2.1 1K $0.0336/枚、Meta Muse Image $0.01/枚）→ 対象6ページだけ `make_og_cards` | `as_of` 12-03→12-06 / 11-15→11-26、`audit_pages` 6件 **ERROR 0**、PNG 6枚 1200×630 でローカルとバイト一致 |
+| HAIKU55-SWEEP（256 ✅） | 単価は既に正しく、**腐っていたのは「現行モデルの列挙」**。トップの比較カードが Opus 5/4.8・Fable 5・Sonnet 5・Haiku 4.5 のまま → Fable 5.2・Opus 5.5・Sonnet 5.5・Haiku 5.5（日英）。計算機の Haiku 4.5 行に「前世代」注記 | 公開HTML全文走査で「Haiku 4.5」45箇所 → **現行扱い 0** |
+
+- **起動時の `self_check` が ERROR 0 で始まった**（前日までの ERROR 150 が消えた）。
+- Akira は `grep_workspace` を最初の数手で使った（新しい道具は配れば使われる）。
+- **as_of を"描いた日"で埋めなかったことが効いた**: `make_og_cards` を叩くだけでは R5 は
+  消えず、facts を直すまで鳴り続ける。実際に Akira は facts を先に直した。
+- 新課題: **257**（`og_specs.json` を手で書いた直後に同一秒で `make_og_cards` を走らせると
+  編集が巻き戻る＝lost update を実際に踏んだ）／**258**（`/gpt-5-6-luna/` 日英本文の
+  比較表に Haiku 4.5 が残る）。
+- 残: `og_specs.json` は Akira も書く（`make_og_cards`）ので、**台帳の一部をAIが持つ**
+  状態は続く。257 の「読み返し」を道具側で担保するのが次の一手。
+
+### 15.7 教訓
+
+1. **同じ値を複数の道具が見るなら、期待値の作り方を1箇所にする。** 1本だけ「今日」を
+   見ていると毎日赤くなり、赤が常態化する。
+2. **「描いた日」を「内容の日付」の代わりに使わない。** 描く行為は内容を変えない。
+   代用すると描くたびに鮮度チェックが緑になる（12-03 の digest と同じ型）。
+3. **ゲートが「修理」を強制するなら、その修理が読者に効くか確かめる。** 効かない修理を
+   毎朝やらせているなら、直すべきはゲート。
+4. **赤いテストは別の赤を隠す。** 12-01 のテストは 12-05 の契約変更で落ちたまま、
+   その先の3件（S10 の役割変更）を隠していた。
+
+### 15.8 GitHub の警告（同日の判断）
+
+- `main` の保護を有効化（`allow_force_pushes=false` / `allow_deletions=false` /
+  `enforce_admins=false`）。CI が無いので status checks は要求しない。
+  11-28 に実キー混入のコミットを `--force-with-lease` で差し替えた運用があるため、
+  **強制push禁止は「事故ったときに直せない」と紙一重**。解除手順を
+  `docs/incident-2026-12-08-og-v-wire-and-silent-green.md` に残した。
+- Dependabot は 12-07 に 123件のアラート・7本のPR。**自動マージはしない**。
+  `uv.lock` はイメージの `uv sync --frozen` が読むので、**次にビルドした瞬間**に本番へ
+  入る（遅れて壊れる型）。`strands-agents` / `litellm` / `mcp` は回帰テストとイメージ内
+  検品を通してから。ノイズ対策に `.github/dependabot.yml`（週1・パッチ/マイナーは1本に
+  集約・同時3本・基幹4つはメジャー/マイナーを自動PRしない）を追加。

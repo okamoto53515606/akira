@@ -1,0 +1,46 @@
+# Dependabot の設定（2026-12-08 追加）
+#
+# なぜ:
+#   12-07 に Dependabot が **1日に7本のPR** と **123件のアラート** を一度に出した。
+#   中身は filelock（100件超・Windowsの共有ロック競合）と aiohttp（十数件）が大半で、
+#   どれも「同じパッケージの細かい CVE を1件ずつPRにする」形だった。人間が
+#   7本を同時にレビューするのは無理で、放置すると本当に危ない1本が埋もれる。
+#
+# 方針:
+#   - 週1回（月曜 09:00 JST）にまとめる。毎日開かれても読めない。
+#   - **パッチ/マイナーは1本にまとめる**（group）。メジャーは個別に出す。
+#   - 同時に開くPRは3本まで（`open-pull-requests-limit`）。
+#   - `uv.lock` はイメージの `uv sync --frozen` が読むので、**マージしたら
+#     イメージを再ビルドするまで本番は変わらない**。逆に、再ビルドした瞬間に効く。
+#     だから strands-agents / litellm / mcp のような**基幹**の更新は、回帰テストと
+#     イメージ内 import 検品を通してからマージする（自動マージはしない）。
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      patch-and-minor:
+        patterns:
+          - "*"
+        update-types:
+          - "patch"
+          - "minor"
+    ignore:
+      # 基幹。手元で回帰テスト＋イメージ内検品を通してから上げる。
+      # （group の対象から外すだけで、アラート自体は出続ける＝見える状態は保つ）
+      - dependency-name: "strands-agents"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "strands-agents-tools"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "litellm"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "mcp"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

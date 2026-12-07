@@ -1352,6 +1352,81 @@ def _split_site_paths(path: str) -> list:
     return out
 
 
+@tool
+def grep_workspace(pattern: str, rel_dir: str = ".", glob: str = "*.py",
+                   max_hits: int = 60, ignore_case: bool = True) -> str:
+    """`/workspace`（AIの作業場）配下を正規表現で検索する（2026-12-08 追加）。
+
+    なぜ:
+        12-08 のランで Akira が `/workspace/tools/*.py` と `data/og_specs.json` を
+        調べようとして `file_read(mode="search")` を10回以上叩き、毎回
+        `Search pattern cannot be empty` で空振りした。strands の file_read は
+        引数名が `search_pattern` で、`pattern` で渡すと**空文字として扱われ**
+        「パターンが空」という無関係なエラーになる（しかも単一ファイル検索では
+        結果が返らないことがある）。`read_site_file` は SITE_LOCAL_DIR 専用なので
+        /workspace を検索できない。**作業場を検索する手段が無かった**のが実態。
+
+    使いどころ:
+        `/workspace/tools/` のゲート実装を読む、`data/facts.json` の該当行を探す、
+        `notes/` の前回メモを探す。site（/tmp/site）は `read_site_file` を使う。
+
+    Args:
+        pattern: 正規表現（例: `v-today|generated`）。`pattern` という名前で受ける。
+        rel_dir: `/workspace` からの相対ディレクトリ（既定 "." ＝全体）。
+        glob: 対象ファイル名のパターン（既定 "*.py"。"*.json" や "*" も可）。
+        max_hits: 返す一致行の上限（既定60）。
+        ignore_case: 大文字小文字を無視する（既定 True）。
+
+    Returns:
+        `path:line: 行` の一覧。0件なら「一致なし（走査したファイル数 N）」を明示する
+        （範囲を書かない「0件」は嘘になる）。
+    """
+    import fnmatch as _fnmatch
+    import glob as _glob  # noqa: F401  （fnmatch を明示 import するためだけに残す）
+
+    base = os.path.abspath(os.path.join(WORKSPACE_LOCAL_DIR, rel_dir or "."))
+    ws_root = os.path.abspath(WORKSPACE_LOCAL_DIR)
+    if not (base == ws_root or base.startswith(ws_root + os.sep)):
+        return "拒否: %s は %s の外です" % (base, ws_root)
+    if not os.path.isdir(base):
+        return "ディレクトリではありません: %s" % base
+    try:
+        rx = re.compile(pattern or "", re.I if ignore_case else 0)
+    except re.error as e:
+        return "正規表現が不正です（%s）: %s" % (pattern, e)
+    if not (pattern or "").strip():
+        return "pattern が空です（例: grep_workspace(\"v-today|generated\")）"
+
+    skip_dirs = {"__pycache__", "cache", "trace", ".git", ".venv"}
+    files = []
+    for root, dirs, names in os.walk(base):
+        dirs[:] = [d for d in dirs if d not in skip_dirs]
+        for n in names:
+            if _fnmatch.fnmatch(n, glob or "*"):
+                files.append(os.path.join(root, n))
+    hits, scanned = [], 0
+    for f in sorted(files):
+        try:
+            with open(f, encoding="utf-8", errors="replace") as fh:
+                scanned += 1
+                for i, line in enumerate(fh, 1):
+                    if rx.search(line):
+                        rel = os.path.relpath(f, ws_root).replace(os.sep, "/")
+                        hits.append("%s:%d: %s" % (rel, i, line.rstrip()[:300]))
+                        if len(hits) >= max(0, int(max_hits)):
+                            break
+        except OSError:
+            continue
+        if len(hits) >= max(0, int(max_hits)):
+            hits.append("…（上限 %d 件で打ち切り。glob か rel_dir で絞れ）" % max_hits)
+            break
+    head = "検索: %s / %s 配下 %s（走査 %d ファイル・一致 %d 行）" % (
+        pattern, rel_dir or ".", glob or "*", scanned, len(hits))
+    if not hits:
+        return head + "\n一致なし（走査した範囲は上記のとおり。範囲外は見ていない）"
+    return head + "\n" + "\n".join(hits)
+
+
 def _invalidation_enabled() -> bool:
     """CDN の invalidation を打つか（**既定は打たない**・2026-12-02）。
 

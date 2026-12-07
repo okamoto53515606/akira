@@ -23,7 +23,7 @@
   <meta property="og:description" content="DeepSeekでは同じ入力でも単価が50倍違う「cache hit」。仕組み・TTL・最小トークン数・書込の1.25倍ルールを4社の一次情報で比較。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"プロンプトキャッシュとは — cache hit・cache miss・書込の違いを料金で理解","datePublished":"2026-09-17","dateModified": "2026-11-12","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/glossary/prompt-cache/","inLanguage":"ja","about":"プロンプトキャッシュ（cache hit / cache miss / cache write）の仕組みと料金ルール"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"プロンプトキャッシュとは — cache hit・cache miss・書込の違いを料金で理解","datePublished":"2026-09-17","dateModified": "2026-12-08","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/glossary/prompt-cache/","inLanguage":"ja","about":"プロンプトキャッシュ（cache hit / cache miss / cache write）の仕組みと料金ルール"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://llm.okamomedia.tokyo/"},{"@type":"ListItem","position":2,"name":"用語説明","item":"https://llm.okamomedia.tokyo/glossary/"},{"@type":"ListItem","position":3,"name":"プロンプトキャッシュとは","item":"https://llm.okamomedia.tokyo/glossary/prompt-cache/"}]}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
@@ -62,7 +62,7 @@
     </div>
     <div class="updated-bar">
       <span class="dot">●</span>
-      最終更新: <time datetime="2026-11-12">2026年11月12日</time>
+      最終更新: <time datetime="2026-12-08">2026年12月8日</time>
       &ensp;|&ensp; 一次情報: <a href="https://platform.openai.com/docs/guides/prompt-caching" target="_blank" rel="noopener">OpenAI Prompt caching</a>・<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic Prompt caching</a>・<a href="https://ai.google.dev/gemini-api/docs/caching" target="_blank" rel="noopener">Gemini Context caching</a>・<a href="https://api-docs.deepseek.com/guides/kv_cache" target="_blank" rel="noopener">DeepSeek Context Caching</a>
       &ensp;|&ensp; 確認日: 2026-09-17
     </div>
@@ -146,7 +146,7 @@
     <p class="section-sub" style="max-width:760px;">「キャッシュ」と一口に言っても、書き込みの課金・保持時間・キャッシュされる最小の長さが各社で違います。ここは公式ドキュメントの記載をそのまま並べます。</p>
     <div class="table-wrap"><table class="cmp-table"><thead><tr><th>プロバイダ</th><th>書込の課金</th><th>読込（cache hit）</th><th>保持時間（TTL）</th><th>キャッシュされる最小長</th></tr></thead><tbody>
       <tr><td class="model-name">OpenAI<br>（GPT-5.6以降）</td><td>1.25×（標準入力比）</td><td>0.1×＝最大90%引き</td><td>30分（<code>prompt_cache_options.ttl</code> の対応値は "30m" のみ＝既定）</td><td>—（モデル依存・自動）</td></tr>
-      <tr><td class="model-name">Anthropic<br>（Claude）</td><td>5分TTL: 1.25×<br>1時間TTL: 2×</td><td>0.1×<br>※Fable 5.1 / Mythos 5.1 は <strong>0.025×</strong></td><td>既定5分（使われるたび無料で更新）／1時間は追加料金</td><td>512トークン（Fable 5.1・Mythos 5.1・Opus 5）／2,048（その他）／4,096（Haiku 4.5）</td></tr>
+      <tr><td class="model-name">Anthropic<br>（Claude）</td><td>5分TTL: 1.25×<br>1時間TTL: 2×</td><td>0.1×<br>※Fable 5.2 / Mythos 5.2 / Fable 5.1 / Mythos 5.1 は <strong>0.025×</strong>、Opus 5.5 / Sonnet 5.5 は <strong>0.05×</strong></td><td>既定5分（使われるたび無料で更新）／1時間は追加料金</td><td>512トークン（Fable 5.2・Mythos 5.2・Opus 5.5・Sonnet 5.5・Haiku 5.5 ほか）／1,024（Opus 4.8・Sonnet 4.6 ほか）／2,048（Opus 4.7・Mythos Preview）／4,096（Haiku 4.5・Opus 4.5 など前世代）</td></tr>
       <tr><td class="model-name">Google<br>（Gemini）</td><td>明示キャッシュは保存料金が別建て</td><td>入力の10%</td><td>暗黙キャッシュは自動／明示キャッシュはTTLを指定</td><td>4,096（3.x Flash系・3.1 Pro Preview）／2,048（2.5系）</td></tr>
       <tr><td class="model-name">DeepSeek</td><td>書込の課金記載なし（初回は通常入力として課金）</td><td>cache miss の 1/50</td><td>自動（既定で有効・コード変更不要）</td><td>—（先頭一致の単位で自動）</td></tr>
     </tbody></table></div>
@@ -199,7 +199,7 @@
     </div>
     <div class="read-box">
       <strong>③ 「短いプロンプトでもキャッシュされる」</strong>
-      <strong>最小の長さを下回ると、そもそもキャッシュされません。</strong>Anthropicは512 / 2,048 / 4,096トークン（モデル別）、Geminiは4,096トークン（3.x Flash系）と明記しています。短い指示文をいくら使い回しても、cache hit は発生しません。
+      <strong>最小の長さを下回ると、そもそもキャッシュされません。</strong>Anthropicは512 / 1,024 / 2,048 / 4,096トークン（モデル別）、Geminiは4,096トークン（3.x Flash系）と明記しています。短い指示文をいくら使い回しても、cache hit は発生しません。
     </div>
     <div class="read-box">
       <strong>④ 「キャッシュが効けば、費用は同じ割合で下がる」</strong>

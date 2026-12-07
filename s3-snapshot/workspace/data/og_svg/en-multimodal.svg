@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub / Multimodal LLM Support and Pricing / Gemini 4 Live: audio in/out $3.00 / $12.00 per 1M / Gemini 4 Live Translate: interpreting $3.50 / $21.00 / $0.15/M input: Qwen3.8-Flash and GLM 5.3 Flash are cheapest</title>
+  <title>LLM Data Hub / Multimodal LLM Support and Pricing / Gemini 4 Live: audio in/out $3.00 / $12.00 per 1M / Cheapest input $0.06/M: Qwen4-Open-Source ($0.36 out) / Gemini 4 Live Translate: audio $3.50 / $21.00</title>
   <desc>llm.okamomedia.tokyo/en/multimodal/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -12,11 +12,11 @@
   <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
   <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">Multimodal LLM Support an</text>
   <text x="80" y="348" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">d Pricing</text>
-  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
-  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini 4 Live: audio in/out $3.00 / $12.00 per 1M</text>
-  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
-  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini 4 Live Translate: interpreting $3.50 / $21.00</text>
-  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
-  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">$0.15/M input: Qwen3.8-Flash and GLM 5.3 Flash are cheapest</text>
+  <circle cx="89" cy="409" r="7" fill="#0f766e"/>
+  <text x="116" y="423" font-family="Noto Sans JP" font-size="28" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini 4 Live: audio in/out $3.00 / $12.00 per 1M</text>
+  <circle cx="89" cy="455" r="7" fill="#0f766e"/>
+  <text x="116" y="469" font-family="Noto Sans JP" font-size="28" font-weight="400" fill="#e8f0f8" xml:space="preserve">Cheapest input $0.06/M: Qwen4-Open-Source ($0.36 out)</text>
+  <circle cx="89" cy="501" r="7" fill="#0f766e"/>
+  <text x="116" y="515" font-family="Noto Sans JP" font-size="28" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini 4 Live Translate: audio $3.50 / $21.00</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/en/multimodal/</text>
 </svg>

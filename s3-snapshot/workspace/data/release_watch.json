@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "ok_sources": [
   "openai",
   "anthropic",
@@ -241,6 +241,7 @@
   "qwen3-8-livetranslate-flash-realtime",
   "qwen3-8-max",
   "qwen3-8-max-0902",
+  "qwen3-8-omni",
   "qwen3-8-omni-flash",
   "qwen3-8-omni-flash-realtime",
   "qwen3-asr-flash",
@@ -271,7 +272,7 @@
   "qwen4-max",
   "qwen4-open-source"
  ],
- "seen_count": 256,
+ "seen_count": 257,
  "models_by_source": {
   "openai": [
    "gpt-4-1",
@@ -834,6 +835,40 @@
    ],
    "failed": 0,
    "unknown": 193,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-08",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 194,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-08",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 194,
    "pending": 0
   }
  ],

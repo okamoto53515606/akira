@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub / LLM Release Timeline / Each row: release date, price and source / GLM-5.4 added: Loop Transformer, 750B / JA and EN share one order, generated from the ledger</title>
+  <title>LLM Data Hub / LLM Release Timeline / Each row: release date, price and source / Qwen4-Open-Source added (qwen4-35b-a3b, $0.06/$0.36, 1M context) / JA and EN share one order, generated from the ledger</title>
   <desc>llm.okamomedia.tokyo/en/timeline/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -11,11 +11,11 @@
   <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">LLM Data Hub</text>
   <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
   <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">LLM Release Timeline</text>
-  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
-  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">Each row: release date, price and source</text>
-  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
-  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">GLM-5.4 added: Loop Transformer, 750B</text>
-  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
-  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">JA and EN share one order, generated from the ledger</text>
+  <circle cx="89" cy="380" r="7" fill="#0f766e"/>
+  <text x="116" y="395" font-family="Noto Sans JP" font-size="30" font-weight="400" fill="#e8f0f8" xml:space="preserve">Each row: release date, price and source</text>
+  <circle cx="89" cy="429" r="7" fill="#0f766e"/>
+  <text x="116" y="444" font-family="Noto Sans JP" font-size="30" font-weight="400" fill="#e8f0f8" xml:space="preserve">Qwen4-Open-Source added (qwen4-35b-a3b, $0.06/$0.36, 1M context)</text>
+  <circle cx="89" cy="478" r="7" fill="#0f766e"/>
+  <text x="116" y="493" font-family="Noto Sans JP" font-size="30" font-weight="400" fill="#e8f0f8" xml:space="preserve">JA and EN share one order, generated from the ledger</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/en/timeline/</text>
 </svg>

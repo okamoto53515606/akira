@@ -24,6 +24,15 @@ CLI: python3 make_og_cards.py pricing          # /pricing/ と /en/pricing/（�
 2026-12-05: 描画は `og_card.py` に一本化した（ここにあった背景・折り返し・レイアウトの
    コードは削除）。**SVGが原本**で、PNG はその焼き直し。SVG は `data/og_svg/` に残るので、
     焼かれた文字列を grep / diff で検証できる。
+
+2026-12-08 の修正（「毎朝52枚を描き直す」の廃止）:
+  1. `as_of`（本文の最終更新日）を、描画時に**ページの JSON-LD dateModified から**埋める。
+     `generated`（描いた日）しか無かったため、12-06 の `--all` で全ページの
+     `generated` が当日に揃い、`as_of` を持たない28ページで page_audit R5 が
+     永久に緑になっていた（＝キービジュアルが古いままでも誰も止めない）。
+  2. 焼いた画像が前回と**バイト一致**なら `generated` を据え置く。中身が変わって
+     いないのに `?v=` を動かすと、CDN・ブラウザ・SNSに取り直させるだけ。
+     これで `--all` を叩いても「変わったカードだけ」URLが動く。
 """
 import json
 import os
@@ -148,6 +157,35 @@ def _version(spec):
     return str(spec.get('generated', '')).replace('-', '')
 
 
+def _page_date(page):
+    """そのページの `dateModified`（JSON-LD）。無ければ None。
+
+    2026-12-08 追加。`generated`（描いた日）だけを台帳に置いていたため、
+    `make_og_cards --all` を叩くと全ページの `generated` が当日に揃い、
+    `as_of` を持たないページでは page_audit R5（キービジュアルの鮮度）が
+    **永久に緑**になっていた（12-08 に実際に28ページで起きた）。
+    カードが「本文のいつ時点を映しているか」は `as_of` で持つ。
+    """
+    path = os.path.join(SITE, page)
+    if not os.path.isfile(path):
+        return None
+    try:
+        with open(path, encoding='utf-8') as fh:
+            html = fh.read()
+    except OSError:
+        return None
+    m = re.search(r'"dateModified"\s*:\s*"(20\d{2}-\d{2}-\d{2})"', html)
+    return m.group(1) if m else None
+
+
+def _md5_of(path):
+    try:
+        with open(path, 'rb') as fh:
+            return __import__('hashlib').md5(fh.read()).hexdigest()
+    except OSError:
+        return None
+
+
 def _wire_page(page, spec):
     """HTMLの og:image / twitter:image / 本文 key-visual を `?v=<generated>` に合わせる。
 
@@ -199,11 +237,39 @@ def _make_og_cards_impl(paths: str = "", all_pages: bool = False,
                          % (k, ' ｜ '.join(bad)))
             continue
         out = os.path.join(OGDIR, spec['image'])
+        before_md5 = _md5_of(out)
+        old_digest = spec.get('digest')
         meta = _render(spec, out)
-        spec['generated'] = today
-        spec['digest'] = __import__('hashlib').sha256(
+        # 2026-12-08: 出てきた画像が前と**バイト一致**なら `generated` を動かさない。
+        #   `?v=` はキャッシュバスターなので、中身が変わっていないのに URL を
+        #   変えるのは無駄（CDN・ブラウザ・SNSに取り直させるだけ）。毎朝
+        #   `--all` を叩く運用が「静かに全部の ?v= を今日にする」原因だった。
+        unchanged = (before_md5 is not None and before_md5 == meta.get('png_md5')
+                     and spec.get('burned_sha') == meta.get('burned_sha'))
+        if unchanged and spec.get('generated'):
+            gen_note = 'generated 据え置き=%s（画素が変わっていない）' % spec['generated']
+        else:
+            spec['generated'] = today
+            gen_note = 'generated=%s' % today
+        new_digest = __import__('hashlib').sha256(
             ('\n'.join([spec.get('kicker', ''), spec.get('title', '')] + spec.get('facts', [])))
             .encode('utf-8')).hexdigest()[:12]
+        spec['digest'] = new_digest
+        # 内容日付（as_of）は「そのカードが本文のいつの時点を映しているか」。
+        #   **文面を直したときだけ**ページの dateModified まで進める。文面を変えずに
+        #   描き直しただけなら据え置く（据え置けば page_audit R5 が「本文が進んだのに
+        #   カードの文面が古い」と言い続ける＝描き直しで緑にしない）。
+        page_day = _page_date(k)
+        spec_changed = new_digest != old_digest
+        if page_day and (spec_changed or not spec.get('as_of')):
+            if spec.get('as_of') != page_day:
+                gen_note += ' / as_of %s→%s' % (spec.get('as_of') or 'なし', page_day)
+                spec['as_of'] = page_day
+        elif not spec.get('as_of'):
+            gen_note += ' / **as_of 不明**（JSON-LD dateModified が読めない。R5が判定できない）'
+        elif not spec_changed and page_day and page_day > str(spec['as_of']):
+            gen_note += (' / as_of は %s のまま（本文 %s が進んでいる。'
+                         'facts を直してから描き直せ）' % (spec['as_of'], page_day))
         # 2026-12-06: 「実際に焼いた文字」とPNGのmd5を台帳に残す。
         #   digest は spec 文面のハッシュで、「spec と画像が合っているか」は見ていない。
         #   burned_sha / png_md5 があれば、フォント無しで「描き直し忘れ」を検出できる。
@@ -221,9 +287,9 @@ def _make_og_cards_impl(paths: str = "", all_pages: bool = False,
             size = -1
         note = (' ｜ 落とした箇条書き %d件（文面を短くしろ）' % len(meta['dropped_facts'])
                 if meta.get('dropped_facts') else '')
-        lines.append('%s -> %s (%d bytes, title=%d, fact=%d, bottom_y=%d)%s / %s'
+        lines.append('%s -> %s (%d bytes, title=%d, fact=%d, bottom_y=%d)%s / %s / %s'
                      % (k, spec['image'], size, meta['title_size'], meta['fact_size'],
-                        meta['bottom_y'], note, wired))
+                        meta['bottom_y'], note, gen_note, wired))
     data['updated'] = today
     json.dump(data, open(OG_SPECS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return '\n'.join(lines) if lines else 'no match'
@@ -233,13 +299,18 @@ def _make_og_cards_impl(paths: str = "", all_pages: bool = False,
 def make_og_cards(paths: str = "", all_pages: bool = False) -> str:
     """og_specs.json の仕様からキービジュアルを描き直し、`?v=` まで配線し、generated を今日（JST）に更新する。
 
+    **描き直すのは「本文が変わったページ」だけ**。`--all` を毎朝叩く必要はない
+    （2026-12-08 の修正で `audit_og_cards` が `?v=<今日>` を要求しなくなった。
+    それまでは毎朝 ERROR 150件を消すために全52枚を描き直していた）。
+    画素が前回と一致したページは `generated` を動かさない（`?v=` を無駄に変えない）。
+
     画像に**日付は焼かない**（SNSのキャッシュに古い日付が残るため。鮮度はHTMLで表明する）。
 
     Args:
         paths: カンマ区切りの**ページパス**（例 "pricing,en/pricing"）。
                パスセグメントの一致で選ぶ（"pricing" は /pricing/ と /en/pricing/ に当たり、
                /image-api-pricing/ には当たらない）。空なら何もしない。
-        all_pages: True で全ページを描き直す。
+        all_pages: True で全ページを描き直す（レイアウト変更など全体に効く時だけ）。
     """
     return _make_og_cards_impl(paths=paths, all_pages=all_pages)
 

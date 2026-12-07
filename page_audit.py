@@ -789,11 +789,23 @@ def audit_html(rel, html, specs=None, facts=None):
         # 2026-11-29: 画像に焼かれているのは「本文の最終更新日（as_of）」で、
         # generated は「描き直した日」。描き直すだけで as_of が動くのは嘘なので、
         # 比較は as_of を優先し、無ければ従来どおり generated を見る（課題230）。
-        gen = _d(spec.get("as_of") or spec.get("generated", ""))
-        if gen and gen < ref:
-            out.append(("ERROR", "R5",
-                        "キービジュアル(%s)が %s のまま。本文の最終更新 %s より古い"
-                        % (spec.get("image"), gen, ref)))
+        # 2026-12-08: generated へのフォールバックを**やめた**。12-06/12-08 に
+        #   make_og_cards --all を叩いた結果、全ページの generated がその日付に
+        #   揃い、as_of を持たない28ページで R5 が永久に緑になった（描き直しただけで
+        #   「本文と一致している」ことになる）。generated は「描いた日」であって
+        #   内容の日付ではないので、無い場合は**判定不能**として名指しする。
+        as_of = _d(spec.get("as_of") or "")
+        if as_of:
+            if as_of < ref:
+                out.append(("ERROR", "R5",
+                            "キービジュアル(%s)が %s のまま。本文の最終更新 %s より古い"
+                            % (spec.get("image"), as_of, ref)))
+        else:
+            out.append(("WARN", "R5",
+                        "キービジュアル(%s)の内容日付 as_of が台帳に無い"
+                        "（generated=%s は描いた日で、内容の日付ではない）。"
+                        "facts を直してから make_og_cards で描き直すと as_of が埋まる"
+                        % (spec.get("image"), spec.get("generated") or "なし")))
     # R5b キービジュアルがあるのに台帳に仕様が無い（2026-11-19 追加）
     #     /timeline/ の画像は og_specs に無く、R5 の検査対象外だったため
     #     「〜2026年10月」のまま誰も気づかなかった。**仕様が無いこと自体**を ERROR にする。

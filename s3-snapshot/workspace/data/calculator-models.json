@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "source": "各プロバイダ公式料金ページでfact確認済み（詳細は /pricing/ の出典欄）",
  "models": [
   {
@@ -224,8 +224,8 @@
    "label": "Anthropic",
    "input": 1.0,
    "output": 5.0,
-   "note": "",
-   "note_en": ""
+   "note": "前世代（現行のHaikuはHaiku 5.5＝$0.10/$0.50）",
+   "note_en": "Previous generation (Haiku 5.5 is current: $0.10/$0.50)"
   },
   {
    "name": "GPT-6 Astra",

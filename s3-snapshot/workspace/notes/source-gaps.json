@@ -133,6 +133,14 @@
     "reasons": {},
     "total": 34
    }
+  },
+  "2026-12-08": {
+   "fetch": {
+    "failed": 0,
+    "names": {},
+    "reasons": {},
+    "total": 9
+   }
   }
  },
  "version": 1

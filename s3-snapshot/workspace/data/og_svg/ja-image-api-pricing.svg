@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub / 画像・動画生成API料金比較 / 単価を「1枚」「1秒」にそろえて横断比較 / Nano Banana 2.1（1K）$0.0336/枚 / Meta Muse Image は $0.01/枚（固定）</title>
+  <title>LLM Data Hub / 画像・動画生成API料金比較 / 単価を「1枚」「1秒」にそろえて横断比較 / Nano Banana 2.1 / 2 Lite（1K）$0.0336/枚 / Meta Muse Image は $0.01/枚（固定）</title>
   <desc>llm.okamomedia.tokyo/image-api-pricing/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -11,11 +11,11 @@
   <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">LLM Data Hub</text>
   <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
   <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">画像・動画生成API料金比較</text>
-  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
-  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">単価を「1枚」「1秒」にそろえて横断比較</text>
-  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
-  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">Nano Banana 2.1（1K）$0.0336/枚</text>
-  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
-  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">Meta Muse Image は $0.01/枚（固定）</text>
+  <circle cx="89" cy="381" r="7" fill="#0f766e"/>
+  <text x="116" y="398" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">単価を「1枚」「1秒」にそろえて横断比較</text>
+  <circle cx="89" cy="433" r="7" fill="#0f766e"/>
+  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Nano Banana 2.1 / 2 Lite（1K）$0.0336/枚</text>
+  <circle cx="89" cy="485" r="7" fill="#0f766e"/>
+  <text x="116" y="502" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Meta Muse Image は $0.01/枚（固定）</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/image-api-pricing/</text>
 </svg>
