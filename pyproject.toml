@@ -3,15 +3,34 @@ name = "akira"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.10"
+# 2026-12-08: >=3.10 から >=3.11 へ。Pillow 13.0.0（critical 4件の修正版）が
+# Python 3.11 以上しか提供していないため。本番イメージは元から python:3.12-slim で、
+# 3.10 で動かしていたのは開発機の .venv だけだった（宣言と実態を合わせた）。
+requires-python = ">=3.11"
 dependencies = [
     "boto3>=1.43.29",
     "google-genai>=1.75.0",
     "mcp>=1.27.2",
     "python-dotenv>=1.2.2",
-    "strands-agents-tools>=0.8.2",
-    "strands-agents[anthropic,gemini,openai,litellm]>=1.43.0",
+    # 2026-12-08: strands-agents-tools 0.9.0 で **shell / editor / file_read /
+    # file_write / image_reader が削除**された（移行先は strands.vended_tools だが、
+    # それは strands-agents 1.69 以降にしか無い）。この5本は日次ランの実行部隊が
+    # 使っているので、移行が済むまで 0.8.x に留める。上げると `from strands_tools
+    # import file_read` が ImportError になり、エンジニア委任が起動しない。
+    "strands-agents-tools>=0.8.2,<0.9",
+    # 上と同じ理由でメジャー/マイナーを固定（1.43 で動作確認済み）。
+    # 上げる時は vended_tools への移行とセットで。
+    "strands-agents[anthropic,gemini,openai,litellm]>=1.43.0,<1.44",
     "fastapi", # LiteLLM DeepSeekプロバイダが内部的に要求（節約モード用）
     "orjson", # LiteLLM DeepSeekプロバイダが内部的に要求（節約モード用）
     "cairosvg>=2.9.1",
 ]
+
+[tool.uv]
+# 2026-12-08: strands-agents-tools 0.8.2 は `pillow<13.0.0` を要求するが、
+# Pillow の critical 4件（CVE-2026-112393 / 112398 / 112900 / 96639）は
+# **13.0.0 でしか直らない**。image_reader が外部URLの画像を Pillow に渡す経路が
+# あるため（`fetch_image_from_url` → `image_reader`）、放置したくない。
+# Pillow 13 は Image API の破壊的変更が無い（12系で非推奨だったものが外れただけ）ため、
+# 制約を上書きして 13 を使う。**上げたら og_card の描画と image_reader を必ず実測**。
+override-dependencies = ["pillow>=13.0.0"]
