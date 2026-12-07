@@ -8,16 +8,16 @@ readme = "README.md"
 # 3.10 で動かしていたのは開発機の .venv だけだった（宣言と実態を合わせた）。
 requires-python = ">=3.11"
 dependencies = [
-    "boto3>=1.43.29",
+    "boto3>=1.44.19",
     "google-genai>=1.75.0",
     "mcp>=1.27.2",
-    "python-dotenv>=1.2.2",
+    "python-dotenv>=1.2.4",
     # 2026-12-08: strands-agents-tools 0.9.0 で **shell / editor / file_read /
     # file_write / image_reader が削除**された（移行先は strands.vended_tools だが、
     # それは strands-agents 1.69 以降にしか無い）。この5本は日次ランの実行部隊が
     # 使っているので、移行が済むまで 0.8.x に留める。上げると `from strands_tools
     # import file_read` が ImportError になり、エンジニア委任が起動しない。
-    "strands-agents-tools>=0.8.2,<0.9",
+    "strands-agents-tools>=0.8.12,<0.9",
     # 上と同じ理由でメジャー/マイナーを固定（1.43 で動作確認済み）。
     # 上げる時は vended_tools への移行とセットで。
     "strands-agents[anthropic,gemini,openai,litellm]>=1.43.0,<1.44",
