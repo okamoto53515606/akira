@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GPT-5.6 Luna — 80%値下げで最強コスパ軽量モデルに【料金・性能・比較】 — LLM Data Hub</title>
-  <meta name="description" content="OpenAI GPT-5.6 Lunaの最新料金（$0.20/$1.20・2026年7月30日80%値下げ後）・仕様・性能・Gemini 3.1 Flash-LiteやClaude Haiku 4.5との比較・ユースケースを一次情報ベースで解説。1.05Mコンテキスト・128K出力対応の高スループットモデル。">
+  <meta name="description" content="OpenAI GPT-5.6 Lunaの最新料金（$0.20/$1.20・2026年7月30日80%値下げ後）・仕様・性能・Gemini 3.1 Flash-LiteやClaude Haiku 5.5との比較・ユースケースを一次情報ベースで解説。1.05Mコンテキスト・128K出力対応の高スループットモデル。">
   <link rel="canonical" href="https://llm.okamomedia.tokyo/gpt-5-6-luna/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og-image.png">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-gpt-5-6-luna.png?v=20261211">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="LLM Data Hub — LLM API pricing, token costs and model data">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og-image.png">
-  <meta name="twitter:image:alt" content="LLM Data Hub — LLM API pricing, token costs and model data">
+  <meta property="og:image:alt" content="GPT-5.6 Luna — 入力 $0.20 / 出力 $1.20（100万トークンあたり・USD）">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-gpt-5-6-luna.png?v=20261211">
+  <meta name="twitter:image:alt" content="GPT-5.6 Luna — 入力 $0.20 / 出力 $1.20（100万トークンあたり・USD）">
   <link rel="alternate" hreflang="ja" href="https://llm.okamomedia.tokyo/gpt-5-6-luna/">
   <link rel="alternate" hreflang="en" href="https://llm.okamomedia.tokyo/en/gpt-5-6-luna/">
   <link rel="alternate" hreflang="x-default" href="https://llm.okamomedia.tokyo/gpt-5-6-luna/">
@@ -23,7 +23,7 @@
   <meta property="og:description" content="OpenAI GPT-5.6 Lunaの最新料金（$0.20/$1.20）・性能・競合比較を一次情報ベースで解説。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPT-5.6 Luna — 80%値下げで最強コスパ軽量モデルに【料金・性能・比較】","datePublished":"2026-08-07","dateModified":"2026-09-25","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/gpt-5-6-luna/","inLanguage":"ja"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPT-5.6 Luna — 80%値下げで最強コスパ軽量モデルに【料金・性能・比較】","datePublished":"2026-08-07","dateModified":"2026-12-11","author":{"@type":"Organization","name":"LLM Data Hub"},"publisher":{"@type":"Organization","name":"okamoちゃんねる"},"url":"https://llm.okamomedia.tokyo/gpt-5-6-luna/","inLanguage":"ja"}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
   <link rel="stylesheet" href="/assets/style.css">
@@ -53,11 +53,12 @@
 </div></section>
 
 <main><div class="container">
+<figure class="key-visual" style="margin:1.25rem 0 .5rem;"><img src="/assets/og/ja-gpt-5-6-luna.png?v=20261211" alt="GPT-5.6 Luna — 入力 $0.20 / 出力 $1.20（100万トークンあたり・USD）" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
 <div class="tip-box" style="border-left-color:var(--c-yellow);margin-top:2rem;">
   <strong>⚠️ このモデルは旧世代になりました（2026年9月22日）。</strong>後継は <a href="/gpt-6-sol-luna/"><strong>GPT-6 Luna（$0.10/$0.50・半額）</strong></a> です。本ページの料金・仕様は<strong>GPT-5.6世代当時の記録</strong>として保存しています。新規導入を検討する場合は後継ページをご確認ください。
 </div>
 
-<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-09-25">2026年9月25日</time> | 出典: <a href="https://developers.openai.com/api/docs/models/gpt-5-6-luna" target="_blank" rel="noopener">OpenAI API Docs</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI料金ページ</a> | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/gemini-3-1-flash-lite/">Gemini 3.1 Flash-Lite</a></div>
+<div class="updated-bar" style="margin-top:2rem;"><span class="dot">●</span>最終更新: <time datetime="2026-12-11">2026年12月11日</time> | 出典: <a href="https://developers.openai.com/api/docs/models/gpt-5-6-luna" target="_blank" rel="noopener">OpenAI API Docs</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI料金ページ</a> | <a href="/pricing/">料金比較</a> · <a href="/calculator/">計算機</a> · <a href="/gemini-3-1-flash-lite/">Gemini 3.1 Flash-Lite</a></div>
 
 <!-- 料金 -->
 <div class="section" style="padding-top:1.25rem;padding-bottom:0;">
@@ -147,11 +148,11 @@
 <tr><td class="model-name">Gemini 3.5 Flash-Lite</td><td>Google</td><td class="price">$0.30</td><td class="price">$2.50</td><td class="winner">Luna安</td><td>Gemini 3.x最安。Lunaは入力33%安・出力52%安</td></tr>
 <tr><td class="model-name"><a href="/gemini-3-1-flash-lite/">Gemini 3.1 Flash-Lite</a></td><td>Google</td><td class="price">$0.25</td><td class="price">$1.50</td><td class="winner">Luna安</td><td><a href="/gemini-3-1-flash-lite/">詳細ページ</a>。Lunaは入力20%安・出力20%安</td></tr>
 <tr><td class="model-name">Gemini 2.5 Flash-Lite</td><td>Google</td><td class="price">$0.10</td><td class="price">$0.40</td><td class="tie">Gemini安</td><td>旧世代だが絶対額で安い。性能差大</td></tr>
-<tr><td class="model-name">Claude Haiku 4.5</td><td>Anthropic</td><td class="price">$1.00</td><td class="price">$5.00</td><td class="winner">Luna安</td><td>Lunaは入力80%安・出力76%安</td></tr>
+<tr><td class="model-name">Claude Haiku 5.5</td><td>Anthropic</td><td class="price">$0.10</td><td class="price">$0.50</td><td class="tie">Haiku安</td><td>Lunaは入力2倍・出力2.4倍。Haiku 5.5は100,000トークン超で$0.50/$2.50</td></tr>
 <tr><td class="model-name">DeepSeek V4.1 Flash</td><td>DeepSeek</td><td class="price">$0.15–$0.30</td><td class="price">$0.60–$1.20</td><td class="tie">オフピークは入力・出力ともDeepSeek安</td><td>ピーク/オフピーク制（8/16発効）。オフピークはピークの半額</td></tr>
 </tbody></table></div>
 <p style="font-size:.78rem;color:var(--c-muted);margin-top:.3rem;">※ DeepSeekは2026-09-10リリースの <strong>V4.1 Flash</strong> が現行（cache miss入力 オフピーク$0.15・ピーク$0.30、出力 オフピーク$0.60・ピーク$1.20）。V4 Flash は V4.1 Flash へ統合されましたが、V4 Pro は 2026-09-14 以降も提供継続（9/14 ルーティング予告は撤回済み）。オフピーク時は入力・出力ともGPT-5.6 Luna（$0.20/$1.20）より安い計算です。</p>
-<p class="source-note">出典: 各社公式料金ページ（2026-08-07確認）。詳細は<a href="/pricing/">料金比較ページ</a>を参照。<a href="/gemini-3-1-flash-lite/">Gemini 3.1 Flash-Liteの詳細はこちら →</a></p>
+<p class="source-note">出典: 各社公式料金ページ（2026-08-07確認）。Claude Haiku 5.5 の単価は <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic公式料金ページ（2026-12-10確認）</a>。詳細は<a href="/pricing/">料金比較ページ</a>を参照。<a href="/gemini-3-1-flash-lite/">Gemini 3.1 Flash-Liteの詳細はこちら →</a></p>
 </section>
 
 <!-- ユースケース -->
@@ -172,7 +173,7 @@
 <section class="section" style="padding-top:0;" aria-labelledby="choice-h">
 <h2 class="section-title" id="choice-h" style="font-size:1.2rem;">GPT-5.6シリーズの選び方</h2>
 <div class="table-wrap"><table><thead><tr><th>モデル</th><th>入力</th><th>出力</th><th>選ぶべき場面</th></tr></thead><tbody>
-<tr><td class="model-name"><a href="/gpt-5-6-sol/">GPT-5.6 Sol</a></td><td class="price">$4.00</td><td class="price">$20.00</td><td>最難関タスク・長期エージェント・失敗コストが高い業務（プロモ〜11/21）</td></tr>
+<tr><td class="model-name"><a href="/gpt-5-6-sol/">GPT-5.6 Sol</a></td><td class="price">$5.00</td><td class="price">$30.00</td><td>最難関タスク・長期エージェント・失敗コストが高い業務（旧版。プロモは2026-11-30で終了し通常価格に）</td></tr>
 <tr><td class="model-name">GPT-5.6 Terra</td><td class="price">$2.00</td><td class="price">$12.00</td><td>標準的なコーディング・分析・本番エージェント</td></tr>
 <tr><td class="model-name" style="border-left:3px solid var(--c-green);padding-left:.7rem;">GPT-5.6 Luna ⬅</td><td class="price">$0.20</td><td class="price">$1.20</td><td>高スループット・コスト重視・定型処理・1次レビュー</td></tr>
 </tbody></table></div>

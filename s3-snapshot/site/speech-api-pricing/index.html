@@ -8,11 +8,11 @@
   <link rel="canonical" href="https://llm.okamomedia.tokyo/speech-api-pricing/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-speech-api-pricing.png?v=20261206">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-speech-api-pricing.png?v=20261211">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="音声API料金比較：TTSと文字起こしを1分あたりに換算（LLM Data Hub）">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-speech-api-pricing.png?v=20261206">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-speech-api-pricing.png?v=20261211">
   <meta name="twitter:image:alt" content="音声API料金比較：TTSと文字起こしを1分あたりに換算（LLM Data Hub）">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/speech-api-pricing/">
@@ -20,7 +20,7 @@
   <meta property="og:description" content="OpenAI・Google・Microsoft・Metaの音声API（TTS・文字起こし）の単価を、per 1M characters／per 1M tokens／per minute／per hourから「1分あたり」「1,000文字あたり」「1時間あたり」に換算して横断比較。換算の前提と公式の逐語を明記。">
   <meta property="og:site_name" content="LLM Data Hub">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "音声API料金比較【2026年12月版】TTS・文字起こしを「1分あたり」に正規化", "datePublished": "2026-11-15", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "LLM Data Hub"}, "publisher": {"@type": "Organization", "name": "okamoちゃんねる"}, "url": "https://llm.okamomedia.tokyo/speech-api-pricing/", "inLanguage": "ja", "isAccessibleForFree": true, "description": "OpenAI・Google・Microsoft・Metaの音声API（TTS・文字起こし）の単価を、per 1M characters／per 1M tokens／per minute／per hourから「1分あたり」「1,000文字あたり」「1時間あたり」に換算して横断比較。換算の前提と公式の逐語を明記。"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "音声API料金比較【2026年12月版】TTS・文字起こしを「1分あたり」に正規化", "datePublished": "2026-11-15", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "LLM Data Hub"}, "publisher": {"@type": "Organization", "name": "okamoちゃんねる"}, "url": "https://llm.okamomedia.tokyo/speech-api-pricing/", "inLanguage": "ja", "isAccessibleForFree": true, "description": "OpenAI・Google・Microsoft・Metaの音声API（TTS・文字起こし）の単価を、per 1M characters／per 1M tokens／per minute／per hourから「1分あたり」「1,000文字あたり」「1時間あたり」に換算して横断比較。換算の前提と公式の逐語を明記。"}</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTH8T0ECG2"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MTH8T0ECG2');</script>
   <link rel="stylesheet" href="/assets/style.css">
@@ -48,7 +48,7 @@
 <header class="site-header"><div class="header-inner"><a href="/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="メインナビゲーション"><a href="/" class="nav-link">ホーム</a><a href="/pricing/" class="nav-link">料金比較</a><a href="/calculator/" class="nav-link">トークン計算機</a><a href="/timeline/" class="nav-link">リリース年表</a><a href="/china-ai/" class="nav-link">中国AI</a><a href="/multimodal/" class="nav-link">マルチモーダル</a><a href="/mai/" class="nav-link">MS AI (MAI)</a><a href="/glossary/" class="nav-link">用語説明</a></nav></div></header>
 <main>
 <div class="container" style="padding-top:2rem;">
-<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-speech-api-pricing.png?v=20261206" alt="このページの内容を1枚にまとめた画像" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-speech-api-pricing.png?v=20261211" alt="このページの内容を1枚にまとめた画像" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
 
 <h1 class="section-title" style="font-size:1.6rem;">音声API料金比較 <span style="font-size:1rem;font-weight:500;color:var(--c-muted);">【2026年12月版】</span></h1>
 <p style="font-size:.9rem;background:var(--c-surface2);border:1px solid var(--c-border);border-radius:6px;padding:.6rem .9rem;"><strong>このページの範囲</strong>: 読み上げ（TTS）と文字起こし（STT）の単価を<strong>「1分」「1時間」にそろえて</strong>並べます。課金単位が4種類（1M文字・1Mトークン・1分・1時間）に分かれているため、そのままでは比べられません。換算の前提は折りたたみに明記しています（各社公式ページを2026-11-15に取得）。</p>
@@ -62,14 +62,14 @@
       <li><a href="#sec-3">読み上げ（TTS）</a></li>
       <li><a href="#sec-4">文字起こし（STT）</a></li>
       <li><a href="#sec-5">注意（4点）</a></li>
-      <li><a href="#sec-6">出典（最終確認: 2026-12-03）</a></li>
+      <li><a href="#sec-6">出典（最終確認: 2026-12-11）</a></li>
     </ol>
   </nav>
 </div>
 <section class="section" style="padding-top:1rem;">
 <div class="conclusion"><h2 class="section-title" style="font-size:1.15rem;margin-top:0;" id="sec-1">結論（3行）</h2><ul>
 <li><strong>日本語ナレーション</strong> → <strong>MAI-Voice-2.1-Flash（$0.0045/分）</strong>。OpenAI tts-1 も同額だが <strong>Deprecated</strong> なので現行では選ばない。</li>
-<li><strong>文字起こし（録音ファイル）</strong> → <strong>MAI-Transcribe-2（$0.10/時間）</strong>。年末までの期間限定価格。次点は Meta Muse Voice Transcribe の $0.18/時間。</li>
+<li><strong>文字起こし（録音ファイル）</strong> → <strong>MAI-Transcribe-2（$0.10/時間）</strong>。年末までの期間限定価格。Google の現行は <strong>Gemini Transcribe 1（$0.19/時間）</strong>で、前世代の 3.5 Transcribe（$0.30/時間）より37%安い。Meta Muse Voice Transcribe は $0.18/時間。</li>
 <li><strong>リアルタイム対話</strong> → <strong>Gemini 4 Live</strong> は音声 入力 $0.0045/分・出力 $0.018/分、同時通訳専用の <strong>Gemini 4 Live Translate</strong> は入出力合計で実効 約$0.0368/分（2026-12-02公開）。録音ファイルの処理と<strong>同じ表で比べない</strong>。</li>
 </ul></div>
 
@@ -130,6 +130,8 @@
 <div class="table-wrap"><table>
 <thead><tr><th>モデル</th><th>課金単位</th></tr></thead>
 <tbody>
+<tr><td><strong>Gemini Transcribe 1</strong></td><td>トークン</td></tr>
+<tr><td><strong>Gemini Transcribe Live 1</strong></td><td>トークン</td></tr>
 <tr><td>MAI-Transcribe-2</td><td>時間</td></tr>
 <tr><td>Meta Muse Voice Transcribe</td><td>時間（秒単位・切り捨て）</td></tr>
 <tr><td>Gemini 3.5 Transcribe</td><td>トークン</td></tr>
@@ -144,14 +146,18 @@
 <thead><tr><th>モデル</th><th>1時間</th><th>状態</th></tr></thead>
 <tbody>
 <tr><td>MAI-Transcribe-2</td><td>$0.10</td><td>年末までの期間限定</td></tr>
+<tr><td><strong>Gemini Transcribe 1</strong></td><td>$0.11（目安$0.19）</td><td>現行（2026-12-10公開）</td></tr>
 <tr><td>Meta Muse Voice Transcribe</td><td>$0.18</td><td>現行</td></tr>
-<tr><td>Gemini 3.5 Transcribe</td><td>$0.18（目安$0.30）</td><td>現行</td></tr>
-<tr><td>Gemini 3.5 Transcribe Live</td><td>$0.30（目安$0.54）</td><td>現行（双方向）</td></tr>
+<tr><td><strong>Gemini Transcribe Live 1</strong></td><td>$0.23（目安$0.38）</td><td>現行（双方向・2026-12-10公開）</td></tr>
 <tr><td>MAI-Transcribe-2-Streaming</td><td>$0.54</td><td>年内の導入価格</td></tr>
 <tr><td>OpenAI gpt-live-transcribe</td><td>$1.02</td><td>現行</td></tr>
+<tr><td>Gemini 3.5 Transcribe</td><td>$0.18（目安$0.30）</td><td>旧版（前世代）</td></tr>
+<tr><td>Gemini 3.5 Transcribe Live</td><td>$0.30（目安$0.54）</td><td>旧版（前世代）</td></tr>
 </tbody></table></div>
 
-<h3 id="live-s2s" style="font-size:1.05rem;margin:1.5rem 0 .6rem;">音声⇄音声（リアルタイム対話・同時通訳）</h3><p class="section-sub">音声を入れて音声を返すモデルは、上の「文字起こし」とも「読み上げ」とも課金の軸が違います。<strong>Gemini 4 Live 系は入力と出力の両方に音声トークン単価がかかる</strong>ので、1分あたりに直して並べます（音声トークンは1秒=25トークン・Google公式の注記）。</p><div class="table-wrap"><table><thead><tr><th>モデル</th><th>単価（USD）</th><th>1分あたり</th><th>状態</th></tr></thead><tbody><tr><td><strong>Gemini 4 Live</strong><br><small>Live API・テキスト入出力あり</small></td><td>音声 入力 $3.00（$0.0045/分）<br>音声 出力 $12.00（$0.018/分）<br><small>テキストは 入力 $0.75 / 出力 $4.50（per 1M tokens）</small></td><td>入力 $0.0045<br>出力 $0.018</td><td>現行（2026-12-02公開）</td></tr><tr><td><strong>Gemini 4 Live Translate</strong><br><small>同時通訳専用（音声のみ）</small></td><td>音声 入力 $3.50（$0.0053/分）<br>音声 出力 $21.00（$0.0315/分）<br><small>入出力合計で実効 約$0.0368/分</small></td><td>入力 $0.0053<br>出力 $0.0315<br><small>合計 約$0.0368</small></td><td>現行（2026-12-02公開）</td></tr></tbody></table></div><p class="source-note">Gemini 4 Live の音声以外（入力 text $0.75・出力 text $4.50、画像・動画 入力 $1.00）は <a href="/multimodal/">マルチモーダル対応一覧</a> と <a href="/pricing/">料金比較</a> に載せています。前世代の Gemini 3.8 Live 系（入力 text $0.75・音声 $3.00／出力 text $4.50・音声 $12.00）は同じ単価体系のまま <a href="/multimodal/">マルチモーダル対応一覧</a> に残しています。出典: <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API Pricing</a>（2026-12-03取得）· <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">リリースノート（2026-12-02）</a></p>
+
+<p class="source-note">Gemini Transcribe 1 は 3.5 Transcribe の後継（drop-in upgrade）で、単価は37%安い（実効 $0.005/分 → $0.0032/分）。入力が音声だけのモデルなので1時間あたりは「音声入力だけ」と「出力テキスト込みの目安」を併記しています（Google公式は25トークン/秒で入力$0.0019/分・出力$0.0013/分と明記）。出典: <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API Pricing</a>（2026-12-11取得）· <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">リリースノート（2026-12-10）</a></p>
+<h3 id="live-s2s" style="font-size:1.05rem;margin:1.5rem 0 .6rem;">音声⇄音声（リアルタイム対話・同時通訳）</h3><p class="section-sub">音声を入れて音声を返すモデルは、上の「文字起こし」とも「読み上げ」とも課金の軸が違います。<strong>Gemini 4 Live 系は入力と出力の両方に音声トークン単価がかかる</strong>ので、1分あたりに直して並べます（音声トークンは1秒=25トークン・Google公式の注記）。</p><div class="table-wrap"><table><thead><tr><th>モデル</th><th>単価（USD）</th><th>1分あたり</th><th>状態</th></tr></thead><tbody><tr><td><strong>Gemini 4 Live</strong><br><small>Live API・テキスト入出力あり</small></td><td>音声 入力 $3.00（$0.0045/分）<br>音声 出力 $12.00（$0.018/分）<br><small>テキストは 入力 $0.75 / 出力 $4.50（per 1M tokens）</small></td><td>入力 $0.0045<br>出力 $0.018</td><td>現行（2026-12-02公開）</td></tr><tr><td><strong>Gemini 4 Live Translate</strong><br><small>同時通訳専用（音声のみ）</small></td><td>音声 入力 $3.50（$0.0053/分）<br>音声 出力 $21.00（$0.0315/分）<br><small>入出力合計で実効 約$0.0368/分</small></td><td>入力 $0.0053<br>出力 $0.0315<br><small>合計 約$0.0368</small></td><td>現行（2026-12-02公開）</td></tr></tbody></table></div><p class="source-note">Gemini 4 Live の音声以外（入力 text $0.75・出力 text $4.50、画像・動画 入力 $1.00）は <a href="/multimodal/">マルチモーダル対応一覧</a> と <a href="/pricing/">料金比較</a> に載せています。前世代の Gemini 3.8 Live 系（入力 text $0.75・音声 $3.00／出力 text $4.50・音声 $12.00）は同じ単価体系のまま <a href="/multimodal/">マルチモーダル対応一覧</a> に残しています。出典: <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API Pricing</a>（2026-12-11取得）· <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">リリースノート（2026-12-02）</a></p>
 
 <h2 class="section-title" style="font-size:1.15rem;" id="sec-5">注意（4点）</h2>
 <ul>
@@ -171,13 +177,13 @@
 <blockquote class="verb">Audio tokens correspond to 25 tokens per second of audio.<br>— ai.google.dev/gemini-api/docs/pricing（2026-11-15取得）</blockquote>
 </details>
 
-<h2 class="section-title" style="font-size:1.15rem;" id="sec-6">出典（最終確認: 2026-12-03）</h2>
+<h2 class="section-title" style="font-size:1.15rem;" id="sec-6">出典（最終確認: 2026-12-11）</h2>
 <ul>
 <li><a href="https://openai.com/api/pricing/" target="_blank" rel="noopener">OpenAI API Pricing</a></li>
 <li><a href="https://platform.openai.com/docs/models/tts-1" target="_blank" rel="noopener">OpenAI tts-1（Deprecated 表記）</a></li>
 <li><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API Pricing</a></li>
 <li><a href="https://learn.microsoft.com/azure/ai-foundry/" target="_blank" rel="noopener">Microsoft Foundry（MAI-Voice / Transcribe）</a></li>
-<li><a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Gemini API release notes</a>（Gemini 4 Live 系の公開は2026-12-02）</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Gemini API release notes</a>（Gemini 4 Live 系の公開は2026-12-02、Gemini Transcribe 1 系は2026-12-10）</li>
 </ul>
 </section>
 </div>

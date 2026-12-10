@@ -8,11 +8,11 @@
   <link rel="canonical" href="https://llm.okamomedia.tokyo/image-api-pricing/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-image-api-pricing.png?v=20261206">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/ja-image-api-pricing.png?v=20261208">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="画像・動画生成API料金比較：1枚・1秒に揃えて読む（LLM Data Hub）">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-image-api-pricing.png?v=20261206">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/ja-image-api-pricing.png?v=20261208">
   <meta name="twitter:image:alt" content="画像・動画生成API料金比較：1枚・1秒に揃えて読む（LLM Data Hub）">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/image-api-pricing/">
@@ -45,7 +45,7 @@
 <header class="site-header"><div class="header-inner"><a href="/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="メインナビゲーション"><a href="/" class="nav-link">ホーム</a><a href="/pricing/" class="nav-link">料金比較</a><a href="/calculator/" class="nav-link">トークン計算機</a><a href="/timeline/" class="nav-link">リリース年表</a><a href="/china-ai/" class="nav-link">中国AI</a><a href="/multimodal/" class="nav-link">マルチモーダル</a><a href="/mai/" class="nav-link">MS AI (MAI)</a><a href="/glossary/" class="nav-link">用語説明</a></nav></div></header>
 <main>
 <div class="container" style="padding-top:2rem;">
-<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-image-api-pricing.png?v=20261206" alt="このページの内容を1枚にまとめた画像" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/ja-image-api-pricing.png?v=20261208" alt="このページの内容を1枚にまとめた画像" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
 
 <h1 class="section-title" style="font-size:1.6rem;">画像・動画生成APIの料金比較 <span style="font-size:1rem;font-weight:500;color:var(--c-muted);">【2026年11月版】</span></h1>
 <p style="font-size:.9rem;background:var(--c-surface2);border:1px solid var(--c-border);border-radius:6px;padding:.6rem .9rem;"><strong>このページの範囲</strong>: 画像生成・動画生成APIの単価を<strong>「1枚あたり」「1秒あたり」</strong>にそろえて並べます。課金単位は3種類（1枚・1Mトークン・1秒）に分かれており、そのままでは比べられません。1枚あたりの換算値は<strong>各社公式が明記している数字だけ</strong>を使い、当サイトで独自にトークン数を見積もった箇所はありません（各社公式ページを2026-11-15に取得）。</p>
@@ -69,7 +69,7 @@
 <li><strong>トークン課金のモデルで1枚あたりの換算値を公開しているのはGoogleだけ</strong>（Metaは固定の1枚単価を公開）。Nano Banana 2.1 は1K（1024×1024px）で<strong>$0.0336/枚</strong>、Nano Banana Pro は1K/2Kで<strong>$0.134/枚</strong>。一方Metaの Muse Image は<strong>$0.01/枚の固定</strong>で、公表単価の中では最も安い（品質は別問題）。</li>
 <li><strong>MicrosoftのMAI-Imageは出力トークン単価が$19〜$106/1M</strong>と5倍以上ひらく。ただし1枚あたりのトークン数が公開されていないため、1枚単価は公式の計算機で試算するまで確定しません。</li>
 <li><strong>動画は別表</strong>。Gemini Omni 1.2 Flash は720pで<strong>約$0.07/秒（10秒で約$0.70）</strong>が公式の換算値。OpenAIの料金ページに動画生成モデルの単価行は見当たらず、Googleの「Veo」名のモデルも現行料金ページには記載がないため<strong>未確認</strong>として扱います。</li>
-</ul></div>
+<li><strong>2026-12-08 に Nano Banana 3 が一般提供（GA）</strong>。画像出力の単価は Nano Banana 2.1 と同じ $30/1M（1K=$0.0336・4K=$0.113）で、解像度が<strong>8K（$0.3402）</strong>まで広がり、透明PNG・レイヤー分解・レイヤードSVG生成に対応しました。無料枠はなく、2.1 は廃止予告なしで併売されています。</li> </ul></div>
 
 <div class="tint"><h2 class="section-title" style="font-size:1.15rem;" id="sec-2">なぜ単位が3つに分かれるのか</h2>
 <div class="diagram">
@@ -83,7 +83,7 @@
   <div class="diagram-note">「$30/1Mトークン」と「$0.01/枚」をそのまま並べても、どちらが高いかは決まりません。1枚あたり何トークン消費するかが分かって初めて比較できます。</div>
 </div>
 <ul>
-<li><strong>画像は「出力トークン」課金が主流</strong>（Google・Microsoft・OpenAI）。トークン数は解像度と品質で変わるため、同じ「$30/1M」でも1枚単価は変わります。Googleは1K＝1,120トークン、4K＝3,780トークンと公表しています（Nano Banana 2.1）。</li>
+<li><strong>画像は「出力トークン」課金が主流</strong>（Google・Microsoft・OpenAI）。トークン数は解像度と品質で変わるため、同じ「$30/1M」でも1枚単価は変わります。Googleは1K＝1,120トークン、4K＝3,780トークン、8K＝11,340トークンと公表しています（Nano Banana 3）。</li>
 <li><strong>Metaだけが「1枚 $0.01」の固定単価</strong>。単価が読める代わりに、解像度や品質ごとの値段の差は表からは分かりません。</li>
 <li><strong>動画は「出力トークン×秒数」</strong>。実質は秒課金なので、Googleは注記で秒あたり換算を出しています。</li>
 <li><strong>入力側は別単価</strong>。参照画像を何度も入れる編集用途では入力が効きます（Nano Banana Pro は入力画像 560トークン＝$0.0011/枚）。</li>
@@ -95,7 +95,7 @@
 <div class="table-wrap"><table class="cmp-table">
 <thead><tr><th>モデル（提供元）</th><th>課金単位の公式単価</th><th>1枚あたり</th><th>状態</th></tr></thead>
 <tbody>
-<tr><td>Nano Banana 2.1（Google）</td><td>$30 / 1M画像出力トークン</td><td>$0.0336（1K）<br>$0.0504（2K）<br>$0.113（4K）<span class="na">※公式換算</span></td><td>現行</td></tr>
+<tr><td><strong>Gemini Nano Banana 3</strong>（Google・<code>gemini-nano-banana-3</code>）</td><td>$30 / 1M画像出力トークン</td><td>$0.0336（1K）<br>$0.0504（2K）<br>$0.113（4K）<br>$0.3402（8K）<span class="na">※公式換算</span></td><td>現行（有料枠のみ）</td></tr> <tr><td>Nano Banana 2.1（Google）</td><td>$30 / 1M画像出力トークン</td><td>$0.0336（1K）<br>$0.0504（2K）<br>$0.113（4K）<span class="na">※公式換算</span></td><td>現行</td></tr>
 <tr><td>Nano Banana 2 Lite ＝ Gemini 3.1 Flash Lite Image（Google）</td><td>$30 / 1M画像出力トークン</td><td>$0.0336（1K）<span class="na">※公式換算</span></td><td>現行</td></tr>
 <tr><td>Nano Banana Pro ＝ Gemini 3 Pro Image（Google）</td><td>$120 / 1M画像出力トークン</td><td>$0.134（1K・2K）<br>$0.24（4K）<span class="na">※公式換算</span></td><td>現行</td></tr>
 <tr><td>Nano Banana 2 ＝ Gemini 3.1 Flash Image（Google）</td><td>$60 / 1M画像出力トークン</td><td>$0.067（1K）<br>$0.101（2K）<br>$0.151（4K）<span class="na">※公式換算</span></td><td>現行</td></tr>
@@ -116,7 +116,7 @@
 <p style="font-size:.88rem;color:var(--c-muted);margin:.9rem 0 .2rem;">1K画像の1枚単価で見る（公式換算値のあるものだけ）</p>
 <div class="bars">
   <div class="bar-row"><span>Meta Muse Image（固定）</span><span class="bar-track"><span class="bar-fill" style="width:9%"></span></span><span>$0.01</span></div>
-  <div class="bar-row"><span>Nano Banana 2.1 / 2 Lite（1K）</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span>$0.0336</span></div>
+  <div class="bar-row"><span>Nano Banana 3 / 2.1 / 2 Lite（1K）</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span>$0.0336</span></div>
   <div class="bar-row"><span>Nano Banana（2.5 Flash Image）</span><span class="bar-track"><span class="bar-fill muted" style="width:35%"></span></span><span>$0.039</span></div>
   <div class="bar-row"><span>Nano Banana 2（1K）</span><span class="bar-track"><span class="bar-fill" style="width:60%"></span></span><span>$0.067</span></div>
   <div class="bar-row"><span>Nano Banana Pro（1K・2K）</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span>$0.134</span></div>
@@ -128,7 +128,7 @@
 <thead><tr><th>モデル（提供元）</th><th>課金単位の公式単価</th><th>秒あたり</th><th>状態</th></tr></thead>
 <tbody>
 <tr><td>Gemini Omni 1.2 Flash（Google）</td><td>$12 / 1M映像出力トークン<br><span class="na">入力 $1.50</span></td><td>720p 約$0.07<br>1080p 約$0.104<br>4K 約$0.209<span class="na">※公式換算</span></td><td>現行（有料枠・最大15秒）</td></tr>
-<tr><td>Gemini Omni 1.1 Flash（Google）</td><td>$17.50 / 1M映像出力トークン</td><td>720p 約$0.10<span class="na">※公式換算</span></td><td><span class="na">2026-12-03から1.2へ自動ルーティング</span></td></tr>
+<tr><td>Gemini Omni 1.1 Flash（Google）</td><td>$17.50 / 1M映像出力トークン</td><td>720p 約$0.10<span class="na">※公式換算</span></td><td><span class="na">旧版（2026-12-10から1.2へ自動ルーティング）</span></td></tr>
 <tr><td>Veo 系（Google）</td><td><span class="na">—</span></td><td><span class="na">—</span></td><td><span class="na">現行料金ページに記載なし（未確認）</span></td></tr>
 <tr><td>OpenAIの動画生成モデル</td><td><span class="na">—</span></td><td><span class="na">—</span></td><td><span class="na">現行料金ページに単価行なし（未確認）</span></td></tr>
 </tbody></table></div>
@@ -137,7 +137,7 @@
 <h2 class="section-title" style="font-size:1.15rem;" id="sec-5">注意（4点）</h2>
 <ul>
 <li><strong>MAI-Image-2.6 / 2.6-Flash の単価はブログにしか載っていません</strong>。Azureの「Foundry Models pricing」表は今回も MAI-Image-2 / 2-Efficient / 2.5 / 2.5 Flash / 2.5 Pro の5行で、2.6 は未反映でした。契約前に必ずFoundryの価格ページで再確認してください。</li>
-<li><strong>Googleの1枚単価は解像度で3倍以上変わります</strong>（Nano Banana 2.1：1K $0.0336 ↔ 4K $0.113）。「1枚$0.03」で見積もると、4K運用で請求が3倍になります。</li>
+<li><strong>Googleの1枚単価は解像度で10倍変わります</strong>（Nano Banana 3：1K $0.0336 ↔ 4K $0.113 ↔ 8K $0.3402）。「1枚$0.03」で見積もると、8K運用で請求が10倍になります。</li>
 <li><strong>GPT-Image-2.6 の1枚単価は公式の計算機で確認が必要</strong>。公開されているのは$30/1M画像出力トークンで、1枚あたりのトークン数の固定表があるのは gpt-image-2 より前のモデルです。</li>
 <li><strong>Batch（非同期）は概ね半額</strong>（Google $15/1M、OpenAI $15/1M）。速度要件が無い処理はBatch前提で見積もってください。</li>
 </ul>

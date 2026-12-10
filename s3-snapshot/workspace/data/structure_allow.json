@@ -15,5 +15,13 @@
  "en/qwen-3-8-flash/index.html": {
   "sections": 7,
   "why": "ja と同一の比較セクションを英語版にも新設（日英同格）"
+ },
+ "batch-api-pricing/index.html": {
+  "sections": 10,
+  "why": "2026-12-11: OpenAIの処理階層（Batch/Flex/Fast=旧Priority）と gpt-5.6-sol の階層別単価を、既存の横断比較とは別の独立セクションとして新設（9→10）。既存セクションは各社の割引率比較のまま。okamo依頼 SOL-BATCH-PRICE 由来。"
+ },
+ "en/batch-api-pricing/index.html": {
+  "sections": 10,
+  "why": "ja と同一の階層セクションを英語版にも新設（9→10、日英同格）"
  }
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub · Speech API pricing / Speech API Pricing / TTS normalised to one minute, STT to one hour / MAI-Voice-2.1-Flash $0.0045/min / MAI-Transcribe-2 $0.10/hour (promo to year end)</title>
+  <title>LLM Data Hub · Speech API pricing / Speech API Pricing / TTS normalised to one minute, STT to one hour / Gemini Transcribe 1 effective $0.19/hour ($0.0032/min) / Gemini Transcribe Live 1 streaming, effective $0.38/hour</title>
   <desc>llm.okamomedia.tokyo/en/speech-api-pricing/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -14,8 +14,8 @@
   <circle cx="89" cy="381" r="7" fill="#0f766e"/>
   <text x="116" y="398" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">TTS normalised to one minute, STT to one hour</text>
   <circle cx="89" cy="433" r="7" fill="#0f766e"/>
-  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">MAI-Voice-2.1-Flash $0.0045/min</text>
+  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini Transcribe 1 effective $0.19/hour ($0.0032/min)</text>
   <circle cx="89" cy="485" r="7" fill="#0f766e"/>
-  <text x="116" y="502" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">MAI-Transcribe-2 $0.10/hour (promo to year end)</text>
+  <text x="116" y="502" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini Transcribe Live 1 streaming, effective $0.38/hour</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/en/speech-api-pricing/</text>
 </svg>

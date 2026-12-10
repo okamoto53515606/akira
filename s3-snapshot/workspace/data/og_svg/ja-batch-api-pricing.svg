@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub / Batch API 割引 / Batch API割引の横断比較 / OpenAI・Anthropic・Google は 50%減（通常比） / xAI は 20%減、Moonshot は標準の60%、DeepSeek はオフピーク半額 / 締切・保持期間・上限を公式ページの逐語で整理</title>
+  <title>LLM Data Hub / Batch API 割引 / Batch API割引の横断比較 / OpenAI は Batch・Flex が 50%減、Fast（旧Priority）は 2倍 / gpt-5.6-sol: 標準 $5 → Batch・Flex $2.50 / Fast $10 / Anthropic・Google は 50%減、xAI 20%減、Moonshot 60%</title>
   <desc>llm.okamomedia.tokyo/batch-api-pricing/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -11,11 +11,11 @@
   <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">LLM Data Hub / Batch API 割引</text>
   <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
   <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">Batch API割引の横断比較</text>
-  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
-  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">OpenAI・Anthropic・Google は 50%減（通常比）</text>
-  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
-  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">xAI は 20%減、Moonshot は標準の60%、DeepSeek はオフピーク半額</text>
-  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
-  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">締切・保持期間・上限を公式ページの逐語で整理</text>
+  <circle cx="89" cy="381" r="7" fill="#0f766e"/>
+  <text x="116" y="398" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">OpenAI は Batch・Flex が 50%減、Fast（旧Priority）は 2倍</text>
+  <circle cx="89" cy="433" r="7" fill="#0f766e"/>
+  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">gpt-5.6-sol: 標準 $5 → Batch・Flex $2.50 / Fast $10</text>
+  <circle cx="89" cy="485" r="7" fill="#0f766e"/>
+  <text x="116" y="502" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Anthropic・Google は 50%減、xAI 20%減、Moonshot 60%</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/batch-api-pricing/</text>
 </svg>

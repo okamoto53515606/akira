@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub · 2026年11月版 / 音声API料金比較 / TTSは「1分」、文字起こしは「1時間」に統一 / MAI-Voice-2.1-Flash $0.0045/分 / MAI-Transcribe-2 $0.10/時間（年末までの期間限定）</title>
+  <title>LLM Data Hub · 音声API料金 / 音声API料金比較 / TTSは「1分」、文字起こしは「1時間」に統一 / Gemini Transcribe 1 実効 $0.19/時間（$0.0032/分） / Gemini Transcribe Live 1 双方向で実効 $0.38/時間</title>
   <desc>llm.okamomedia.tokyo/speech-api-pricing/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -8,14 +8,14 @@
   </linearGradient></defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect x="0" y="0" width="1200" height="10" fill="#0f766e"/>
-  <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">LLM Data Hub · 2026年11月版</text>
+  <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">LLM Data Hub · 音声API料金</text>
   <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
   <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">音声API料金比較</text>
-  <circle cx="89" cy="418" r="7" fill="#0f766e"/>
-  <text x="116" y="431" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">TTSは「1分」、文字起こしは「1時間」に統一</text>
-  <circle cx="89" cy="461" r="7" fill="#0f766e"/>
-  <text x="116" y="474" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">MAI-Voice-2.1-Flash $0.0045/分</text>
-  <circle cx="89" cy="504" r="7" fill="#0f766e"/>
-  <text x="116" y="517" font-family="Noto Sans JP" font-size="26" font-weight="400" fill="#e8f0f8" xml:space="preserve">MAI-Transcribe-2 $0.10/時間（年末までの期間限定）</text>
+  <circle cx="89" cy="381" r="7" fill="#0f766e"/>
+  <text x="116" y="398" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">TTSは「1分」、文字起こしは「1時間」に統一</text>
+  <circle cx="89" cy="433" r="7" fill="#0f766e"/>
+  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini Transcribe 1 実効 $0.19/時間（$0.0032/分）</text>
+  <circle cx="89" cy="485" r="7" fill="#0f766e"/>
+  <text x="116" y="502" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini Transcribe Live 1 双方向で実効 $0.38/時間</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/speech-api-pricing/</text>
 </svg>

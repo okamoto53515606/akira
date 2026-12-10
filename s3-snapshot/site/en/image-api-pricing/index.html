@@ -8,11 +8,11 @@
   <link rel="canonical" href="https://llm.okamomedia.tokyo/en/image-api-pricing/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/en-image-api-pricing.png?v=20261206">
+  <meta property="og:image" content="https://llm.okamomedia.tokyo/assets/og/en-image-api-pricing.png?v=20261208">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Image and video generation API pricing normalised per image and per second (LLM Data Hub)">
-  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/en-image-api-pricing.png?v=20261206">
+  <meta name="twitter:image" content="https://llm.okamomedia.tokyo/assets/og/en-image-api-pricing.png?v=20261208">
   <meta name="twitter:image:alt" content="Image and video generation API pricing normalised per image and per second (LLM Data Hub)">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://llm.okamomedia.tokyo/en/image-api-pricing/">
@@ -45,7 +45,7 @@
 <header class="site-header"><div class="header-inner"><a href="/en/" class="site-logo"><img src="/logo.svg" class="logo-icon" alt="" width="22" height="22" aria-hidden="true">LLM Data Hub</a><nav aria-label="Main navigation"><a href="/en/" class="nav-link">Home</a><a href="/en/pricing/" class="nav-link">Pricing</a><a href="/en/calculator/" class="nav-link">Token calculator</a><a href="/en/timeline/" class="nav-link">Timeline</a><a href="/en/china-ai/" class="nav-link">China AI</a><a href="/en/multimodal/" class="nav-link">Multimodal</a><a href="/en/mai/" class="nav-link">MS AI (MAI)</a><a href="/en/glossary/" class="nav-link">Glossary</a></nav></div></header>
 <main>
 <div class="container" style="padding-top:2rem;">
-<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/en-image-api-pricing.png?v=20261206" alt="A single image summarising this page" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
+<figure class="key-visual" style="margin:1.5rem 0 .5rem;"><img src="/assets/og/en-image-api-pricing.png?v=20261208" alt="A single image summarising this page" width="1200" height="630" loading="eager" decoding="async" style="width:100%;max-width:900px;height:auto;display:block;margin:0 auto;border:1px solid var(--c-border);border-radius:var(--r-md);"></figure>
 
 <h1 class="section-title" style="font-size:1.6rem;">Image &amp; Video Generation API Pricing <span style="font-size:1rem;font-weight:500;color:var(--c-muted);">[Nov 2026]</span></h1>
 <p style="font-size:.9rem;background:var(--c-surface2);border:1px solid var(--c-border);border-radius:6px;padding:.6rem .9rem;"><strong>Scope of this page</strong>: image and video generation rates, placed on a common <strong>per-image and per-second</strong> basis. Billing units come in three shapes (per image, per 1M tokens, per second), which cannot be compared as published. Every per-image figure below is <strong>the provider's own published conversion</strong>; we do not estimate token counts ourselves (all provider pages retrieved 2026-11-15).</p>
@@ -69,7 +69,7 @@
 <li><strong>Among token-billed models, only Google publishes per-image conversions</strong> (Meta publishes a flat per-image price). Nano Banana 2.1 is <strong>$0.0336 per 1K image</strong> (1024x1024px); Nano Banana Pro is <strong>$0.134</strong> at 1K/2K. Meta's Muse Image is a flat <strong>$0.01 per image</strong> — the cheapest published figure here (quality is a separate question).</li>
 <li><strong>Microsoft's MAI-Image output rates run from $19 to $106 per 1M tokens</strong> — a 5x spread. Tokens per image are not published, so the per-image cost stays unknown until you run Microsoft's own calculator.</li>
 <li><strong>Video belongs in its own table.</strong> Gemini Omni 1.2 Flash works out at <strong>about $0.07 per second at 720p</strong> (about $0.70 for a 10s clip) per Google's own conversion. OpenAI's pricing page lists no video generation rates, and no "Veo"-named model appears on Google's current pricing page, so both stay <strong>unconfirmed</strong>.</li>
-</ul></div>
+<li><strong>Nano Banana 3 went GA on 2026-12-08</strong> at the same image output rate as Nano Banana 2.1 ($30 per 1M: $0.0336 at 1K, $0.113 at 4K) but with <strong>8K ($0.3402)</strong> output plus native alpha, layer decomposition and layered SVG. No free tier; 2.1 stays available with no announced shutdown.</li> </ul></div>
 
 <div class="tint"><h2 class="section-title" style="font-size:1.15rem;" id="sec-2">Why there are three units</h2>
 <div class="diagram">
@@ -83,7 +83,7 @@
   <div class="diagram-note">Putting "$30 per 1M tokens" next to "$0.01 per image" tells you nothing until you know how many tokens one image consumes.</div>
 </div>
 <ul>
-<li><strong>Images are billed as output tokens</strong> (Google, Microsoft, OpenAI). Token counts move with resolution and quality, so the same $30 per 1M yields different per-image costs. Google publishes the counts: 1,120 tokens at 1K and 3,780 at 4K for Nano Banana 2.1.</li>
+<li><strong>Images are billed as output tokens</strong> (Google, Microsoft, OpenAI). Token counts move with resolution and quality, so the same $30 per 1M yields different per-image costs. Google publishes the counts: 1,120 tokens at 1K, 3,780 at 4K and 11,340 at 8K for Nano Banana 3.</li>
 <li><strong>Meta alone uses a flat per-image price</strong> ($0.01). Easy to read, but the table does not reveal how quality or resolution change the bill.</li>
 <li><strong>Video is output tokens multiplied by seconds</strong> — effectively per-second billing, which is why Google states a per-second equivalent in its notes.</li>
 <li><strong>Inputs are priced separately.</strong> For editing workflows that re-send a reference image, input can dominate (Nano Banana Pro counts an input image as 560 tokens = $0.0011).</li>
@@ -95,7 +95,7 @@
 <div class="table-wrap"><table class="cmp-table">
 <thead><tr><th>Model (provider)</th><th>Published unit rate</th><th>Per image</th><th>Status</th></tr></thead>
 <tbody>
-<tr><td>Nano Banana 2.1 (Google)</td><td>$30 / 1M image output tokens</td><td>$0.0336 (1K)<br>$0.0504 (2K)<br>$0.113 (4K)<span class="na">official conversion</span></td><td>Current</td></tr>
+<tr><td><strong>Gemini Nano Banana 3</strong> (Google, <code>gemini-nano-banana-3</code>)</td><td>$30 / 1M image output tokens</td><td>$0.0336 (1K)<br>$0.0504 (2K)<br>$0.113 (4K)<br>$0.3402 (8K)<span class="na">official conversion</span></td><td>Current (paid tier only)</td></tr> <tr><td>Nano Banana 2.1 (Google)</td><td>$30 / 1M image output tokens</td><td>$0.0336 (1K)<br>$0.0504 (2K)<br>$0.113 (4K)<span class="na">official conversion</span></td><td>Current</td></tr>
 <tr><td>Nano Banana 2 Lite = Gemini 3.1 Flash Lite Image (Google)</td><td>$30 / 1M image output tokens</td><td>$0.0336 (1K)<span class="na">official conversion</span></td><td>Current</td></tr>
 <tr><td>Nano Banana Pro = Gemini 3 Pro Image (Google)</td><td>$120 / 1M image output tokens</td><td>$0.134 (1K/2K)<br>$0.24 (4K)<span class="na">official conversion</span></td><td>Current</td></tr>
 <tr><td>Nano Banana 2 = Gemini 3.1 Flash Image (Google)</td><td>$60 / 1M image output tokens</td><td>$0.067 (1K)<br>$0.101 (2K)<br>$0.151 (4K)<span class="na">official conversion</span></td><td>Current</td></tr>
@@ -116,7 +116,7 @@
 <p style="font-size:.88rem;color:var(--c-muted);margin:.9rem 0 .2rem;">Per-image cost of a 1K image (published conversions only)</p>
 <div class="bars">
   <div class="bar-row"><span>Meta Muse Image (flat)</span><span class="bar-track"><span class="bar-fill" style="width:9%"></span></span><span>$0.01</span></div>
-  <div class="bar-row"><span>Nano Banana 2.1 / 2 Lite (1K)</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span>$0.0336</span></div>
+  <div class="bar-row"><span>Nano Banana 3 / 2.1 / 2 Lite (1K)</span><span class="bar-track"><span class="bar-fill" style="width:30%"></span></span><span>$0.0336</span></div>
   <div class="bar-row"><span>Nano Banana (2.5 Flash Image)</span><span class="bar-track"><span class="bar-fill muted" style="width:35%"></span></span><span>$0.039</span></div>
   <div class="bar-row"><span>Nano Banana 2 (1K)</span><span class="bar-track"><span class="bar-fill" style="width:60%"></span></span><span>$0.067</span></div>
   <div class="bar-row"><span>Nano Banana Pro (1K/2K)</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span>$0.134</span></div>
@@ -128,7 +128,7 @@
 <thead><tr><th>Model (provider)</th><th>Published unit rate</th><th>Per second</th><th>Status</th></tr></thead>
 <tbody>
 <tr><td>Gemini Omni 1.2 Flash (Google)</td><td>$12 / 1M video output tokens<br><span class="na">input $1.50</span></td><td>720p ~$0.07<br>1080p ~$0.104<br>4K ~$0.209<span class="na">official conversion</span></td><td>Current (paid tier, up to 15s)</td></tr>
-<tr><td>Gemini Omni 1.1 Flash (Google)</td><td>$17.50 / 1M video output tokens</td><td>720p ~$0.10<span class="na">official conversion</span></td><td><span class="na">Auto-routes to 1.2 from 2026-12-03</span></td></tr>
+<tr><td>Gemini Omni 1.1 Flash (Google)</td><td>$17.50 / 1M video output tokens</td><td>720p ~$0.10<span class="na">official conversion</span></td><td><span class="na">Legacy (auto-routes to 1.2 from 2026-12-10)</span></td></tr>
 <tr><td>Veo family (Google)</td><td><span class="na">—</span></td><td><span class="na">—</span></td><td><span class="na">Not on the current pricing page (unconfirmed)</span></td></tr>
 <tr><td>OpenAI video models</td><td><span class="na">—</span></td><td><span class="na">—</span></td><td><span class="na">No rate line on the pricing page (unconfirmed)</span></td></tr>
 </tbody></table></div>
@@ -137,7 +137,7 @@
 <h2 class="section-title" style="font-size:1.15rem;" id="sec-5">Caveats (4)</h2>
 <ul>
 <li><strong>The MAI-Image-2.6 / 2.6-Flash rates exist only in a blog post.</strong> The Azure "Foundry Models pricing" table still lists five rows (MAI-Image-2 / 2-Efficient / 2.5 / 2.5 Flash / 2.5 Pro) with no 2.6 entry. Confirm on the Foundry pricing page before you commit.</li>
-<li><strong>Google's per-image price varies more than 3x with resolution</strong> (Nano Banana 2.1: $0.0336 at 1K vs $0.113 at 4K). Budget at "$0.03 per image" and a 4K pipeline bills roughly triple.</li>
+<li><strong>Google's per-image price varies 10x with resolution</strong> (Nano Banana 3: $0.0336 at 1K, $0.113 at 4K, $0.3402 at 8K). Budget at "$0.03 per image" and an 8K pipeline bills roughly ten times.</li>
 <li><strong>GPT-Image-2.6 needs the official calculator.</strong> Only $30 per 1M image output tokens is published; the fixed tokens-per-image table on the docs site covers models before gpt-image-2.</li>
 <li><strong>Batch is roughly half price</strong> (Google $15 per 1M, OpenAI $15 per 1M). If latency is not critical, budget on Batch.</li>
 </ul>

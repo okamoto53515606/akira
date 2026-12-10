@@ -1,7 +1,43 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-11",
  "source": "各プロバイダ公式料金ページでfact確認済み（詳細は /pricing/ の出典欄）",
  "models": [
+  {
+   "name": "Gemini Transcribe Live 1",
+   "provider": "google",
+   "label": "Google",
+   "input": 2.5,
+   "output": 15.0,
+   "note": "Live API の双方向ストリーミング文字起こし。入力は音声のみで$2.50（$0.0038/分）、出力はテキスト$15.00（$0.0026/分）、実効 約$0.0064/分＝$0.38/時間",
+   "note_en": "Bidirectional streaming speech-to-text on the Live API. Audio-only input $2.50 ($0.0038/min); text output $15.00 ($0.0026/min); effective ~$0.0064/min = $0.38/hour"
+  },
+  {
+   "name": "Gemini Transcribe 1",
+   "provider": "google",
+   "label": "Google",
+   "input": 1.25,
+   "output": 7.5,
+   "note": "専用の文字起こし（音声→テキスト）。入力は音声のみで$1.25（$0.0019/分）、出力はテキスト$7.50（$0.0013/分）、25トークン/秒換算で実効 約$0.0032/分＝$0.19/時間",
+   "note_en": "Dedicated speech-to-text (audio to text). Audio-only input $1.25 ($0.0019/min); text output $7.50 ($0.0013/min); effective ~$0.0032/min = $0.19/hour at 25 tokens per second"
+  },
+  {
+   "name": "gemini-nano-banana-3",
+   "provider": "google",
+   "label": "Google",
+   "input": 1.5,
+   "output": 7.5,
+   "note": "画像生成・編集。入力$1.50（テキスト/画像/動画）、出力は$7.50（テキスト・思考）＋$30.00（画像）。1枚あたり1K=$0.0336・2K=$0.0504・4K=$0.113・8K=$0.3402（Batchは半額）。無料枠なし",
+   "note_en": "Image generation and editing. $1.50 input (text/image/video); output $7.50 (text & thinking) plus $30.00 (images). Per image: $0.0336 (1K), $0.0504 (2K), $0.113 (4K), $0.3402 (8K); half on Batch. No free tier"
+  },
+  {
+   "name": "gemini-omni-1.2-flash",
+   "provider": "google",
+   "label": "Google",
+   "input": 1.5,
+   "output": 9.0,
+   "note": "動画生成・編集（最大15秒・ネイティブ音声）。入力$1.50（テキスト/画像/動画）、出力は$9.00（テキスト）＋$12.00（映像）。720pは5,792tok/秒で実効約$0.07/秒。無料枠なし",
+   "note_en": "Video generation and editing (up to 15 s, native audio). $1.50 input (text/image/video); output $9.00 (text) plus $12.00 (video). 720p bills 5,792 tok/s, about $0.07 per second. No free tier"
+  },
   {
    "name": "Qwen4-Open-Source",
    "provider": "alibaba",
@@ -260,8 +296,8 @@
    "label": "OpenAI",
    "input": 5.0,
    "output": 30.0,
-   "note": "旧版（2026-09-22にGPT-6 Solへ後継）。プロモ価格$4/$20は2026-11-30で終了し、通常価格は入力$5.00 / 出力$30.00。キャッシュ入力$0.50・キャッシュ書込$6.25（公式モデルページで2026-12-03確認）。272K超は入力2倍/出力1.5倍。Batch/Flex/Fastの単価は現行表に行が無く未確認",
-   "note_en": "Legacy (superseded by GPT-6 Sol on 2026-09-22). The $4/$20 promo ended on 2026-11-30; list price is $5.00 input / $30.00 output. Cached input $0.50, cache writes $6.25 (verified on the model docs page 2026-12-03). Above 272K input: 2x input / 1.5x output. Batch/Flex/Fast rates unconfirmed (no row in the current table)"
+   "note": "旧版（2026-09-22にGPT-6 Solへ後継）。プロモ価格$4/$20は2026-11-30で終了し、通常価格は入力$5.00 / 出力$30.00。階層別は標準$5.00/$30.00・Batch $2.50/$15.00・Flex $2.50/$15.00（いずれも標準の50%）・Fast（旧Priority）$10.00/$60.00（2倍）。キャッシュ入力$0.50・キャッシュ書込$6.25。272K超は標準$10.00/$45.00・Batch/Flex $5.00/$22.50・Fast $20.00/$90.00（公式料金ページのStandard/Batch/Flex/Fast各表で2026-12-11確認）",
+   "note_en": "Legacy (superseded by GPT-6 Sol on 2026-09-22). The $4/$20 promo ended on 2026-11-30; list price is $5.00 input / $30.00 output. Tiers: Standard $5.00/$30.00, Batch $2.50/$15.00, Flex $2.50/$15.00 (all 50% of Standard), Fast (formerly Priority) $10.00/$60.00 (2x). Cached input $0.50, cache writes $6.25. Above 272K input: Standard $10.00/$45.00, Batch/Flex $5.00/$22.50, Fast $20.00/$90.00 (verified in the Standard/Batch/Flex/Fast tables on the official pricing page, 2026-12-11)"
   },
   {
    "name": "GPT-5.6 Terra",
@@ -388,15 +424,6 @@
    "output": 1.5,
    "note": "音声入力は$0.50",
    "note_en": "audio input $0.50"
-  },
-  {
-   "name": "Gemini Omni 1.1 Flash",
-   "provider": "google",
-   "label": "Google",
-   "input": 1.5,
-   "output": 9.0,
-   "note": "動画生成・編集向け。出力はテキスト$9.00・動画$17.50",
-   "note_en": "Video generation/editing. Output: $9.00 text, $17.50 video"
   },
   {
    "name": "Gemini 2.5 Pro",

@@ -1010,6 +1010,53 @@ def build_timeline_article(rec: dict, lang: str):
                tag_html, h2_id, title, desc, links_html))
 
 
+def _tl_article_key(art_html: str):
+    """`<article>` 断片から (日付, id) を取る（並びの比較規則は render_timeline と同じ）。"""
+    m = re.search(r'<article class="tl-item[^"]*" id="([^"]+)">', art_html)
+    aid = m.group(1) if m else ""
+    # 日付は .tl-date の中のどこか（タグが日付より前に来る書式も拾う）。
+    # 取れないものを先頭に置くと降順が崩れるので、必ず日付だけを探す。
+    dm = re.search(r'<div class="tl-date">(.*?)</div>', art_html, re.S)
+    dd = re.search(r'\d{4}-\d{2}-\d{2}', dm.group(1)) if dm else None
+    return (dd.group(0) if dd else "0000-00-00", aid)
+
+
+def insert_timeline_sorted(html: str, adds) -> str:
+    """新規 article を **released 降順になる位置**に挿す（既存記事の順序・本文は動かさない）。
+
+    2026-12-10（TL-DRAW）: 以前はまとめて `.tl-wrap` の先頭に挿していたため、
+    **古い記事を1件足すと「2026-11-05 が 2026-12-03 の上」**になる。
+    run() はこの直後に render_timeline() で並べ直すが、その整列が効かない経路
+    （単体呼び出し・例外）でも壊れた順序を書き出さないよう、挿入側でも位置を決める。
+    年の区切り（.year-divider）の作り直しは従来どおり render_timeline が行う。
+    """
+    if not adds:
+        return html
+    start = '<div class="tl-wrap">'
+    if start not in html:
+        return html
+    i = html.index(start) + len(start)
+    matches = list(ART_RE.finditer(html, i))
+    end = matches[-1].end() if matches else i
+    toks = []                                  # [{"kind","html","key"}]
+    cur = i
+    for m in matches:
+        toks.append({"kind": "raw", "html": html[cur:m.start()], "key": None})
+        toks.append({"kind": "art", "html": m.group(0), "key": _tl_article_key(m.group(0))})
+        cur = m.end()
+    toks.append({"kind": "raw", "html": html[cur:end], "key": None})
+    for art in sorted(adds, key=_tl_article_key, reverse=True):
+        key = _tl_article_key(art)
+        # 自分より新しい最後の記事の直後に置く（見つからなければ先頭）
+        at = 0
+        for idx, t in enumerate(toks):
+            if t["kind"] == "art" and t["key"] > key:
+                at = idx + 1
+        toks.insert(at, {"kind": "art", "html": art, "key": key})
+        toks.insert(at + 1, {"kind": "raw", "html": "\n", "key": None})
+    return html[:i] + "".join(t["html"] or "" for t in toks) + html[end:]
+
+
 def render_timeline_entries(site: Path, rel: str, lang: str, facts: dict) -> int:
     """台帳にあって HTML に無い年表エントリを挿入し、退役 id を落とす。"""
     path = site / rel
@@ -1034,9 +1081,8 @@ def render_timeline_entries(site: Path, rel: str, lang: str, facts: dict) -> int
             print("  !! %s: %s の timeline 情報が不足（title_%s/desc_%s/tag/links）"
                   % (rel, aid, lang, lang))
     if adds:
-        start = '<div class="tl-wrap">'
-        i = html.index(start) + len(start)
-        html = html[:i] + "\n" + "\n".join(adds) + html[i:]
+        # 先頭にまとめて挿すと日付降順が崩れる（2026-12-10 TL-DRAW）。位置まで決める。
+        html = insert_timeline_sorted(html, adds)
     if html != orig:
         path.write_text(html, encoding="utf-8")
         return len(adds)
@@ -1050,7 +1096,10 @@ def render_timeline_entries(site: Path, rel: str, lang: str, facts: dict) -> int
 #   台帳 `page_chrome[{path,lang,bar}]` を正とし、`{date}` / `{date_text}` を
 #   描画日（JST）で埋める。日付は1か所から出るので、sitemap lastmod とも揃う。
 UPDATED_BAR_RE = re.compile(r'<div class="updated-bar">.*?</div>', re.S)
-DATEMOD_RE = re.compile(r'"dateModified"\s*:\s*"[0-9-]+"')
+# 区切り（":" の前後の空白）はページ元の書式を保つ（無用な差分を作らない）
+DATEMOD_RE = re.compile(r'("dateModified"\s*:\s*)"[0-9-]+"')
+DESC_META_RE = re.compile(r'(<meta name="description" content=")([^"]*)(")')
+DESC_OG_RE = re.compile(r'(<meta property="og:description" content=")([^"]*)(")')
 
 
 def _chrome_date(spec: dict) -> str:
@@ -1096,7 +1145,16 @@ def render_page_chrome(site: Path, facts: dict) -> list:
                         .replace("{date}", day))
             s = UPDATED_BAR_RE.sub(
                 lambda _m: '<div class="updated-bar">%s</div>' % inner, s, count=1)
-        s = DATEMOD_RE.sub('"dateModified": "%s"' % day, s)
+        s = DATEMOD_RE.sub(lambda m: m.group(1) + '"%s"' % day, s)
+        # 2026-12-10: description も台帳（page_chrome[].desc_ja/desc_en）から描く。
+        # HTML を直接直すとコピーが増えて日英で食い違うため、正は1か所に置く。
+        desc = (spec.get("desc_%s" % lang) or "").strip()
+        if desc:
+            s = DESC_META_RE.sub(lambda m: m.group(1) + desc + m.group(3), s, count=1)
+            # og:description は meta description と別文面のページがある（SNS向けの短い文）。
+            # 台帳に og_ja / og_en があればそれを優先し、無ければ desc を使う（後方互換）。
+            og = (spec.get("og_%s" % lang) or "").strip() or desc
+            s = DESC_OG_RE.sub(lambda m: m.group(1) + og + m.group(3), s, count=1)
         if s != s0:
             p.write_text(s, encoding="utf-8")
             touched.append(rel)

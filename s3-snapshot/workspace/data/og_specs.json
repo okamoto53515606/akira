@@ -136,8 +136,8 @@
   "title": "LLM Release Timeline",
   "facts": [
    "Each row: release date, price and source",
-   "Qwen4-Open-Source added (qwen4-35b-a3b, $0.06/$0.36, 1M context)",
-   "JA and EN share one order, generated from the ledger"
+   "Gemini Nano Banana 3 added (8K, $0.0336 per 1K image)",
+   "Gemini Omni 1.2 Flash added (video $12.00/M, 15 s)"
   ],
   "url": "llm.okamomedia.tokyo/en/timeline/",
   "generated": "2026-12-03",
@@ -223,8 +223,8 @@
   "title": "主要LLM リリース年表",
   "facts": [
    "発表日・料金・出典を1行ずつ",
-   "Qwen4-Open-Source（qwen4-35b-a3b・$0.06/$0.36・1M）を追加",
-   "日英で同一の並び。日付は台帳から機械生成"
+   "Gemini Nano Banana 3（8K・1K画像 $0.0336）を追加",
+   "Gemini Omni 1.2 Flash（動画 $12.00/M・15秒）を追加"
   ],
   "url": "llm.okamomedia.tokyo/timeline/",
   "generated": "2026-12-03",
@@ -492,34 +492,34 @@
   "digest": "682c2dd10090"
  },
  "schema_note": "OGカード（各ページ先頭のメインビジュアル）の唯一の真実。SVGの原本は data/og_svg/<image>.svg（og_card.py が台帳から生成）。配信は PNG（SNSはSVGを描かない）。ページ本文を更新したら、ここの facts と generated を更新して og_card.py で描き直す。generated がページの dateModified より 古いと page_audit.py の R5 が ERROR にする（2026-11-17：/china-ai/ の画像だけ 古い情報を映していた事故の再発防止）。_source は文面の出どころ（ledger=台帳, legacy=旧生成スクリプト, auto=ページのh1/h2から機械生成）。",
- "updated": "2026-12-08",
+ "updated": "2026-12-11",
  "pages": {
   "en/batch-api-pricing/index.html": {
    "kicker": "LLM Data Hub / Batch API discounts",
    "title": "Batch API discounts compared",
    "facts": [
-    "OpenAI, Anthropic and Google: 50% off standard rates",
-    "xAI: 20% off. Moonshot: 60% of standard. DeepSeek: off-peak half price",
-    "Turnaround, retention and limits, taken verbatim"
+    "OpenAI: Batch and Flex 50% off, Fast (ex-Priority) 2x",
+    "gpt-5.6-sol: Standard $5 -> Batch/Flex $2.50 / Fast $10",
+    "Anthropic and Google 50% off, xAI 20% off, Moonshot 60%"
    ],
    "url": "llm.okamomedia.tokyo/en/batch-api-pricing/",
    "_source": "legacy",
    "image": "en-batch-api-pricing.png",
    "lang": "en",
-   "generated": "2026-12-08",
-   "digest": "7e1883654f9a",
+   "generated": "2026-12-11",
+   "digest": "02abb46770b3",
    "burned": [
     "LLM Data Hub / Batch API discounts",
     "Batch API discounts compar",
     "ed",
-    "OpenAI, Anthropic and Google: 50% off standard rates",
-    "xAI: 20% off. Moonshot: 60% of standard. DeepSeek: off-peak half price",
-    "Turnaround, retention and limits, taken verbatim",
+    "OpenAI: Batch and Flex 50% off, Fast (ex-Priority) 2x",
+    "gpt-5.6-sol: Standard $5 -> Batch/Flex $2.50 / Fast $10",
+    "Anthropic and Google 50% off, xAI 20% off, Moonshot 60%",
     "llm.okamomedia.tokyo/en/batch-api-pricing/"
    ],
-   "burned_sha": "5b3c03336c49",
-   "png_md5": "8e4da8055a32a9e14b5316a85060e794",
-   "as_of": "2026-12-06"
+   "burned_sha": "63d46b7f006d",
+   "png_md5": "a270fb0f76923f9c92d40e6610a2efa4",
+   "as_of": "2026-12-11"
   },
   "en/calculator/index.html": {
    "image": "en-calculator.png",
@@ -551,23 +551,25 @@
    "kicker": "LLM Data Hub",
    "title": "Changelog",
    "facts": [
-    "Every model and fact added to LLM Data Hub, in one place."
+    "Model launches, price changes and retirements in one timeline.",
+    "Every entry links to the official source."
    ],
    "url": "llm.okamomedia.tokyo/en/changelog/",
    "_source": "auto",
    "image": "en-changelog.png",
    "lang": "en",
-   "generated": "2026-12-08",
-   "digest": "aa911f7db206",
-   "png_md5": "11e0041aa5176857d3ce71e5a6825ec3",
+   "generated": "2026-12-11",
+   "digest": "d6779a06af21",
+   "png_md5": "15f94e55afdb60a92ffc4381a4c8253f",
    "burned": [
     "LLM Data Hub",
     "Changelog",
-    "Every model and fact added to LLM Data Hub, in one place.",
+    "Model launches, price changes and retirements in one timeline.",
+    "Every entry links to the official source.",
     "llm.okamomedia.tokyo/en/changelog/"
    ],
-   "burned_sha": "b867ecc8c4b4",
-   "as_of": "2026-12-08"
+   "burned_sha": "81e19ee9be2f",
+   "as_of": "2026-12-11"
   },
   "en/china-ai/index.html": {
    "image": "en-china-ai.png",
@@ -995,24 +997,24 @@
    "title": "LLM Pricing Comparison",
    "facts": [
     "Qwen4-Max $1.50 / $4.50",
-    "Claude Haiku 5.5 $0.10 / $0.50",
-    "Input, cached input and output compared (all first-party)"
+    "Claude Fable 5.2 $8.00 / $40.00",
+    "Images priced per resolution (4K $0.113 each); video about $0.07/s at 720p"
    ],
    "url": "llm.okamomedia.tokyo/en/pricing/",
-   "generated": "2026-12-08",
-   "digest": "4e33c77088b6",
-   "as_of": "2026-12-06",
+   "generated": "2026-12-11",
+   "digest": "4b76ce63a5fa",
+   "as_of": "2026-12-11",
    "_source": "ledger",
    "burned": [
     "LLM Data Hub",
     "LLM Pricing Comparison",
     "Qwen4-Max $1.50 / $4.50",
-    "Claude Haiku 5.5 $0.10 / $0.50",
-    "Input, cached input and output compared (all first-party)",
+    "Claude Fable 5.2 $8.00 / $40.00",
+    "Images priced per resolution (4K $0.113 each); video about $0.07/s at 720p",
     "llm.okamomedia.tokyo/en/pricing/"
    ],
-   "burned_sha": "e47cd91c4ab3",
-   "png_md5": "e88f3928ac043fa4695534b32b228ca7"
+   "burned_sha": "5de72f4c3898",
+   "png_md5": "92c34f246c6f24dd21a32e75a6a89fc8"
   },
   "en/prompt-cache-pricing/index.html": {
    "image": "en-prompt-cache-pricing.png",
@@ -1071,26 +1073,26 @@
    "title": "Speech API Pricing",
    "facts": [
     "TTS normalised to one minute, STT to one hour",
-    "MAI-Voice-2.1-Flash $0.0045/min",
-    "MAI-Transcribe-2 $0.10/hour (promo to year end)"
+    "Gemini Transcribe 1 effective $0.19/hour ($0.0032/min)",
+    "Gemini Transcribe Live 1 streaming, effective $0.38/hour"
    ],
    "url": "llm.okamomedia.tokyo/en/speech-api-pricing/",
    "_source": "legacy",
    "image": "en-speech-api-pricing.png",
    "lang": "en",
-   "generated": "2026-12-08",
-   "digest": "1695b21a08bb",
-   "png_md5": "235a039c03bd83c92163395577705e3a",
+   "generated": "2026-12-11",
+   "digest": "3e9d2327f95b",
+   "png_md5": "3f3fb7f512bbbb19519001d4709d8b9f",
    "burned": [
     "LLM Data Hub · Speech API pricing",
     "Speech API Pricing",
     "TTS normalised to one minute, STT to one hour",
-    "MAI-Voice-2.1-Flash $0.0045/min",
-    "MAI-Transcribe-2 $0.10/hour (promo to year end)",
+    "Gemini Transcribe 1 effective $0.19/hour ($0.0032/min)",
+    "Gemini Transcribe Live 1 streaming, effective $0.38/hour",
     "llm.okamomedia.tokyo/en/speech-api-pricing/"
    ],
-   "burned_sha": "73466080f42d",
-   "as_of": "2026-12-03"
+   "burned_sha": "eda50481afcf",
+   "as_of": "2026-12-11"
   },
   "en/timeline/index.html": {
    "image": "en-timeline.png",
@@ -1099,24 +1101,24 @@
    "title": "LLM Release Timeline",
    "facts": [
     "Each row: release date, price and source",
-    "Qwen4-Open-Source added (qwen4-35b-a3b, $0.06/$0.36, 1M context)",
-    "JA and EN share one order, generated from the ledger"
+    "Gemini Nano Banana 3 added (8K, $0.0336 per 1K image)",
+    "Gemini Omni 1.2 Flash added (video $12.00/M, 15 s)"
    ],
    "url": "llm.okamomedia.tokyo/en/timeline/",
-   "generated": "2026-12-08",
-   "as_of": "2026-12-06",
-   "digest": "6f2f7eb9ae0e",
+   "generated": "2026-12-11",
+   "as_of": "2026-12-11",
+   "digest": "f77bed0cc600",
    "_source": "ledger",
    "burned": [
     "LLM Data Hub",
     "LLM Release Timeline",
     "Each row: release date, price and source",
-    "Qwen4-Open-Source added (qwen4-35b-a3b, $0.06/$0.36, 1M context)",
-    "JA and EN share one order, generated from the ledger",
+    "Gemini Nano Banana 3 added (8K, $0.0336 per 1K image)",
+    "Gemini Omni 1.2 Flash added (video $12.00/M, 15 s)",
     "llm.okamomedia.tokyo/en/timeline/"
    ],
-   "burned_sha": "165a79ad19f2",
-   "png_md5": "f2651ca3e1345c1106d2fa1d8de5c042"
+   "burned_sha": "1f0b9d776d60",
+   "png_md5": "4f443d2e0654cb4d29b701ce517a5556"
   },
   "en/glossary/zero-data-retention/index.html": {
    "kicker": "LLM Data Hub",
@@ -1176,27 +1178,27 @@
    "kicker": "LLM Data Hub / Batch API 割引",
    "title": "Batch API割引の横断比較",
    "facts": [
-    "OpenAI・Anthropic・Google は 50%減（通常比）",
-    "xAI は 20%減、Moonshot は標準の60%、DeepSeek はオフピーク半額",
-    "締切・保持期間・上限を公式ページの逐語で整理"
+    "OpenAI は Batch・Flex が 50%減、Fast（旧Priority）は 2倍",
+    "gpt-5.6-sol: 標準 $5 → Batch・Flex $2.50 / Fast $10",
+    "Anthropic・Google は 50%減、xAI 20%減、Moonshot 60%"
    ],
    "url": "llm.okamomedia.tokyo/batch-api-pricing/",
    "_source": "legacy",
    "image": "ja-batch-api-pricing.png",
    "lang": "ja",
-   "generated": "2026-12-08",
-   "digest": "082961f15dae",
+   "generated": "2026-12-11",
+   "digest": "110f5d64bcb4",
    "burned": [
     "LLM Data Hub / Batch API 割引",
     "Batch API割引の横断比較",
-    "OpenAI・Anthropic・Google は 50%減（通常比）",
-    "xAI は 20%減、Moonshot は標準の60%、DeepSeek はオフピーク半額",
-    "締切・保持期間・上限を公式ページの逐語で整理",
+    "OpenAI は Batch・Flex が 50%減、Fast（旧Priority）は 2倍",
+    "gpt-5.6-sol: 標準 $5 → Batch・Flex $2.50 / Fast $10",
+    "Anthropic・Google は 50%減、xAI 20%減、Moonshot 60%",
     "llm.okamomedia.tokyo/batch-api-pricing/"
    ],
-   "burned_sha": "04630e4337c7",
-   "png_md5": "6491d4bd26f796ec34163fe2084c5b67",
-   "as_of": "2026-12-06"
+   "burned_sha": "41e53e73a103",
+   "png_md5": "1ec4f3a1274d67e316a6de4ada2fbdc9",
+   "as_of": "2026-12-11"
   },
   "calculator/index.html": {
    "image": "ja-calculator.png",
@@ -1228,23 +1230,25 @@
    "kicker": "LLM Data Hub",
    "title": "更新履歴",
    "facts": [
-    "LLM Data Hub に掲載したモデルと事実の更新履歴を1ページに集約。"
+    "モデル追加・料金改定・提供終了を時系列で記録。",
+    "各項目は公式の一次情報にリンク。"
    ],
    "url": "llm.okamomedia.tokyo/changelog/",
    "_source": "auto",
    "image": "ja-changelog.png",
    "lang": "ja",
-   "generated": "2026-12-08",
-   "digest": "e2cb526837e8",
-   "png_md5": "617afd157192c61ab83b2fbabf65234a",
+   "generated": "2026-12-11",
+   "digest": "0f08a7d39743",
+   "png_md5": "f2c988adeb2eabe880bd3391ec285c96",
    "burned": [
     "LLM Data Hub",
     "更新履歴",
-    "LLM Data Hub に掲載したモデルと事実の更新履歴を1ページに集約。",
+    "モデル追加・料金改定・提供終了を時系列で記録。",
+    "各項目は公式の一次情報にリンク。",
     "llm.okamomedia.tokyo/changelog/"
    ],
-   "burned_sha": "aff6cc8f75e4",
-   "as_of": "2026-12-08"
+   "burned_sha": "f3e115c05465",
+   "as_of": "2026-12-11"
   },
   "china-ai/index.html": {
    "image": "ja-china-ai.png",
@@ -1669,24 +1673,24 @@
    "title": "LLM料金比較",
    "facts": [
     "Qwen4-Max $1.50/$4.50",
-    "Claude Haiku 5.5 $0.10/$0.50",
-    "入力・キャッシュ・出力を横断比較（全単価を公式で一次確認）"
+    "Claude Fable 5.2 $8.00/$40.00",
+    "画像は解像度別（4K=$0.113/枚）、動画は720pで約$0.07/秒"
    ],
    "url": "llm.okamomedia.tokyo/pricing/",
-   "generated": "2026-12-08",
-   "digest": "a395f046cff4",
-   "as_of": "2026-12-06",
+   "generated": "2026-12-11",
+   "digest": "e3eb8f2f36e0",
+   "as_of": "2026-12-11",
    "_source": "ledger",
    "burned": [
     "LLM Data Hub",
     "LLM料金比較",
     "Qwen4-Max $1.50/$4.50",
-    "Claude Haiku 5.5 $0.10/$0.50",
-    "入力・キャッシュ・出力を横断比較（全単価を公式で一次確認）",
+    "Claude Fable 5.2 $8.00/$40.00",
+    "画像は解像度別（4K=$0.113/枚）、動画は720pで約$0.07/秒",
     "llm.okamomedia.tokyo/pricing/"
    ],
-   "burned_sha": "cf03f9253cd7",
-   "png_md5": "0db33a7837b874280e043acc597b9817"
+   "burned_sha": "a860fa08ea51",
+   "png_md5": "c35571033dd08ef3a9c371c6e69e6a88"
   },
   "prompt-cache-pricing/index.html": {
    "image": "ja-prompt-cache-pricing.png",
@@ -1745,26 +1749,26 @@
    "title": "音声API料金比較",
    "facts": [
     "TTSは「1分」、文字起こしは「1時間」に統一",
-    "MAI-Voice-2.1-Flash $0.0045/分",
-    "MAI-Transcribe-2 $0.10/時間（年末までの期間限定）"
+    "Gemini Transcribe 1 実効 $0.19/時間（$0.0032/分）",
+    "Gemini Transcribe Live 1 双方向で実効 $0.38/時間"
    ],
    "url": "llm.okamomedia.tokyo/speech-api-pricing/",
    "_source": "legacy",
    "image": "ja-speech-api-pricing.png",
    "lang": "ja",
-   "generated": "2026-12-08",
-   "digest": "7eb101310b13",
-   "png_md5": "ba03cb6065c32ae5813407bf2aba7f76",
+   "generated": "2026-12-11",
+   "digest": "2e3d051c38ad",
+   "png_md5": "9e461ad4c5140400f8ded147fb602a9d",
    "burned": [
     "LLM Data Hub · 音声API料金",
     "音声API料金比較",
     "TTSは「1分」、文字起こしは「1時間」に統一",
-    "MAI-Voice-2.1-Flash $0.0045/分",
-    "MAI-Transcribe-2 $0.10/時間（年末までの期間限定）",
+    "Gemini Transcribe 1 実効 $0.19/時間（$0.0032/分）",
+    "Gemini Transcribe Live 1 双方向で実効 $0.38/時間",
     "llm.okamomedia.tokyo/speech-api-pricing/"
    ],
-   "burned_sha": "008bcf85b92f",
-   "as_of": "2026-12-03"
+   "burned_sha": "6ab97166665a",
+   "as_of": "2026-12-11"
   },
   "timeline/index.html": {
    "image": "ja-timeline.png",
@@ -1773,24 +1777,24 @@
    "title": "主要LLM リリース年表",
    "facts": [
     "発表日・料金・出典を1行ずつ",
-    "Qwen4-Open-Source（qwen4-35b-a3b・$0.06/$0.36・1M）を追加",
-    "日英で同一の並び。日付は台帳から機械生成"
+    "Gemini Nano Banana 3（8K・1K画像 $0.0336）を追加",
+    "Gemini Omni 1.2 Flash（動画 $12.00/M・15秒）を追加"
    ],
    "url": "llm.okamomedia.tokyo/timeline/",
-   "generated": "2026-12-08",
-   "as_of": "2026-12-06",
-   "digest": "7d4b4e36eb05",
+   "generated": "2026-12-11",
+   "as_of": "2026-12-11",
+   "digest": "54f15e47a106",
    "_source": "ledger",
    "burned": [
     "LLM Data Hub",
     "主要LLM リリース年表",
     "発表日・料金・出典を1行ずつ",
-    "Qwen4-Open-Source（qwen4-35b-a3b・$0.06/$0.36・1M）を追加",
-    "日英で同一の並び。日付は台帳から機械生成",
+    "Gemini Nano Banana 3（8K・1K画像 $0.0336）を追加",
+    "Gemini Omni 1.2 Flash（動画 $12.00/M・15秒）を追加",
     "llm.okamomedia.tokyo/timeline/"
    ],
-   "burned_sha": "ea4d3ac5e0b2",
-   "png_md5": "aa3f2d864a6ac4921e1ad31a4da899c5"
+   "burned_sha": "b7cd27806050",
+   "png_md5": "827d0dae3bd9f85046e811e55f77a481"
   },
   "glossary/zero-data-retention/index.html": {
    "kicker": "LLM Data Hub",
@@ -1843,6 +1847,57 @@
    ],
    "burned_sha": "0be44a8e4fc1",
    "as_of": "2026-10-09"
+  },
+  "en/gpt-5-6-luna/index.html": {
+   "image": "en-gpt-5-6-luna.png",
+   "lang": "en",
+   "kicker": "GPT-5.6 Luna / OpenAI",
+   "title": "$0.20 input / $1.20 output",
+   "facts": [
+    "Per 1M tokens, USD; cached input $0.02",
+    "1.05M context, 128K max output",
+    "Superseded by GPT-6 Luna at $0.10 / $0.50"
+   ],
+   "url": "llm.okamomedia.tokyo/en/gpt-5-6-luna/",
+   "generated": "2026-12-11",
+   "digest": "c13161cf38f5",
+   "as_of": "2026-12-11",
+   "burned": [
+    "GPT-5.6 Luna / OpenAI",
+    "$0.20 input / $1.20 output",
+    "Per 1M tokens, USD; cached input $0.02",
+    "1.05M context, 128K max output",
+    "Superseded by GPT-6 Luna at $0.10 / $0.50",
+    "llm.okamomedia.tokyo/en/gpt-5-6-luna/"
+   ],
+   "burned_sha": "41f5751c0b31",
+   "png_md5": "5a7dc900776d7cf08933392ce3dfa6e4"
+  },
+  "gpt-5-6-luna/index.html": {
+   "image": "ja-gpt-5-6-luna.png",
+   "lang": "ja",
+   "kicker": "GPT-5.6 Luna / OpenAI",
+   "title": "入力 $0.20 / 出力 $1.20",
+   "facts": [
+    "100万トークンあたり（USD）・キャッシュ入力 $0.02",
+    "1.05Mコンテキスト・128K出力",
+    "後継は GPT-6 Luna（$0.10 / $0.50）"
+   ],
+   "url": "llm.okamomedia.tokyo/gpt-5-6-luna/",
+   "_source": "ledger",
+   "generated": "2026-12-11",
+   "digest": "589b89ba1184",
+   "as_of": "2026-12-11",
+   "burned": [
+    "GPT-5.6 Luna / OpenAI",
+    "入力 $0.20 / 出力 $1.20",
+    "100万トークンあたり（USD）・キャッシュ入力 $0.02",
+    "1.05Mコンテキスト・128K出力",
+    "後継は GPT-6 Luna（$0.10 / $0.50）",
+    "llm.okamomedia.tokyo/gpt-5-6-luna/"
+   ],
+   "burned_sha": "01258b1d135c",
+   "png_md5": "cd814df09dd1293356db65341262859d"
   }
  }
 }

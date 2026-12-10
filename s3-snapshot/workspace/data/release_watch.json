@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-11",
  "ok_sources": [
   "openai",
   "anthropic",
@@ -70,6 +70,18 @@
   "gemini-4-live",
   "gemini-4-live-translate",
   "gemini-4-neon",
+  "gemini-decision-1",
+  "gemini-embedding-001",
+  "gemini-embedding-2",
+  "gemini-nano-banana-2-1",
+  "gemini-nano-banana-3",
+  "gemini-omni-1-2-flash",
+  "gemini-robotics-er-2",
+  "gemini-robotics-er-2-preview",
+  "gemini-robotics-er-2-streaming",
+  "gemini-robotics-er-2-streaming-preview",
+  "gemini-transcribe-1",
+  "gemini-transcribe-live-1",
   "glm-4-32b-0414-128k",
   "glm-4-5",
   "glm-4-5-air",
@@ -143,6 +155,7 @@
   "gpt-6-luna",
   "gpt-6-rosalind",
   "gpt-6-sol",
+  "grok-4",
   "grok-4-20",
   "grok-4-20-0309",
   "grok-4-20-0309-non-reasoning",
@@ -272,7 +285,7 @@
   "qwen4-max",
   "qwen4-open-source"
  ],
- "seen_count": 257,
+ "seen_count": 270,
  "models_by_source": {
   "openai": [
    "gpt-4-1",
@@ -369,7 +382,17 @@
    "gemini-4-hydrogen",
    "gemini-4-live",
    "gemini-4-live-translate",
-   "gemini-4-neon"
+   "gemini-4-neon",
+   "gemini-decision-1",
+   "gemini-embedding-001",
+   "gemini-embedding-2",
+   "gemini-nano-banana-2-1",
+   "gemini-nano-banana-3",
+   "gemini-omni-1-2-flash",
+   "gemini-robotics-er-2",
+   "gemini-robotics-er-2-preview",
+   "gemini-robotics-er-2-streaming",
+   "gemini-robotics-er-2-streaming-preview"
   ],
   "deepseek": [
    "deepseek-v4-1-flash-1017",
@@ -421,6 +444,7 @@
    "qwen3-7-max-2026-06-08"
   ],
   "xai": [
+   "grok-4",
    "grok-4-20",
    "grok-4-20-0309",
    "grok-4-20-0309-non-reasoning",
@@ -459,8 +483,7 @@
    "grok-4-5-latest",
    "grok-4-6",
    "grok-4-6-latest",
-   "grok-4-7",
-   "grok-4-7-latest"
+   "grok-4-7"
   ],
   "zai": [
    "glm-4-32b-0414-128k",
@@ -500,65 +523,6 @@
   ]
  },
  "history": [
-  {
-   "date": "2026-11-21",
-   "ok": [
-    "openai",
-    "anthropic",
-    "google"
-   ],
-   "failed": 1,
-   "unknown": 46,
-   "pending": 2
-  },
-  {
-   "date": "2026-11-21",
-   "ok": [
-    "openai",
-    "anthropic",
-    "google",
-    "deepseek"
-   ],
-   "failed": 0,
-   "unknown": 48,
-   "pending": 1
-  },
-  {
-   "date": "2026-11-21",
-   "ok": [
-    "openai",
-    "anthropic",
-    "google",
-    "deepseek"
-   ],
-   "failed": 0,
-   "unknown": 46,
-   "pending": 0
-  },
-  {
-   "date": "2026-11-21",
-   "ok": [
-    "openai",
-    "anthropic",
-    "google",
-    "deepseek"
-   ],
-   "failed": 0,
-   "unknown": 46,
-   "pending": 0
-  },
-  {
-   "date": "2026-11-22",
-   "ok": [
-    "openai",
-    "anthropic",
-    "google",
-    "deepseek"
-   ],
-   "failed": 0,
-   "unknown": 46,
-   "pending": 0
-  },
   {
    "date": "2026-11-24",
    "ok": [
@@ -870,6 +834,159 @@
    "failed": 0,
    "unknown": 194,
    "pending": 0
+  },
+  {
+   "date": "2026-12-10",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 194,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-11",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 195,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-11",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 206,
+   "pending": 2
+  },
+  {
+   "date": "2026-12-11",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 206,
+   "pending": 2
+  },
+  {
+   "date": "2026-12-11",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 206,
+   "pending": 2
+  },
+  {
+   "date": "2026-12-11",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 204,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-11",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 204,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-11",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 204,
+   "pending": 0
+  },
+  {
+   "date": "2026-12-11",
+   "ok": [
+    "openai",
+    "anthropic",
+    "google",
+    "deepseek",
+    "alibaba",
+    "xai",
+    "zai",
+    "moonshot",
+    "xiaomi"
+   ],
+   "failed": 0,
+   "unknown": 204,
+   "pending": 0
   }
  ],
  "used_urls": {
@@ -884,5 +1001,92 @@
   "xiaomi": "https://mimo.xiaomi.com/mimo-v2-6"
  },
  "skipped_sources": [],
- "baseline_sources": []
+ "baseline_sources": [],
+ "unclassified_seen": {
+  "gemini-decision-1": {
+   "id": "gemini-decision-1",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gemini-embedding-001": {
+   "id": "gemini-embedding-001",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gemini-embedding-2": {
+   "id": "gemini-embedding-2",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gemini-robotics-er-2": {
+   "id": "gemini-robotics-er-2",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gemini-robotics-er-2-preview": {
+   "id": "gemini-robotics-er-2-preview",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gemini-robotics-er-2-streaming": {
+   "id": "gemini-robotics-er-2-streaming",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gemini-robotics-er-2-streaming-preview": {
+   "id": "gemini-robotics-er-2-streaming-preview",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gemini-transcribe-1": {
+   "id": "gemini-transcribe-1",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gemini-transcribe-live-1": {
+   "id": "gemini-transcribe-live-1",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gpt-4o": {
+   "id": "gpt-4o",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gpt-4o-2024-08-06": {
+   "id": "gpt-4o-2024-08-06",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gpt-4o-mini": {
+   "id": "gpt-4o-mini",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gpt-4o-mini-2024-07-18": {
+   "id": "gpt-4o-mini-2024-07-18",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gpt-4o-mini-transcribe": {
+   "id": "gpt-4o-mini-transcribe",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gpt-4o-mini-tts": {
+   "id": "gpt-4o-mini-tts",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gpt-4o-transcribe": {
+   "id": "gpt-4o-transcribe",
+   "first": "2026-12-11",
+   "count": 7
+  },
+  "gpt-4o-transcribe-diarize": {
+   "id": "gpt-4o-transcribe-diarize",
+   "first": "2026-12-11",
+   "count": 7
+  }
+ }
 }

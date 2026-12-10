@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub / 更新履歴 / LLM Data Hub に掲載したモデルと事実の更新履歴を1ページに集約。</title>
+  <title>LLM Data Hub / 更新履歴 / モデル追加・料金改定・提供終了を時系列で記録。 / 各項目は公式の一次情報にリンク。</title>
   <desc>llm.okamomedia.tokyo/changelog/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -11,7 +11,9 @@
   <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">LLM Data Hub</text>
   <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
   <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">更新履歴</text>
-  <circle cx="89" cy="421" r="7" fill="#0f766e"/>
-  <text x="116" y="438" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">LLM Data Hub に掲載したモデルと事実の更新履歴を1ページに集約。</text>
+  <circle cx="89" cy="381" r="7" fill="#0f766e"/>
+  <text x="116" y="398" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">モデル追加・料金改定・提供終了を時系列で記録。</text>
+  <circle cx="89" cy="433" r="7" fill="#0f766e"/>
+  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">各項目は公式の一次情報にリンク。</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/changelog/</text>
 </svg>

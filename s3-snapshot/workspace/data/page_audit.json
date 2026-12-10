@@ -1,6 +1,6 @@
 {
  "schema_note": "ページ監査の状態（page_audit.py が読み書きする）。pages[パス].last=最後に監査した日、assignments[日付]=その日にコードが割り当てた対象、last_run=直近の実行結果。",
- "updated": "2026-12-08",
+ "updated": "2026-12-11",
  "pages": {
   "china-ai/index.html": {
    "last": "2026-12-08",
@@ -8,17 +8,17 @@
    "codes": []
   },
   "en/china-ai/index.html": {
-   "last": "2026-12-06",
+   "last": "2026-12-11",
    "result": "ok",
    "codes": []
   },
   "deepseek-v4-1-flash/index.html": {
-   "last": "2026-12-06",
+   "last": "2026-12-11",
    "result": "ok",
    "codes": []
   },
   "en/deepseek-v4-1-flash/index.html": {
-   "last": "2026-12-06",
+   "last": "2026-12-10",
    "result": "ok",
    "codes": []
   },
@@ -28,7 +28,7 @@
    "codes": []
   },
   "en/deepseek-v4-pro/index.html": {
-   "last": "2026-12-06",
+   "last": "2026-12-11",
    "result": "ok",
    "codes": []
   },
@@ -38,7 +38,7 @@
    "codes": []
   },
   "en/pricing/index.html": {
-   "last": "2026-12-08",
+   "last": "2026-12-10",
    "result": "ok",
    "codes": []
   },
@@ -53,7 +53,7 @@
    "codes": []
   },
   "pricing/index.html": {
-   "last": "2026-12-08",
+   "last": "2026-12-10",
    "result": "ok",
    "codes": []
   },
@@ -202,7 +202,7 @@
    "codes": []
   },
   "calculator/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-10",
    "result": "ok",
    "codes": []
   },
@@ -286,7 +286,7 @@
    "codes": []
   },
   "gpt-5-6-sol/index.html": {
-   "last": "2026-12-03",
+   "last": "2026-12-11",
    "result": "ok",
    "codes": []
   },
@@ -374,6 +374,21 @@
    "last": "2026-12-08",
    "result": "ok",
    "codes": []
+  },
+  "gpt-5-6-luna/index.html": {
+   "last": "2026-12-11",
+   "result": "ok",
+   "codes": []
+  },
+  "en/gpt-5-6-luna/index.html": {
+   "last": "2026-12-10",
+   "result": "ok",
+   "codes": []
+  },
+  "grok-4-7/index.html": {
+   "last": "2026-12-11",
+   "result": "ok",
+   "codes": []
   }
  },
  "assignments": {
@@ -420,96 +435,55 @@
   "2026-12-08": [
    "index.html",
    "china-ai/index.html"
+  ],
+  "2026-12-10": [
+   "calculator/index.html",
+   "en/deepseek-v4-1-flash/index.html"
+  ],
+  "2026-12-11": [
+   "gpt-5-6-luna/index.html",
+   "en/deepseek-v4-pro/index.html"
   ]
  },
  "last_run": [
   {
-   "page": "prompt-cache-pricing/index.html",
-   "date": "2026-12-08",
+   "page": "gpt-5-6-sol/index.html",
+   "date": "2026-12-11",
    "codes": []
   },
   {
-   "page": "timeline/index.html",
-   "date": "2026-12-08",
+   "page": "en/china-ai/index.html",
+   "date": "2026-12-11",
    "codes": []
   },
   {
-   "page": "en/timeline/index.html",
-   "date": "2026-12-08",
+   "page": "grok-4-7/index.html",
+   "date": "2026-12-11",
    "codes": []
   },
   {
-   "page": "claude-fable-5-1/index.html",
-   "date": "2026-12-08",
+   "page": "deepseek-v4-1-flash/index.html",
+   "date": "2026-12-11",
    "codes": []
   },
   {
-   "page": "en/claude-fable-5-1/index.html",
-   "date": "2026-12-08",
+   "page": "gpt-5-6-luna/index.html",
+   "date": "2026-12-11",
    "codes": []
   },
   {
-   "page": "claude-opus-5-5/index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "en/claude-opus-5-5/index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "china-ai/index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "pricing/index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "en/pricing/index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "multimodal/index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "en/multimodal/index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "image-api-pricing/index.html",
-   "date": "2026-12-08",
-   "codes": []
-  },
-  {
-   "page": "en/image-api-pricing/index.html",
-   "date": "2026-12-08",
+   "page": "en/deepseek-v4-pro/index.html",
+   "date": "2026-12-11",
    "codes": []
   }
  ],
  "pending": [
-  "calculator/index.html",
-  "gpt-5-6-sol/index.html",
-  "grok-4-7/index.html",
+  "en/gpt-5-6-luna/index.html",
   "glm-5-3-flash/index.html",
-  "deepseek-v4-1-flash/index.html",
   "speech-api-pricing/index.html",
   "batch-api-pricing/index.html",
   "grok-4-6/index.html",
   "changelog/index.html",
-  "gpt-5-6-luna/index.html",
   "frontier-model-comparison/index.html",
   "gpt-6-sol-luna/index.html",
   "prompt-cache-pricing/index.html",

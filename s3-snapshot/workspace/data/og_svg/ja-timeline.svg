@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
-  <title>LLM Data Hub / 主要LLM リリース年表 / 発表日・料金・出典を1行ずつ / Qwen4-Open-Source（qwen4-35b-a3b・$0.06/$0.36・1M）を追加 / 日英で同一の並び。日付は台帳から機械生成</title>
+  <title>LLM Data Hub / 主要LLM リリース年表 / 発表日・料金・出典を1行ずつ / Gemini Nano Banana 3（8K・1K画像 $0.0336）を追加 / Gemini Omni 1.2 Flash（動画 $12.00/M・15秒）を追加</title>
   <desc>llm.okamomedia.tokyo/timeline/</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#09111c"/>
@@ -14,8 +14,8 @@
   <circle cx="89" cy="381" r="7" fill="#0f766e"/>
   <text x="116" y="398" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">発表日・料金・出典を1行ずつ</text>
   <circle cx="89" cy="433" r="7" fill="#0f766e"/>
-  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Qwen4-Open-Source（qwen4-35b-a3b・$0.06/$0.36・1M）を追加</text>
+  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini Nano Banana 3（8K・1K画像 $0.0336）を追加</text>
   <circle cx="89" cy="485" r="7" fill="#0f766e"/>
-  <text x="116" y="502" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">日英で同一の並び。日付は台帳から機械生成</text>
+  <text x="116" y="502" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Gemini Omni 1.2 Flash（動画 $12.00/M・15秒）を追加</text>
   <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/timeline/</text>
 </svg>

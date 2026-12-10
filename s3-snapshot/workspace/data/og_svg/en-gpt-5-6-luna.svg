@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <title>GPT-5.6 Luna / OpenAI / $0.20 input / $1.20 output / Per 1M tokens, USD; cached input $0.02 / 1.05M context, 128K max output / Superseded by GPT-6 Luna at $0.10 / $0.50</title>
+  <desc>llm.okamomedia.tokyo/en/gpt-5-6-luna/</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#09111c"/>
+    <stop offset="1" stop-color="#102030"/>
+  </linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#0f766e"/>
+  <text x="80" y="93" font-family="Noto Sans JP" font-size="30" font-weight="700" fill="#78dccd" xml:space="preserve">GPT-5.6 Luna / OpenAI</text>
+  <rect x="80" y="116" width="140" height="8" fill="#0f766e"/>
+  <text x="80" y="254" font-family="Noto Sans JP" font-size="74" font-weight="700" fill="#e8f0f8" xml:space="preserve">$0.20 input / $1.20 output</text>
+  <circle cx="89" cy="381" r="7" fill="#0f766e"/>
+  <text x="116" y="398" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Per 1M tokens, USD; cached input $0.02</text>
+  <circle cx="89" cy="433" r="7" fill="#0f766e"/>
+  <text x="116" y="450" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">1.05M context, 128K max output</text>
+  <circle cx="89" cy="485" r="7" fill="#0f766e"/>
+  <text x="116" y="502" font-family="Noto Sans JP" font-size="32" font-weight="400" fill="#e8f0f8" xml:space="preserve">Superseded by GPT-6 Luna at $0.10 / $0.50</text>
+  <text x="80" y="594" font-family="Noto Sans JP" font-size="24" font-weight="400" fill="#6e8498" xml:space="preserve">llm.okamomedia.tokyo/en/gpt-5-6-luna/</text>
+</svg>
