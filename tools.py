@@ -6,6 +6,7 @@
 # - 予算系: 予算状況の確認
 # - 自己改善系: システムプロンプト/skillsの書き換え（翌日起動時に反映）
 
+import hashlib
 import json
 import logging
 import os
@@ -968,6 +969,115 @@ def _render_site_from_ledger(base_dir: str) -> list:
         return []
 
 
+def _ledger_derived_rels(base_dir: str) -> list:
+    """台帳から描かれる面（render_site が書き戻す先）の一覧（2026-12-11 追加）。
+
+    なぜ:
+        2026-12-11 の実測。Akira は台帳に `gemini-nano-banana-3` を入れ、
+        `render_site` が `/timeline/` 日英にエントリを挿した（ローカルでは確認）。
+        ところが公開は `site_upload("pricing/")` などの**個別パス**で行われ、
+        描画済みの `/timeline/` はアップロード対象外。S3 の timeline は 12-08 の
+        まま（`Last-Modified 2026-12-07T20:17Z`）なのに、台帳は `shown_on` に
+        timeline を書き、日報も「年表に着地させた」と報告した＝**静かな未公開**。
+        2026-11-22 の changelog も同型（描画は冪等で、その呼び出しの差分しか返さない）。
+
+    ここに挙げた面は**台帳の写像**（人がレビューする原稿ではない）なので、S3 と
+    中身が違えば一緒に上げてよい。`render_changed` と合わせて使う。
+    """
+    rels = ["index.html", "en/index.html",
+            "changelog/index.html", "en/changelog/index.html",
+            "pricing/index.html", "en/pricing/index.html",
+            "calculator/index.html", "en/calculator/index.html",
+            "timeline/index.html", "en/timeline/index.html",
+            "data/models.json", "sitemap.xml"]
+    try:
+        with open(os.path.join(WORKSPACE_LOCAL_DIR, "data", "facts.json"),
+                  encoding="utf-8") as fh:
+            facts = json.load(fh)
+        for slug in (facts.get("features") or {}):
+            rels += ["%s/index.html" % slug, "en/%s/index.html" % slug]
+    except Exception:  # noqa: BLE001
+        pass
+    return rels
+
+
+def _add_unpublished_derived(files: list, base_dir: str, render_changed, s3) -> tuple:
+    """描画物のうち S3 と中身が違うものを公開対象へ足す（2026-12-11 追加）。
+
+    戻り値: (files, added_rels)。ETag が md5 の時だけ比較し、取れない時は
+    安全側（＝上げる）に倒す。範囲外の手書き原稿には触らない。
+    """
+    have = {os.path.relpath(f, base_dir).replace(os.sep, "/") for f in files}
+    cands = {str(r).replace(os.sep, "/") for r in (render_changed or [])}
+    cands |= set(_ledger_derived_rels(base_dir))
+    added = []
+    for rel in sorted(cands):
+        if rel in have or _is_skipped_upload_name(os.path.basename(rel)):
+            continue
+        path = os.path.join(base_dir, rel)
+        if not os.path.isfile(path):
+            continue
+        try:
+            etag = (s3.head_object(Bucket=LLM_SITE_BUCKET, Key=rel).get("ETag")
+                    or "").strip('"')
+        except Exception:  # noqa: BLE001
+            etag = ""
+        if re.fullmatch(r"[0-9a-f]{32}", etag):
+            with open(path, "rb") as fh:
+                if hashlib.md5(fh.read()).hexdigest() == etag:
+                    continue          # 既に同じ内容が公開されている
+        files.append(path)
+        added.append(rel)
+    return files, added
+
+
+def sync_ledger_derived_pages() -> dict:
+    """台帳から描かれる面の「描いたのに公開していない」差分を公開する（2026-12-11）。
+
+    なぜ:
+        2026-12-11 の実測。`render_site` は `/timeline/` 日英に
+        `gemini-nano-banana-3` のエントリを挿した（ローカルには在った）が、公開は
+        `site_upload("pricing/")` などの個別パスで、timeline は上がらなかった。
+        S3 の timeline は 12-08 のまま（`Last-Modified 2026-12-07T20:17Z`）。
+        台帳は `shown_on` に timeline を書き、日報も「年表に着地させた」と報告した
+        ＝**静かな未公開**。LLM の作業内容に依存せず、ランの最後に決定論で揃える。
+
+    `site_upload` 側（`_add_unpublished_derived`）と同じ判定を使う。手書き原稿は
+    対象外（台帳の写像だけ）。日報用に結果を返す。
+    """
+    base_dir = os.path.abspath(SITE_LOCAL_DIR)
+    if not os.path.isdir(base_dir):
+        return {"status": "skipped", "reason": "site dir が無い"}
+    try:
+        render_changed = _render_site_from_ledger(base_dir)
+    except Exception:  # noqa: BLE001
+        logger.exception("描画物の公開漏れ確認: 描画に失敗（続行）")
+        render_changed = []
+    try:
+        s3 = boto3.client("s3", region_name=AWS_REGION)
+        files, added = _add_unpublished_derived([], base_dir, render_changed, s3)
+    except Exception as e:  # noqa: BLE001
+        logger.exception("描画物の公開漏れ確認に失敗しました（続行）")
+        return {"status": "failed", "reason": type(e).__name__}
+    uploaded = []
+    for f in files:
+        rel = os.path.relpath(f, base_dir).replace(os.sep, "/")
+        try:
+            s3.upload_file(f, LLM_SITE_BUCKET, rel,
+                           ExtraArgs={"ContentType": _content_type(rel),
+                                      "CacheControl": _cache_control(rel)})
+            _invalidation_paths.append("/" + rel)
+            uploaded.append(rel)
+        except Exception:  # noqa: BLE001
+            logger.exception("描画物の公開漏れ確認: アップロード失敗 %s", rel)
+    if any(r.endswith(".html") for r in uploaded):
+        # HTML はパス指定の invalidation では落ちない（viewer-request が
+        # /x/ → /x/index.html に書き換える。2026-09-27・11-17 の罠）
+        _invalidation_paths.append("/*")
+    return {"status": "published" if uploaded else "noop",
+            "uploaded": uploaded, "rendered": render_changed}
+
+
 def _render_and_publish_entrypoints(base_dir: str, s3) -> list:
     """新規ページ登録の直後に、トップ・更新履歴・sitemap を作り直して公開する。
 
@@ -1037,6 +1147,7 @@ def site_upload(local_path: str, site_prefix: str = "") -> dict:
     # レビューは「描画前のファイル」を見ていたので、誰も気づけない構造だった。
     # 描画→ゲート→公開の順に固定し、**公開する実物**にゲートを当てる。
     render_changed = _render_site_from_ledger(base_dir)
+    s3 = boto3.client("s3", region_name=AWS_REGION)
 
     if os.path.isfile(src):
         if _is_skipped_upload_name(os.path.basename(src)):
@@ -1049,6 +1160,12 @@ def site_upload(local_path: str, site_prefix: str = "") -> dict:
                 if _is_skipped_upload_name(name):
                     continue
                 files.append(os.path.join(root, name))
+
+    # 2026-12-11: **描画物の未公開を残さない**。`local_path` の外に描かれた面
+    # （例: site_upload("pricing/") の陰で render が挿した /timeline/）は、
+    # これが無いと S3 に届かない。台帳の写像だけを対象にする（手書き原稿は触らない）。
+    files, auto_published = _add_unpublished_derived(
+        files, base_dir, render_changed, s3)
 
     # --- 公開ゲート: timeline の整合（決定論的・LLMコスト0）---
     timeline_errors = []
@@ -1073,7 +1190,6 @@ def site_upload(local_path: str, site_prefix: str = "") -> dict:
     if any(r.endswith(("index.html", "style.css")) for r in target_rels):
         css_errors = _css_contract_errors(base_dir)
 
-    s3 = boto3.client("s3", region_name=AWS_REGION)
     uploaded, rejected, registered = [], [], []
     updated_pages = []          # (slug, old_html, new_html) — 中身が変わった既存ページ
     for f in files:
@@ -1204,6 +1320,9 @@ def site_upload(local_path: str, site_prefix: str = "") -> dict:
         pass
 
     result: dict = {"status": "published", "count": len(uploaded), "uploaded": uploaded}
+    if auto_published:
+        # 依頼された範囲の外だが、台帳の描画物として S3 と差があったので一緒に上げた
+        result["auto_published_derived"] = auto_published
     if render_changed:
         result["rendered_before_publish"] = render_changed
     if registered:

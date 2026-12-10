@@ -2516,6 +2516,24 @@ def run_daily(dry_run: bool = False, no_publish: bool = False) -> None:
 
     # --- 4. 後処理 ---
     if not dry_run and not no_publish:
+        # 台帳の描画物が「描いたのに公開されていない」分を揃える（2026-12-11）。
+        # 12-11 は /timeline/ 日英に2件を描いたのに、公開は pricing/ などの個別
+        # パスだけで S3 の timeline は 12-08 のままだった（台帳も日報も
+        # 「年表に着地」と書いていた＝静かな未公開）。LLM の作業内容に依存させない。
+        try:
+            synced = akira_tools.sync_ledger_derived_pages()
+            if synced.get("status") == "failed":
+                derived_line = "描画物の公開漏れ: 確認に失敗（%s）" % synced.get("reason")
+            elif synced.get("uploaded"):
+                derived_line = ("描画物の公開漏れ: %d件を公開（%s）"
+                                % (len(synced["uploaded"]),
+                                   ", ".join(synced["uploaded"][:6])))
+            else:
+                derived_line = "描画物の公開漏れ: 0件（台帳と公開サイトは一致）"
+        except Exception:
+            logger.exception("描画物の公開漏れ確認に失敗しました（続行します）")
+            derived_line = "描画物の公開漏れ: 実行失敗（ログ参照）"
+
         # 公開後の健全性チェック（その日の公開で壊れた場合に翌朝まで気づかない、を防ぐ）。
         # 結果は body_md に直に足して日報に必ず載せる（LLMの書き忘れに依存させない）。
         try:
@@ -2568,6 +2586,7 @@ def run_daily(dry_run: bool = False, no_publish: bool = False) -> None:
         collected["body_md"] = (collected.get("body_md") or "") + (
             "\n\n## 自動メンテナンス（決定論的）\n"
             "- " + rotation_line + "\n"
+            "- " + derived_line + "\n"
             "- " + post_line + "\n"
             "- " + audit_done_line + "\n"
             + ("- " + platform_left + "\n" if platform_left else "")

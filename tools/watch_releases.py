@@ -24,6 +24,15 @@
         `UNWATCHED_PROVIDERS` を必ずミッション行に出す。
 
 保存先: <WORKSPACE>/data/release_watch.json（日をまたいで持ち越す）
+
+系列名が数字で始まらないモデル（2026-12-11 追加）:
+    2026-12-08 に GA した `gemini-nano-banana-3` は Google の料金ページに載って
+    いたのに、抽出パターンが `gemini-[0-9]` だったため**一度も拾われず**、
+    さらに系列判定（`gemini-(\\d+)`）も通らず `continue` で捨てられていた。
+    12-10 の日報は「台帳に無いモデルIDは 0件」＝偽の緑。
+    → 抽出を `gemini-[a-z0-9]` に広げ、系列判定に汎用の `_generic_family` を足した。
+      台帳に同じ系列が無いIDは候補枠を食わせず `unclassified_ids` として別枠で出す
+      （黙って捨てない。0件とも書かない）。
 """
 from __future__ import annotations
 
@@ -41,6 +50,10 @@ WORKSPACE = os.environ.get("WORKSPACE_LOCAL_DIR", "/workspace")
 WATCH_PATH = os.path.join(WORKSPACE, "data", "release_watch.json")
 TIMEOUT = 20
 MAX_PENDING = 12
+# 台帳のどの系列にも当たらないID（新しい命名の系列）を別枠で見せる上限と回数。
+# 候補枠（MAX_PENDING）を食わせない。ただし**黙って捨てない**のが要点。
+MAX_UNCLASSIFIED = 6
+UNCLASSIFIED_REPEATS = 3
 # 取得に使ってよい時間の上限（秒）。ソースを増やしたぶん、1社が固まると
 # ランの頭で数分待たされる。**時間切れは「新モデル無し」ではない**ので
 # `skipped` として返し、未監視と同じ扱いで日報に出す。
@@ -67,10 +80,15 @@ SOURCES = (
      ["https://platform.claude.com/docs/en/about-claude/pricing",
       "https://docs.anthropic.com/en/docs/about-claude/pricing"],
      r"(?<![a-z0-9/._-])claude-(?:opus|sonnet|haiku|fable|mythos)-[0-9][a-z0-9.\-]*"),
+    # 2026-12-11: `gemini-[0-9]` は**数字で始まる系列しか見ていなかった**。
+    # `gemini-nano-banana-3`（2026-12-08 GA）は料金ページに載っていたのに一度も
+    # 抽出されず、12-10 の日報は「台帳に無いモデルIDは 0件」と書いた（偽の緑）。
+    # 系列名が数字で始まらないモデルは今後も出るので、先頭を `[a-z0-9]` にする。
+    # ノイズ（`gemini-api-docs-mcp.dev` 等）は `_looks_like_model` が落とす。
     ("google",
      ["https://ai.google.dev/gemini-api/docs/pricing",
       "https://ai.google.dev/gemini-api/docs/changelog"],
-     r"(?<![a-z0-9/._-])gemini-[0-9][a-z0-9.\-]*"),
+     r"(?<![a-z0-9/._-])gemini-[a-z0-9][a-z0-9.\-]*"),
     ("deepseek",
      ["https://api-docs.deepseek.com/quick_start/pricing/",
       "https://api-docs.deepseek.com/quick_start/pricing",
@@ -164,10 +182,36 @@ def _family_version(mid: str):
     return None
 
 
+def _generic_family(mid: str):
+    """`_FAMILY` が知らない系列を汎用的に読む（2026-12-11 追加）。
+
+    なぜ:
+        2026-12-08 に GA した `gemini-nano-banana-3` は料金ページに載っていたのに、
+        `_FAMILY` の `gemini-(\\d+)` に一致せず `_family_version` が None を返し、
+        呼び出し側の `continue` で**黙って捨てられていた**。12-10 の日報は
+        「台帳に無いモデルIDは 0件」＝偽の緑。系列名が数字で始まらないモデルは
+        この先も出る（`gemini-omni-*` 等）ので、`系列-版` を汎用に切り出す。
+
+    `gemini-nano-banana-3`   -> ("gemini-nano-banana", (3,))
+    `gemini-nano-banana-2-1` -> ("gemini-nano-banana", (2, 1))
+    `gemini-omni-1-2-flash`  -> ("gemini-omni", (1, 2))
+    `gemini-embedding-001`   -> ("gemini-embedding", (1,))
+    """
+    toks = re.split(r"[.\-]", mid.lower())
+    for i, tok in enumerate(toks):
+        if i > 0 and re.fullmatch(r"v?\d+", tok):
+            series = "-".join(toks[:i])
+            ver = tuple(int(t) for t in toks[i:] if re.fullmatch(r"\d+", t))
+            if series and ver:
+                return series, ver
+            return None
+    return None
+
+
 def _max_versions(known_ids) -> dict:
     out: dict = {}
     for mid in known_ids:
-        fv = _family_version(mid)
+        fv = _family_version(mid) or _generic_family(mid)
         if not fv:
             continue
         fam, ver = fv
@@ -305,16 +349,29 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
         baseline_ids |= set(per_source.get(n) or [])
     fresh_ids = {m for m in unknown if _norm(m) not in prev_seen} - baseline_ids
     max_ver = _max_versions(known)
-    strong, weak = [], []
+    strong, weak, unclassified = [], [], []
     for mid in unknown:
         if _norm(mid) in baseline_ids:
             continue
-        fv = _family_version(raw_by_norm.get(_norm(mid), mid))
+        raw = raw_by_norm.get(_norm(mid), mid)
+        fv = _family_version(raw)
+        generic = fv is None
+        if generic:
+            fv = _generic_family(raw)
         if not fv:
+            unclassified.append(mid)
             continue
         fam, ver = fv
         top = max_ver.get(fam)
-        if top is None or ver > top:
+        if top is None:
+            # 台帳に同じ系列が1件も無い。既知系列なら従来どおり strong に出すが、
+            # 汎用判定でしか系列が分からないIDは**サイトの対象外かもしれない**
+            # （embedding / robotics 等）。候補枠を埋めさせず、別枠で見せる。
+            if generic:
+                unclassified.append(mid)
+                continue
+            strong.append((ver, mid))
+        elif ver > top:
             strong.append((ver, mid))
         elif ver == top and _norm(mid) in fresh_ids:
             weak.append((ver, mid))
@@ -340,6 +397,27 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
             pending.append(mid)
     pending = pending[:MAX_PENDING]
 
+    # 未分類（台帳に同じ系列が無い）は回数を数えて**最大3回**まで出す。
+    # 1回だけだとその日のAkiraが見落としたら消える。ずっと出すとノイズになる。
+    prev_unc = state.get("unclassified_seen") or {}
+    unc_today: dict = {}
+    for mid in unclassified:
+        n = _norm(mid)
+        prev = prev_unc.get(n) or {}
+        unc_today[n] = {"id": mid,
+                        "first": prev.get("first") or today,
+                        "count": int(prev.get("count") or 0) + 1}
+    shown_unclassified = [m for m in unclassified
+                          if unc_today[_norm(m)]["count"] <= UNCLASSIFIED_REPEATS
+                          ][:MAX_UNCLASSIFIED]
+    unc_state = dict(prev_unc)
+    unc_state.update(unc_today)
+    # 古い未分類IDを無限に抱えない（直近200件だけ残す）
+    if len(unc_state) > 200:
+        keep = sorted(unc_state.items(),
+                      key=lambda kv: kv[1].get("first") or "")[-200:]
+        unc_state = dict(keep)
+
     state.update({
         "updated": today,
         "ok_sources": ok_sources,
@@ -348,6 +426,7 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
         "skipped_sources": skipped,
         "baseline_sources": baseline_sources,
         "pending": pending,
+        "unclassified_seen": unc_state,
         "seen": sorted(seen_all),
         "seen_count": len(seen_all),
         "models_by_source": {k: v[:40] for k, v in per_source.items()},
@@ -366,6 +445,7 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
         "baseline_sources": baseline_sources,
         "unwatched_providers": [p for p in UNWATCHED_PROVIDERS],
         "unknown_in_ledger": pending,
+        "unclassified_ids": shown_unclassified,
         "new_this_scan": unknown,
         "checked": len(seen_all),
     }
@@ -375,6 +455,7 @@ def mission_line(result: dict) -> str:
     """ミッションに差し込む1〜5行（失敗も**見ていない社**も必ず書く）。"""
     lines = []
     pending = result.get("unknown_in_ledger") or []
+    unclassified = result.get("unclassified_ids") or []
     status = result.get("status")
     watched = result.get("ok_sources") or []
     total = len(watched) + len(result.get("failed_sources") or []) + \
@@ -391,6 +472,20 @@ def mission_line(result: dict) -> str:
         lines.append("- **これを最優先で調べる**（公式発表の日付・単価・提供段階）。"
                      "台帳・料金比較・計算機・年表に入れる。年表は**新事実だけ**を新しい日付で足し、"
                      "既にある古い出来事を作り直さない。")
+        if unclassified:
+            lines.append("- **系列を判定できないIDも %d件ある**（候補とは別枠）: %s。"
+                         "新しい命名の系列か、サイトの対象外か（embedding 等）を確認する。"
+                         % (len(unclassified),
+                            ", ".join("`%s`" % u for u in unclassified)))
+    elif unclassified:
+        # 2026-12-11: 系列名が数字で始まらないモデル（`gemini-nano-banana-3`）を
+        # `continue` で捨てていた頃、ここが「0件」と出て偽の緑になっていた。
+        lines.append("## 公式ソースの見張り: 既知系列の新モデルは **0件**。ただし"
+                     "**系列を判定できないIDが %d件**ある（下記）"
+                     % len(unclassified))
+        lines.append("- 未分類: " + ", ".join("`%s`" % u for u in unclassified))
+        lines.append("- 新しい命名の系列か、サイトの対象外か（embedding 等）を**必ず確認**する。"
+                     "対象外なら何もしなくてよい（この行は最大3回で消える）。")
     else:
         # 2026-12-01: ここが「台帳に無いモデルIDは 0件（確認: openai, anthropic, google,
         # deepseek）」とだけ出ていたため、**4社しか見ていないのに全社確認済みに読めた**。

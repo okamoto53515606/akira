@@ -751,3 +751,86 @@ OGカードの日付の指摘（§14.4）。
 3. **使っていない依存は、上げるより消す**。LiteLLM の17件は 1コミットで消えた。
 4. 検証は3層: 回帰テスト16本 → 実LLM呼び出し（`--test-llm` /
    `test_deepseek_akira.py` の tool ループ）→ イメージ内 import 検品。
+
+## 16. 2026-12-11 追記（数字で始まらないモデル名を、見張りが見ていなかった）
+
+### 16.1 きっかけと、日報に書かれていたこと
+
+okamo 依頼: 「Nano banana 3 が出たので、Fargate を手動起動して Akira 達が情報を追加できるか確認」。
+
+- Google の公式料金ページには `gemini-nano-banana-3` が載っている（changelog で **2026-12-08 GA**、入力 $1.50・出力 $7.50（テキスト/思考）＋画像 $30/1M、1K=$0.0336・2K=$0.0504・4K=$0.113・8K=$0.3402、無料枠なし）。
+- ところが 12-10 の自動ランの日報は **「台帳に無いモデルIDは 0件（見えたID 257件・見張り 9/12社）」**。12-11 の 1 回目の手動ランも **258件 / 0件** で同じ。
+- 台帳は 97 モデルで `gemini-nano-banana-2-1` まで。公開サイトの `/timeline/`・`/image-api-pricing/` に「Nano Banana 3」は 0 件。
+
+### 16.2 真因は2段（どちらか片方だけ直しても拾えない）
+
+| 段 | 何が起きていたか |
+|---|---|
+| ① 抽出 | Google の抽出パターンが `gemini-[0-9]...`。**数字で始まる系列しか見ていない**。`gemini-nano-banana-3` は1文字目が `n` なので一度も抽出されない |
+| ② 系列判定 | 抽出を広げても `_FAMILY` の `gemini-(\d+)` に一致せず `_family_version()` が None。候補ループの `continue` で**黙って捨てられる**（`unclassified` にも残らない） |
+
+同じ穴は `gemini-omni-1.2-flash`（台帳は 1.1 を保有）にも効いており、12-08 に同時に GA していても拾えていなかった。**「見えたID 258件」は、抽出できた範囲の件数でしかない。**
+
+### 16.3 見張り（`tools/watch_releases.py`）の修正
+
+- Google の抽出を `gemini-[a-z0-9]...` に広げる。ノイズ（`gemini-api-docs-mcp.dev`・`gemini-4-models`・2桁ベタ書き・日付サフィックス）は従来どおり `_looks_like_model` が落とす。
+- `_generic_family()` を追加。`系列-版` を汎用に切り出す（`gemini-nano-banana-3` → `("gemini-nano-banana", (3,))`、`gemini-omni-1-2-flash` → `("gemini-omni", (1,2))`）。台帳の最大版と比較するので、**台帳に同じ系列があるモデルの新版**は `strong`（何度でも出す）になる。
+- 台帳に同じ系列が無いID（embedding / robotics 等）は**候補枠を食わせず** `unclassified_ids` として別枠。最大3回で消える。未分類があるときは「0件」と断定しない文言に変えた。
+- `test_regression_20261211.py` **31項目**（旧パターンで拾えないことの再現、ノイズ除去、`scan()` の通し、未分類の3回上限、`mission_line` の文言、公開漏れの判定）。既存 `20261201`(74)・`20261201b`(29)・`20261203`(30)・`20261121`(96) も PASS。
+
+### 16.4 1回目の観測ラン（Fargate 手動・06:29:19〜06:40:22／11分3秒／exit 0／約64円）
+
+修正前のイメージ。日報は **「見えたID 258件・0件」**、台帳 97 モデルのまま、公開 0 件。**「追加できない」ことを実機で再現**してから直した。
+
+### 16.5 2回目の自律ラン（06:41:25〜07:05:49／24分24秒／exit 0／約207円）
+
+`watch_releases.py` を S3 ワークスペースへ配布（`md5 dc9f959f…`）してから起動。ミッションに **`gemini-nano-banana-3` と `gemini-omni-1-2-flash` が候補**として渡り、Akira が一次情報で裏取りして台帳 99 モデルへ。
+
+| 面 | 結果（実測） |
+|---|---|
+| `/pricing/`・`/en/pricing/` | 「Nano Banana 3」3件ずつ |
+| `/image-api-pricing/` 日英 | 5件ずつ |
+| `/multimodal/` 日英 | 4件ずつ |
+| `data/models.json` | `gemini-nano-banana-3` 1行（入力 1.5 / 出力 7.5、画像・解像度別の注記） |
+| `/timeline/` 日英 | **0件（未公開）** |
+
+台帳は `released 2026-12-08 / released_source 公式changelog / status ga / pricing_state cur / topic_pages {image-api-pricing: covered, multimodal: covered}` を持つ。`self_check` は **ERROR 0**。
+
+### 16.6 3つ目の穴 — 「描いたのに公開していない」
+
+`render_site` は `/timeline/` 日英に2件を挿入していた（ローカルでは確認）。しかし `site_upload` は**指定された `local_path` の範囲しかアップロードしない**。この日は `pricing/` などを個別に公開したため timeline が対象外になり、S3 の timeline は `Last-Modified 2026-12-07T20:17Z`（12-08 のラン）のまま。
+
+台帳は `shown_on` に timeline を書き、日報も「年表に着地させた」と報告していた。**ローカルのゲートは緑、公開は赤**。2026-11-22 の changelog と同型。
+
+対策は2つ。どちらも決定論で、LLM の作業内容に依存しない。
+
+1. `site_upload` は、描画で変わったファイル（`render_changed`）と**台帳の描画面**（index / changelog / pricing / calculator / timeline / `features.*` / `data/models.json` / `sitemap.xml`）を S3 の ETag と比較し、**違えば同じ公開で一緒に上げる**（`_add_unpublished_derived`）。手書き原稿は対象外。
+2. ランの後処理で `sync_ledger_derived_pages()` を毎回実行し、同じ判定で差分を公開する。日報には `描画物の公開漏れ: N件` を**機械行**で出す。
+
+### 16.7 3回目の自律ラン（07:13:24〜07:27:39／14分15秒／exit 0／約94円）
+
+新しいイメージ `sha256:23ddf6d5…` で起動。**起動時の `self_check` が ERROR 2件**（`ga-not-in-timeline`: `gemini-nano-banana-3` / `gemini-omni-1-2-flash`）と「台帳とのズレ 4件」を検出し、Akira が `TL-DRAW` として年表を再描画・OGカード生成・公開した（07:18:25 JST）。
+
+- S3 timeline 日英: **articles 63件**、`id="gemini-nano-banana-3"`（idx 0, 2026-12-08）・`id="gemini-omni-1-2-flash"`（idx 15, 2026-11-05）。ja 82,643B / en 78,546B。
+- ついでに `render_timeline_entries` の**挿入位置バグ**（足りない記事を先頭に積むため 11-05 が 12-03 より上に来る）を自分で直し、回帰テストを1本追加した。
+- 未分類に残っていた `gemini-transcribe-1` / `gemini-transcribe-live-1` を公式逐語で確認して台帳化（2026-12-10 GA、6面に着地）。
+- 後処理の機械行: **`描画物の公開漏れ: 2件を公開（en/multimodal/index.html, multimodal/index.html）`**。新しい同期が実際に未公開を拾った。
+- 終状態: `self_check` **ERROR 0 / 台帳とのズレ 0件**、公開契約 **違反 0件**。
+
+### 16.8 実測の終状態（12-11 07:28 JST）
+
+| 面 | 日本語 | 英語 |
+|---|---|---|
+| `/pricing/` | Nano Banana 3 ×3 | ×3 |
+| `/image-api-pricing/` | ×5 | ×5 |
+| `/multimodal/` | ×4 | ×4 |
+| `/timeline/` | ×3（article 63件） | ×3（article 63件） |
+| `data/models.json` | 65行。`gemini-nano-banana-3` / `gemini-omni-1.2-flash` / Transcribe 2件を含む | — |
+
+本日の LLM 費用は **1,477円**（月予算 9,300円）。デプロイは ECR `:latest` `sha256:23ddf6d5…` と S3 `tools/watch_releases.py`。タスク定義は `:latest` 参照なので更新不要。
+
+### 16.9 教訓
+
+1. **抽出パターンは「系列名の形」を仮定するな。** `gemini-[0-9]` は「Gemini のモデル名は数字で始まる」という暗黙の前提で、`nano-banana` のような命名が来た瞬間に系列ごと不可視になる。
+2. **捨てたIDを数えない「0件」は偽の緑。** 判定できないものは候補とは別枠で必ず見せる（今回の `unclassified_ids`）。0件は「見た範囲で0件」でしかない。
+3. **ゲートが見ているのはローカル。** 公開が別経路なら、ローカルの緑は公開の緑ではない。台帳から描かれる面は、**描画と公開を同じ呼び出しで運ぶ**。
