@@ -10,7 +10,7 @@ readme = "README.md"
 #     lock 全体を見て警抣する。下限を実態（3.12）に合わせて、死んだ枝を消す。
 requires-python = ">=3.11.5"
 dependencies = [
-    "boto3>=1.44.20",
+    "boto3>=1.44.23",
     "google-genai>=1.75.0",
     "mcp>=1.27.2",
     "python-dotenv>=1.2.4",
