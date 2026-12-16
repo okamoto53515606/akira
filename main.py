@@ -12,10 +12,12 @@
 #   5. 全エージェントのトークン使用量を akira-usage へ記録
 
 import argparse
+import inspect
 import logging
 import os
 import re
 import signal
+import sys
 import threading
 import time
 import types
@@ -107,6 +109,61 @@ _DELEGATION_TOOL_WARN = 60
 # 「完了済みはやり直さない」を必ず入れる（_resume_request）。
 _MAX_DELEGATION_RETRY = 1
 _run_deadline_monotonic: float | None = None
+
+# --- 委任先の再帰上限とターン上限（2026-12-17 実発生）--------------------------
+# strands のイベントループはツールを1回実行するごとに async generator を
+# **再帰**する（event_loop_cycle → _handle_tool_execution → recurse_event_loop →
+# event_loop_cycle）。1ツールあたり3〜4フレーム積み上がるため、Python 既定の
+# recursionlimit=1000 では約314ツールで RecursionError に達し、委任先が
+# EventLoopException で落ちる（12-17 に Claudeエンジニアが316回目で落ちた）。
+# 上限を上げて再帰では落ちないようにし、代わりに1回の委任のターン数に
+# 明示的な上限を置く（暴走で費用と時間を溶かさないため）。
+_RECURSION_LIMIT = 20000
+_DELEGATION_MAX_TURNS = 350
+if sys.getrecursionlimit() < _RECURSION_LIMIT:
+    sys.setrecursionlimit(_RECURSION_LIMIT)
+
+
+def _is_recursion_error(exc: BaseException) -> bool:
+    """例外（とその原因チェーン）が RecursionError 由来かを判定する。
+
+    strands は RecursionError を EventLoopException で包むため、型だけでは
+    判定できない（str に 'maximum recursion depth exceeded' が入る）。
+    """
+    seen = set()
+    cur: BaseException | None = exc
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        if isinstance(cur, RecursionError):
+            return True
+        if "maximum recursion depth exceeded" in str(cur):
+            return True
+        cur = cur.__cause__ or getattr(cur, "__context__", None)
+    return False
+
+
+def _should_retry_delegation(exc: BaseException) -> bool:
+    """例外で落ちた委任を再依頼してよいか（再帰上限は再依頼しても同じ）。
+
+    RecursionError は「同じ依頼を同じ手順で流せばまた同じ深さで落ちる」型で、
+    12-17 は 1回目 316ツール（249.6円）→ 再依頼 314ツール（209.3円）と
+    二重に費用と時間を使った。再帰由来だけは再依頼しない。
+    """
+    return not _is_recursion_error(exc)
+
+
+def _invoke_agent(agent, prompt: str, limits: dict | None = None):
+    """agent(prompt, limits=...) を呼ぶ。limits 非対応のモックは素で呼ぶ。"""
+    if limits:
+        try:
+            params = inspect.signature(agent).parameters
+            accepts_kw = any(
+                p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+            if "limits" in params or accepts_kw:
+                return agent(prompt, limits=limits)
+        except (TypeError, ValueError):
+            pass
+    return agent(prompt)
 
 
 def _resume_request(name: str, exc: Exception, request: str, tool_calls: int) -> str:
@@ -1060,7 +1117,8 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
                              body=_trace.blob("delegate.request", request_to_send),
                              accept=accept)
             try:
-                result = agent(request_to_send)
+                result = _invoke_agent(
+                    agent, request_to_send, limits={"turns": _DELEGATION_MAX_TURNS})
             except _RunDeadlineExceeded:
                 raise  # 壁時計の打ち切りは run_daily のハンドリングへ（再依頼しない）
             except Exception as e:  # noqa: BLE001
@@ -1069,7 +1127,22 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
                 logger.error(
                     "%s の呼び出しが例外で中断しました（%s: %s / ツール実行%d回 / 約%.1f円）",
                     name, type(e).__name__, str(e)[:200], tool_calls, cost)
-                if attempt < _MAX_DELEGATION_RETRY:
+                if _is_recursion_error(e):
+                    # 再帰の深さで落ちた場合は、再依頼しても同じ深さまで走って
+                    # また落ちるだけ（12-17 に 314回×2で約209円を無駄にした）。
+                    # 再依頼せず、到達点の確認と site_plan 記録を指示して打ち切る。
+                    logger.error(
+                        "%s は再帰上限で中断（再依頼しない）。ツール%d回・約%.1f円",
+                        name, tool_calls, cost)
+                    return (
+                        f"【{name}: 再帰上限で中断】{type(e).__name__}: {str(e)[:160]}\n"
+                        f"ツール実行が{tool_calls}回あった後に落ちた。再帰の深さが上限に"
+                        f"達したため、同じ依頼を再送しても同じ結果になる（再依頼は禁止）。"
+                        f"list_local_files / list_site_files / list_workspace_files で"
+                        f"作業の到達点を確認し、未完の項目は site_plan に記録して日報で報告せよ。"
+                    )
+                if (attempt < _MAX_DELEGATION_RETRY
+                        and _should_retry_delegation(e)):
                     logger.warning("%s を状態確認つきで1回だけ再依頼します", name)
                     request_to_send = _resume_request(name, e, request, tool_calls)
                     continue
@@ -1079,6 +1152,22 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
                     f"これ以上呼び直さないこと。list_local_files / list_site_files / "
                     f"list_workspace_files で作業の到達点を確認し、未完の項目は site_plan に"
                     f"記録して日報で報告せよ。"
+                )
+            if getattr(result, "stop_reason", None) == "limit_turns":
+                # ターン上限で正常停止した場合、AgentResult の message は最後の
+                # ツール結果（ユーザーロール）なので、そのまま返すと巨大な生ログが
+                # Akira に渡る。機械側で意味のある中断メッセージに置き換える。
+                cost = _record_delegation_usage(agent, model_id, name, result)
+                tool_calls = max(0, _tool_call_count(agent) - tools_before)
+                logger.error(
+                    "%s はターン上限(%d)に到達して停止（ツール%d回 / 約%.1f円）",
+                    name, _DELEGATION_MAX_TURNS, tool_calls, cost)
+                return (
+                    f"【{name}: ターン上限に到達】1回の委任でツールを{tool_calls}回"
+                    f"実行し、上限{_DELEGATION_MAX_TURNS}ターンで打ち切った。"
+                    f"これ以上の作業は実行していない。list_local_files / list_site_files / "
+                    f"list_workspace_files で到達点を確認し、未完の項目は site_plan に記録して"
+                    f"日報で報告せよ。"
                 )
             _debug_log_io("応答", name, str(result))
             cost = _record_delegation_usage(agent, model_id, name, result)
@@ -2522,12 +2611,18 @@ def run_daily(dry_run: bool = False, no_publish: bool = False) -> None:
         # 「年表に着地」と書いていた＝静かな未公開）。LLM の作業内容に依存させない。
         try:
             synced = akira_tools.sync_ledger_derived_pages()
+            blocked = synced.get("blocked") or []
             if synced.get("status") == "failed":
                 derived_line = "描画物の公開漏れ: 確認に失敗（%s）" % synced.get("reason")
-            elif synced.get("uploaded"):
-                derived_line = ("描画物の公開漏れ: %d件を公開（%s）"
-                                % (len(synced["uploaded"]),
-                                   ", ".join(synced["uploaded"][:6])))
+            elif synced.get("uploaded") or blocked:
+                base = ("描画物の公開漏れ: %d件を公開（%s）"
+                        % (len(synced.get("uploaded") or []),
+                           ", ".join((synced.get("uploaded") or [])[:6])))
+                derived_line = base
+                if blocked:
+                    derived_line += ("／%d件は未公開ページを参照するため見送り（%s）"
+                                     % (len(blocked),
+                                        ", ".join(b.get("rel", "") for b in blocked[:4])))
             else:
                 derived_line = "描画物の公開漏れ: 0件（台帳と公開サイトは一致）"
         except Exception:

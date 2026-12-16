@@ -36,6 +36,7 @@
 """
 from __future__ import annotations
 
+import html as html_lib
 import json
 import os
 import re
@@ -114,6 +115,18 @@ SOURCES = (
      ["https://mimo.xiaomi.com/mimo-v2-6",
       "https://mimo.xiaomi.com/"],
      r"(?<![a-z0-9/._-])mimo-[a-z0-9][a-z0-9.\-]*"),
+)
+
+# 2026-12-17: Gemini の新モデルは**料金ページより先にブログで発表される**ことがある。
+# `Gemini Titanium`（2026-12-16 発表）は Fairwind Beacon の限定提供で
+# ai.google.dev の料金ページには載らず、料金ページだけを見ていると「0件」のまま
+# 見えなかった。ブログの RSS も見て、タイトルの「Gemini <名称>」とリンクの
+# スラッグからモデルIDを拾う（ブログ由来だけは版番号の無い名前も認める）。
+# (プロバイダ名, [URL], 抽出方法) — 結果はプロバイダ別集計に合算する。
+BLOG_SOURCES = (
+    ("google",
+     ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/"],
+     "blog"),
 )
 
 # サイトが扱っているのに**機械で見張っていない**社（2026-12-01 時点の実測）。
@@ -220,9 +233,61 @@ def _max_versions(known_ids) -> dict:
     return out
 
 
-def _looks_like_model(mid: str) -> bool:
+_BLOG_ITEM_RE = re.compile(r"<item>(.*?)</item>", re.S | re.I)
+_BLOG_TITLE_RE = re.compile(
+    r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", re.S | re.I)
+_BLOG_LINK_RE = re.compile(
+    r"<link>(?:<!\[CDATA\[)?\s*([^<\s]+)", re.S | re.I)
+_BLOG_TITLE_GEMINI_RE = re.compile(
+    r"\bGemini\s+((?:\d+(?:\.\d+)?|[A-Z][A-Za-z0-9]*)"
+    r"(?:\s+(?:[A-Z][A-Za-z0-9]*|\d+(?:\.\d+)?))*)")
+_BLOG_SLUG_RE = re.compile(
+    r"/(?:gemini-models|google-labs)/([a-z0-9][a-z0-9.\-]*)", re.I)
+_BLOG_SLUG_PREFIXES = ("gemini-", "nano-banana-", "omni-")
+
+
+def _extract_blog_model_ids(body: str) -> set[str]:
+    """Gemini 公式ブログの RSS からモデルIDを拾う（2026-12-17 追加）。
+
+    - タイトルの `Gemini Titanium` → `gemini-titanium`、`Gemini Live 1` →
+      `gemini-live-1`、`Gemini Decision 2` → `gemini-decision-2`
+    - スラッグは版番号を含むものだけ採用（`gemini-transcribe-1`・
+      `nano-banana-3` → `gemini-nano-banana-3`）。
+      `gemini-titanium-frontier-cyber-defense` のような説明的なスラッグは
+      採用せず、タイトル側の名前を使う（`google-flow-nano-banana-3` も捨てる）。
+    """
+    out: set[str] = set()
+    for item in _BLOG_ITEM_RE.findall(body or ""):
+        tm = _BLOG_TITLE_RE.search(item)
+        lm = _BLOG_LINK_RE.search(item)
+        title = html_lib.unescape(tm.group(1)).strip() if tm else ""
+        for m in _BLOG_TITLE_GEMINI_RE.finditer(title):
+            cap = m.group(1)
+            if re.fullmatch(r"\d+(?:\.\d+)?", cap.strip()):
+                continue                      # 「Gemini 4 models」のようなバージョン言及
+            name = re.sub(r"[^a-z0-9]+", "-", cap.lower()).strip("-")
+            if name:
+                out.add("gemini-" + name)
+        if lm:
+            sm = _BLOG_SLUG_RE.search(lm.group(1))
+            if sm:
+                slug = sm.group(1).lower().rstrip("-")
+                # 説明的なスラッグをIDにしない（末尾が版番号のものだけ）。
+                # 例: `nano-banana-3` / `gemini-transcribe-1` は採用、
+                # `gemini-4-builders-projects` は捨てる。
+                if (re.search(r"-\d+(?:\.\d+)?$", slug)
+                        and slug.startswith(_BLOG_SLUG_PREFIXES)):
+                    if not slug.startswith("gemini-"):
+                        slug = "gemini-" + slug
+                    out.add(slug)
+    return out
+
+
+def _looks_like_model(mid: str, allow_versionless: bool = False) -> bool:
     low = mid.lower()
-    if not re.search(r"\d", low):          # 版番号が無いものはモデルではない
+    # 版番号が無いものはモデルではない。ただしブログ由来の名前
+    # （`gemini-titanium` 等）だけは許可する（2026-12-17）。
+    if not allow_versionless and not re.search(r"\d", low):
         return False
     # `gemini-31-pro-preview-customtools` のような**URLスラッグ**を落とす
     # （実際の版は `6.2` / `3.1` のように区切りが入る。`31` のような2桁ベタ書きは無い）
@@ -330,6 +395,33 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
         per_source[name] = sorted(ids)
         seen_all |= ids
 
+    # ブログ RSS の追加取得（2026-12-17）。結果は同じプロバイダの集計に合算する。
+    versionless_blog_ids: set[str] = set()
+    for name, urls, kind in BLOG_SOURCES:
+        if time.monotonic() - started > FETCH_BUDGET:
+            skipped.append(name + "_blog")
+            continue
+        try:
+            url, body = _fetch_any(urls)
+        except Exception as e:  # noqa: BLE001
+            code = getattr(e, "code", "")
+            failed.append("%s(blog)（%s%s）" % (
+                name, type(e).__name__, " %s" % code if code else ""))
+            continue
+        used_url[name + "_blog"] = url
+        b_ids = set()
+        for raw in _extract_blog_model_ids(body):
+            low = raw.lower().rstrip(".-")
+            if not _looks_like_model(low, allow_versionless=True):
+                continue
+            n = _norm(low)
+            b_ids.add(n)
+            raw_by_norm.setdefault(n, low)
+            if not re.search(r"\d", low):
+                versionless_blog_ids.add(n)
+        per_source[name] = sorted(set(per_source.get(name) or []) | b_ids)
+        seen_all |= b_ids
+
     unknown = sorted(seen_all - known)
 
     # 「台帳の最大版より新しい」ものを優先する（過去の旧モデルで埋もれさせない）。
@@ -350,8 +442,12 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
     fresh_ids = {m for m in unknown if _norm(m) not in prev_seen} - baseline_ids
     max_ver = _max_versions(known)
     strong, weak, unclassified = [], [], []
+    direct: list[str] = []   # ブログ発表の版番号なし新モデル（最優先）
     for mid in unknown:
         if _norm(mid) in baseline_ids:
+            continue
+        if _norm(mid) in versionless_blog_ids and _norm(mid) not in known:
+            direct.append(mid)
             continue
         raw = raw_by_norm.get(_norm(mid), mid)
         fv = _family_version(raw)
@@ -377,7 +473,8 @@ def scan(ledger_models: dict, today: str | None = None) -> dict:
             weak.append((ver, mid))
     strong.sort(reverse=True)
     weak.sort(reverse=True)
-    candidates = [m for _, m in strong] + [m for _, m in weak]
+    direct.sort()
+    candidates = direct + [m for _, m in strong] + [m for _, m in weak]
     # `gpt-6-2` のように**版番号だけ**のIDは、同系統の具体的な候補があれば落とす
     # （`gpt-6-2-astra` は残す。`gpt-6-2-astra-law` に食われないように接頭辞比較はしない）
     def _bare_version(mid: str) -> bool:

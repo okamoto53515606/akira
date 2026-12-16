@@ -1001,16 +1001,143 @@ def _ledger_derived_rels(base_dir: str) -> list:
     return rels
 
 
+# 2026-12-17: 直近の `_add_unpublished_derived` で「未公開ページへの参照」を
+# 理由に見送ったファイル（日報の機械欄に出す）。
+_LAST_DERIVED_BLOCKED: list[dict] = []
+
+_SITE_ORIGIN_RE = re.compile(
+    r"https?://llm\.okamomedia\.tokyo(?=/|[?#]|$)(/[^\s)\]\"'<>]*)?", re.I)
+_HREF_SRC_RE = re.compile(r"""\b(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
+_SITEMAP_LOC_RE = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
+_LLMS_URL_RE = re.compile(
+    r"https?://llm\.okamomedia\.tokyo(?=/|[?#]|$)(/[^\s)\]\"'<>]*)?", re.I)
+
+
+def _site_key_for_url(target: str) -> str | None:
+    """公開URL/サイト内パスを S3 キーに変換する（対象外は None）。
+
+    例: "/pricing/" → "pricing/index.html" / "/assets/style.css" →
+    "assets/style.css" / "https://llm.okamomedia.tokyo/en/" → "en/index.html"。
+    外部URL・相対リンク・アンカー・mailto 等は判定対象外（None）。
+    """
+    t = (target or "").strip()
+    if not t or t.startswith(("#", "//", "mailto:", "tel:", "javascript:", "data:")):
+        return None
+    if t.lower().startswith(("http://", "https://")):
+        m = _SITE_ORIGIN_RE.match(t)
+        if not m:
+            return None
+        t = m.group(1) or "/"
+    elif not t.startswith("/"):
+        return None
+    t = re.split(r"[?#]", t, 1)[0]
+    if not t.startswith("/"):
+        return None
+    if t.endswith("/"):
+        return t.lstrip("/") + "index.html"
+    last = t.rsplit("/", 1)[-1]
+    if "." in last:
+        return t.lstrip("/")
+    return t.lstrip("/") + "/index.html"
+
+
+def _internal_link_targets(rel: str, text: str) -> list[str]:
+    """ファイル種別に応じてサイト内参照（URL/パス）を取り出す。"""
+    low = rel.lower()
+    if low.endswith(".html"):
+        return [m.group(1) for m in _HREF_SRC_RE.finditer(text)]
+    if low.endswith("sitemap.xml"):
+        return [m.group(1) for m in _SITEMAP_LOC_RE.finditer(text)]
+    if low.endswith("llms.txt"):
+        return [m.group(0) for m in _LLMS_URL_RE.finditer(text)]
+    return []
+
+
+class _SiteKeyIndex:
+    """S3 にある公開キーの集合。一括列挙できれば使い、無理なら head_object。"""
+
+    def __init__(self, s3, initial_keys=None):
+        self.s3 = s3
+        self.keys = set(initial_keys or ())
+        self._listed = False
+        self._list_ok = False
+        self._cache: dict[str, bool] = {}
+
+    def _list_all(self) -> None:
+        if self._listed:
+            return
+        self._listed = True
+        try:
+            paginator = self.s3.get_paginator("list_objects_v2")
+            for page in paginator.paginate(Bucket=LLM_SITE_BUCKET):
+                for obj in page.get("Contents") or []:
+                    key = obj.get("Key")
+                    if key:
+                        self.keys.add(key)
+            self._list_ok = True
+        except Exception:  # noqa: BLE001
+            self._list_ok = False
+
+    def exists(self, key: str) -> bool:
+        if key in self.keys:
+            return True
+        self._list_all()
+        if key in self.keys:
+            return True
+        if self._list_ok:
+            return False
+        if key not in self._cache:
+            try:
+                self.s3.head_object(Bucket=LLM_SITE_BUCKET, Key=key)
+                self._cache[key] = True
+            except Exception:  # noqa: BLE001
+                self._cache[key] = False
+        return self._cache[key]
+
+
+def _dangling_targets(rel: str, path: str, allowed: set[str],
+                      index: _SiteKeyIndex) -> list[str]:
+    """このファイルが参照するサイト内URLのうち、公開済みでも同時アップロード
+    でもないものを返す（＝アップロードすると公開サイトにリンク切れを作る）。"""
+    if not rel.lower().endswith((".html", "sitemap.xml", "llms.txt")):
+        return []
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            text = fh.read()
+    except Exception:  # noqa: BLE001
+        return []
+    missing: list[str] = []
+    seen = set()
+    for raw in _internal_link_targets(rel, text):
+        key = _site_key_for_url(raw)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        if key in allowed or index.exists(key):
+            continue
+        missing.append(key)
+    return missing
+
+
 def _add_unpublished_derived(files: list, base_dir: str, render_changed, s3) -> tuple:
     """描画物のうち S3 と中身が違うものを公開対象へ足す（2026-12-11 追加）。
+
+    2026-12-17 追加のゲート: **未公開ページを参照するファイルは自動公開しない**。
+    12-17 はエンジニアが新ページ `/december-2026-pricing/` をローカルに作ったが
+    公開前に落ち、後処理の `sync_ledger_derived_pages` が `sitemap.xml`・
+    `/pricing/`・`/timeline/`（新ページへのリンク入り）だけを先に上げてしまい、
+    公開サイトにリンク切れと 404 の sitemap 項目を作った。参照先が「同じ
+    アップロードに含まれる」か「S3 に既にある」ことを確かめてから足す。
 
     戻り値: (files, added_rels)。ETag が md5 の時だけ比較し、取れない時は
     安全側（＝上げる）に倒す。範囲外の手書き原稿には触らない。
     """
+    global _LAST_DERIVED_BLOCKED
+    _LAST_DERIVED_BLOCKED = []
     have = {os.path.relpath(f, base_dir).replace(os.sep, "/") for f in files}
     cands = {str(r).replace(os.sep, "/") for r in (render_changed or [])}
     cands |= set(_ledger_derived_rels(base_dir))
-    added = []
+    picked = []
     for rel in sorted(cands):
         if rel in have or _is_skipped_upload_name(os.path.basename(rel)):
             continue
@@ -1026,8 +1153,39 @@ def _add_unpublished_derived(files: list, base_dir: str, render_changed, s3) -> 
             with open(path, "rb") as fh:
                 if hashlib.md5(fh.read()).hexdigest() == etag:
                     continue          # 既に同じ内容が公開されている
-        files.append(path)
-        added.append(rel)
+        picked.append(rel)
+
+    # リンク整合ゲート（fixpoint: 安全な候補を allowed に足しながら判定）
+    index = _SiteKeyIndex(s3)
+    allowed = set(have)
+    added: list[str] = []
+    pending = list(picked)
+    final_blocked: list[tuple[str, list[str]]] = []
+    while pending:
+        blocked_now: list[tuple[str, list[str]]] = []
+        progress = False
+        for rel in pending:
+            missing = _dangling_targets(rel, os.path.join(base_dir, rel),
+                                        allowed, index)
+            if missing:
+                blocked_now.append((rel, missing))
+            else:
+                added.append(rel)
+                allowed.add(rel)
+                progress = True
+        if not progress:
+            final_blocked = blocked_now
+            break
+        pending = [r for r, _ in blocked_now]
+
+    for rel in added:
+        files.append(os.path.join(base_dir, rel))
+    for rel, missing in final_blocked:
+        logger.warning(
+            "描画物の自動公開を見送り: %s は未公開の参照先がある（%s）",
+            rel, ", ".join(missing[:5]))
+    _LAST_DERIVED_BLOCKED = [
+        {"rel": rel, "missing": missing[:10]} for rel, missing in final_blocked]
     return files, added
 
 
@@ -1043,7 +1201,8 @@ def sync_ledger_derived_pages() -> dict:
         ＝**静かな未公開**。LLM の作業内容に依存せず、ランの最後に決定論で揃える。
 
     `site_upload` 側（`_add_unpublished_derived`）と同じ判定を使う。手書き原稿は
-    対象外（台帳の写像だけ）。日報用に結果を返す。
+    対象外（台帳の写像だけ）。未公開ページを参照する面は見送り、理由を返す
+    （2026-12-17 追加）。日報用に結果を返す。
     """
     base_dir = os.path.abspath(SITE_LOCAL_DIR)
     if not os.path.isdir(base_dir):
@@ -1059,6 +1218,7 @@ def sync_ledger_derived_pages() -> dict:
     except Exception as e:  # noqa: BLE001
         logger.exception("描画物の公開漏れ確認に失敗しました（続行）")
         return {"status": "failed", "reason": type(e).__name__}
+    blocked = list(_LAST_DERIVED_BLOCKED)
     uploaded = []
     for f in files:
         rel = os.path.relpath(f, base_dir).replace(os.sep, "/")
@@ -1074,8 +1234,9 @@ def sync_ledger_derived_pages() -> dict:
         # HTML はパス指定の invalidation では落ちない（viewer-request が
         # /x/ → /x/index.html に書き換える。2026-09-27・11-17 の罠）
         _invalidation_paths.append("/*")
-    return {"status": "published" if uploaded else "noop",
-            "uploaded": uploaded, "rendered": render_changed}
+    status = "published" if uploaded else ("blocked" if blocked else "noop")
+    return {"status": status, "uploaded": uploaded, "rendered": render_changed,
+            "blocked": blocked}
 
 
 def _render_and_publish_entrypoints(base_dir: str, s3) -> list:

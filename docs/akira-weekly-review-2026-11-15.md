@@ -834,3 +834,91 @@ okamo 依頼: 「Nano banana 3 が出たので、Fargate を手動起動して A
 1. **抽出パターンは「系列名の形」を仮定するな。** `gemini-[0-9]` は「Gemini のモデル名は数字で始まる」という暗黙の前提で、`nano-banana` のような命名が来た瞬間に系列ごと不可視になる。
 2. **捨てたIDを数えない「0件」は偽の緑。** 判定できないものは候補とは別枠で必ず見せる（今回の `unclassified_ids`）。0件は「見た範囲で0件」でしかない。
 3. **ゲートが見ているのはローカル。** 公開が別経路なら、ローカルの緑は公開の緑ではない。台帳から描かれる面は、**描画と公開を同じ呼び出しで運ぶ**。
+
+
+## 17. 2026-12-17 追記（314ツール目の RecursionError／未公開ページを指す自動公開／Gemini Titanium の見張り）
+
+### 17.1 きっかけ
+
+12-17 の自動ラン（05:11〜05:43）の日報で「エンジニアが 314 ツール後に
+EventLoopException（maximum recursion depth exceeded）で停止」と報告された。
+ログを追うと同日に2つの不具合が連続していた。さらに okamo から
+「Gemini Titanium に気づけたか」の指摘があり、見張りの盲点も判明した。
+
+### 17.2 真因
+
+| # | 事象 | 真因 |
+|---|---|---|
+| ① | エンジニアが316ツール目で `RecursionError`、再依頼でも314ツール目で同じ例外（計約459円） | **strands のイベントループはツール1回ごとに async generator を再帰**する（`event_loop_cycle` → `_handle_tool_execution` → `recurse_event_loop` → …）。1ツール ≈ 3〜4 フレームで、既定 `recursionlimit=1000` は約314ツールで尽きる。1.42 / 1.48 とも同じ |
+| ② | 同じ失敗を2回繰り返した | `RecursionError` は決定的（同じ手順なら同じ深さで落ちる）なのに「例外なら1回再依頼」の対象にしていた |
+| ③ | 後処理が `sitemap.xml`・`/pricing/`・`/timeline/`（未公開の新ページへのリンク入り）だけを先に公開し、**公開サイトに403のリンク切れと sitemap の死URL**を作った | 自動公開 `_add_unpublished_derived` の判定が「S3 と中身が違うか（ETag）」だけで、**参照先のページが公開済みか**を見ていなかった |
+| ④ | Gemini Titanium（2026-12-16 発表）を誰も検知しなかった | 見張りは Google の料金ページ2本しか見ておらず、Titanium は **blog.google の Gemini Models ブログ**＋Fairwind Beacon 限定で料金ページに載らない。さらに `_looks_like_model` が「版番号なしID」を捨てる作りだった |
+
+### 17.3 直したこと
+
+- **main.py**: `sys.setrecursionlimit(20000)` を起動時に設定。委任呼び出しに
+  `limits={"turns": 350}` を渡し、`stop_reason=="limit_turns"` は機械側で
+  「ターン上限に到達」メッセージに置き換える。`_is_recursion_error()` で
+  `EventLoopException` に包まれた `RecursionError` を原因チェーンまで辿って判定し、
+  **再帰由来は再依頼しない**（`_should_retry_delegation`）。
+- **tools.py**: `_add_unpublished_derived` に**リンク整合ゲート**を追加。
+  HTML の `href`/`src`・sitemap の `<loc>`・llms.txt の URL を S3 キーに正規化し、
+  「同じアップロードバッチ」「S3 に既にある」「fixpoint で安全と確定した候補」の
+  いずれにも無い参照先があれば**そのファイルを自動公開から外す**。
+  `sync_ledger_derived_pages` は `status="blocked"` と `blocked` を返し、日報の機械欄に
+  「N件を公開／M件は未公開ページを参照するため見送り（ファイル名）」と出す。
+- **tools/watch_releases.py**: `BLOG_SOURCES` で Gemini Models の RSS を取得し
+  プロバイダ `google` に合算。タイトルの `Gemini <名称>` から
+  `gemini-titanium` / `gemini-live-1` / `gemini-decision-2` 等を抽出、スラッグは
+  **版番号で終わるものだけ**採用。`_looks_like_model(allow_versionless=True)` を
+  **ブログ由来だけ**に適用し、版番号なしIDは直接候補（`unknown_in_ledger`）へ。
+- **prompts.py**: `/tmp/site` はタスク終了で消える（未公開のまま終えるなら完成 HTML を
+  `/workspace` に保存）。未公開ページを参照するリンクや sitemap を先に公開させない。
+
+### 17.4 検証
+
+- `test_regression_20261217.py` 新設（今回事象の再現＋ブログ抽出）**33項目 ALL PASS**。
+- 既存回帰（11-19/21/22/24/27/28/29・12-01/01b/02/02b/03/06/06b/08/11）すべて green。
+  `20261205` は日本語フォント不在の環境依存で既知の赤（今回の変更と無関係）。
+- イメージ内検品: `recursion 20000 / turns 350`、`_dangling_targets` /
+  `_site_key_for_url` の存在。
+- 実データ・実ネットワークでの見張り: `unknown_in_ledger == ['gemini-titanium']`。
+
+### 17.5 デプロイと手動再実行
+
+| 対象 | 内容 |
+|---|---|
+| ECR `akira:latest` | `sha256:a3018b25…`（06:31 JST push。main / tools / prompts） |
+| S3 `akira-workspace/tools/watch_releases.py` | md5 `305cbd87…`（Gemini ブログ RSS 対応） |
+| DynamoDB `site_plan` | 未公開ページ参照の自動公開があった実態に修正、GEMINI-TITANIUM 指示を追記 |
+| タスク定義 | `akira-daily:24`（`:latest` 参照＝更新不要） |
+
+1回目（06:32:51〜07:18:12・45分21秒・exit 0・約590.6円）:
+- 再帰エラーは再発せず、**新設のターン上限（350）で正常中断**（357ツール・約244.3円、
+  このときは何も書かれず終了）。Akira は「ターン上限で空振りした」と認識し、
+  手順を絞って再依頼（177ツール）→ 達成。
+- `DEC-PRICING-1217 ✅`（`/december-2026-pricing/` 日英を再作成・公開、**実測 200**、
+  sitemap・導線も正常化）／`GEMINI-LIVE-DECISION-1217 ✅`（未分類3件を台帳化）／
+  `FIX-DECISION2-DATE ✅`／`MULTIMODAL-OG-1217 ✅`。公開契約違反 0件。
+
+2回目（07:20:54〜07:32:57・12分3秒・exit 0・約69.8円）:
+- 起動時に見張りが **`gemini-titanium` を候補**として出し、Akira が台帳化
+  （`released 2026-12-16` / `status trusted-access` / `$6/$30 per 1M` /
+  `shown_on: [timeline, pricing]`）。
+- **実測**: `/timeline/`・`/en/timeline/` に `id="gemini-titanium"` の記事1本ずつ＋
+  updated-bar の追加ティッカー。`/pricing/` 日英には注記1件（Gemini API の料金表には
+  載らないため表行は作らない）。日報の S3 実体にも反映。公開契約違反 0件。
+
+### 17.6 教訓
+
+1. **再帰するイベントループでは「ツール回数＝スタックの深さ」。** 既定の
+   `recursionlimit` は300ツール程度で尽きる。深さを上げるなら**同時にターン上限**を置き、
+   上限到達は正常な停止として処理する。再帰由来の失敗は再依頼しない。
+2. **「描いたのに公開されていない」を救う自動処理は、依存先の公開も確かめる。**
+   中身の差分だけ見ると、未公開ページを指す導線だけが先に公開されてリンク切れを作る。
+   ゲートは公開の**前**（自動公開の候補選び）に置く。
+3. **発表の一次情報は料金ページだけではない。** 限定提供・新命名のモデルはブログで
+   先に出て料金ページに載らないことがある。版番号の有無を「モデルか否か」の
+   唯一の判定にしない（経路ごとに許可を分ける）。
+4. **失敗後に「ローカルに残っている」と書かない。** コンテナの `/tmp` はタスク終了で
+   消える。翌ランに残るのは `/workspace` に保存したものだけ。
