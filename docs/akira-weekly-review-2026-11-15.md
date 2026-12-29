@@ -956,8 +956,10 @@ EventLoopException（maximum recursion depth exceeded）で停止」と報告さ
 - このハーネスの `PIL` の使い道は **`ImageFont` / `ImageDraw` / `Image.open`** だけ。
   `Image.open` は `image_reader` が format を判定する 1 行と、`check_site_pages` の
   画像検査。`og_card` は SVG → cairosvg。**`ImageMath` は 0 箇所**（grep で確認）。
-  踏む経路が無いので `vulnerable_code_not_potentially_usable` で dismiss し、
-  同じ理由をコメントに残した。
+  踏む経路が無いので dismiss（理由 **`not_used`** ＝ UI の「Vulnerable code is not
+  actually used」）し、同じ理由をコメントに残した。
+  ※ API が受ける理由は `fix_started` / `inaccurate` / `no_bandwidth` / `not_used` /
+  `tolerable_risk` の5つだけ。`vulnerable_code_not_potentially_usable` は 422 で弾かれる。
 - dismiss は「修正版が出たら上げない」という意味ではない。依存は 13.0.0 のまま、
   修正版が出ればアラートは再び立つ。
 
