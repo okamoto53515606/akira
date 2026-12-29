@@ -922,3 +922,53 @@ EventLoopException（maximum recursion depth exceeded）で停止」と報告さ
    唯一の判定にしない（経路ごとに許可を分ける）。
 4. **失敗後に「ローカルに残っている」と書かない。** コンテナの `/tmp` はタスク終了で
    消える。翌ランに残るのは `/workspace` に保存したものだけ。
+
+## 18. 2026-12-29 追記（boto3 1.45.9 への更新／Pillow の残アラートは修正版が無いので根拠付きで閉じる）
+
+### 18.1 今回の前提
+
+- 依頼は Dependabot アラート **#163** と PR **#21** の整理、イメージの作り直しまで。
+- このリポジトリの依存管理は **pip（uv）だけ**。`package.json` は無く、Node.js 22 は
+  `npx @brave/brave-search-mcp-server` を動かすためにイメージへ入れているだけで
+  依存ファイルを持たない。**`npm audit` の対象は 0 件**（そういう検査は走らせていない）。
+
+### 18.2 boto3 1.44.20 → 1.45.9（PR #21 は取り込まず、最新で置き換えた）
+
+| 項目 | 値 |
+|---|---|
+| PR #21 の提案 | boto3 1.44.20 → **1.45.3**（12-21 作成の依存更新PR） |
+| 取り込み時の最新 | **1.45.9**（PyPI・12-28 公開） |
+| 反映 | `pyproject.toml` の下限を `boto3>=1.45.9` にし、`uv lock --upgrade-package boto3`（botocore も 1.45.9） |
+| PR #21 | 同じ更新が `main` に入るので、経緯をコメントして close |
+
+- `uv.lock` の `requires-dist` も `>=1.45.9` に追随させた（下限と実測をずらさない）。
+- 依存は boto3 / botocore の 2 つだけが動いた。他の 95 パッケージは据え置き。
+
+### 18.3 Pillow #163 は「上げる先が無い」＝到達しない根拠を書いて dismiss
+
+| 項目 | 内容 |
+|---|---|
+| アドバイザリ | GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940（medium・CWE-190） |
+| 何が起きるか | `ImageMath` の除算・剰余が `INT32_MIN / -1` でオーバーフローし SIGFPE。mode `I`（32bit 符号付き）の TIFF を読み込ませたうえで **`ImageMath` の除算/剰余を呼んだ**ときだけ |
+| 該当レンジ | `<= 13.0.0`、`first_patched_version` は **null** |
+| PyPI 最新（12-29 実測） | **13.0.0** ＝ 修正版が存在しない |
+
+- このハーネスの `PIL` の使い道は **`ImageFont` / `ImageDraw` / `Image.open`** だけ。
+  `Image.open` は `image_reader` が format を判定する 1 行と、`check_site_pages` の
+  画像検査。`og_card` は SVG → cairosvg。**`ImageMath` は 0 箇所**（grep で確認）。
+  踏む経路が無いので `vulnerable_code_not_potentially_usable` で dismiss し、
+  同じ理由をコメントに残した。
+- dismiss は「修正版が出たら上げない」という意味ではない。依存は 13.0.0 のまま、
+  修正版が出ればアラートは再び立つ。
+
+### 18.4 検証とデプロイ
+
+- 回帰テスト: 既存 18 本のうち **17 本 PASS**（`20261205` は日本語フォント不在の
+  環境依存で既知の赤。今回の変更と無関係）。boto3 の s3 / dynamodb クライアント生成も実行確認。
+- イメージ内検品: `boto3 1.45.9` / `botocore 1.45.9` / `pillow 13.0.0` /
+  `strands-agents 1.48.0` / `strands-agents-tools 0.8.12` / `mcp 1.30.0` /
+  `google-genai 1.75.0` / `cairosvg 2.9.1`、全モジュール import OK。
+- ECR `akira:latest` `sha256:85cbb822e0e5b22d199572cf81a4345f81869e11baf6cf45308fedcefeab374c`
+  （12-29 11:08 JST push）。タスク定義 `akira-daily:25` は `:latest` 参照＝更新不要。
+- `uv.lock` はイメージの `uv sync --frozen` が読むので、**push した同じ日にイメージを
+  作り直して中身を実測**した（§15.9 の運用の型どおり）。
