@@ -974,3 +974,24 @@ EventLoopException（maximum recursion depth exceeded）で停止」と報告さ
   （12-29 11:08 JST push）。タスク定義 `akira-daily:25` は `:latest` 参照＝更新不要。
 - `uv.lock` はイメージの `uv sync --frozen` が読むので、**push した同じ日にイメージを
   作り直して中身を実測**した（§15.9 の運用の型どおり）。
+
+### 18.5 Claudeエンジニアを Sonnet 5.6 へ（単価は 5.5 と同額）
+
+| 項目 | 値 |
+|---|---|
+| タスク定義（実測） | `akira-daily:25` の `CLAUDE_MODEL_ID=claude-sonnet-5-6`（5.5 はもう使わない） |
+| 公式 pricing（12-29 取得） | Claude Sonnet 5.6 = 入力 **$2/MTok**・出力 **$10/MTok**・5m cache write $2.50・1h $4・cache hit $0.10（0.05x）＝**5.5 と同額** |
+| 反映 | 単価表に `claude-sonnet-5-6: (2.0, 10.0)` を追加、`claude-sonnet-5-5` は削除、`CLAUDE_MODEL_ID` の既定値も 5-6 へ |
+
+- タスク定義だけ 5-6 に変わっていたので、ハーネス側の単価表に無い **`claude-sonnet-5-6` は
+  `DEFAULT_PRICING_USD`（10/50）で計上され、実費の5倍**で記録される状態だった
+  （12-06 の Qwen と同じ型）。使用量の予算ゲートもこの単価で計算される。
+- 5.5 は**料金表から外した**。使わない ID で単価が引ける状態を残さない（誤って旧IDに
+  フォールバックしても既定単価＝安全側で計上される）。
+- `CLAUDE_MODEL_ID` の既定値を `claude-sonnet-5-6` に変更（env が無い環境で退役モデルに
+  落ちないように）。
+- `test_regression_20261229.py` **14項目 ALL PASS**（既定値・単価表・1M in + 1M out = 12 USD・
+  DEFAULT に落ちないこと・README/main/budget に 5-5 の残骸が無いこと）。既存 18 本は
+  17 PASS（`20261205` はフォント環境依存の既知の赤）。
+- イメージ内実測: `CLAUDE_MODEL_ID=claude-sonnet-5-6`・単価 `(2.0, 10.0)`・5-5 は表に無い。
+  ECR `akira:latest` `sha256:e8aa8fed…`（12-29 11:16 JST push）。タスク定義は `:latest` 参照＝更新不要。

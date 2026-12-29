@@ -1443,7 +1443,7 @@ def create_delegation_tools(models, run_budget_jpy: float, block_publish: bool =
         logger.exception("ワークスペースツールのロードに失敗しました（スキップします）")
 
     # --- 節約モード: Claudeエンジニア → DeepSeek V4.1 Flash（model_id: deepseek-flash）。
-    #     通常時は Claudeエンジニア = claude-sonnet-5-5（$2/$10） ---
+    #     通常時は Claudeエンジニア = claude-sonnet-5-6（$2/$10） ---
     _savings = is_savings_mode()
     if _savings:
         logger.info("💰 節約モード: Claudeエンジニア → DeepSeek V4.1 Flash (deepseek-flash) に切替")

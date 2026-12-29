@@ -75,7 +75,7 @@ Secrets Manager共有のみの疎結合。
 | 役割 | モデル | 用途 |
 |---|---|---|
 | Akira本体 | `claude-fable-5-2`（Anthropic, $8/$40 per 1Mトークン） | リサーチ計画・3AIへの作業依頼・GA4/BigQuery分析・日報執筆 |
-| Claudeエンジニア | `claude-sonnet-5-5`（Anthropic, $2/$10） | 記事執筆・コーディング・S3への公開作業 |
+| Claudeエンジニア | `claude-sonnet-5-6`（Anthropic, $2/$10） | 記事執筆・コーディング・S3への公開作業 |
 | GPT税理士 | `gpt-6.1-terra`（OpenAI, $1/$5） | 価値・PV貢献の助言とfactチェック（門番ではなくアドバイザー） |
 | Gemini子育てママ | `qwen4-35b-a3b`（Qwen Cloud, $0.06/$0.36）/ `gemini-nano-banana-2.1`（画像生成, 入力$1.50・テキスト出力$7.50 + 画像$0.05/枚） | 初心者目線のUXレビュー・画像の視認（Qwen）／OGP・記事画像の生成（Gemini） |
 
@@ -104,7 +104,7 @@ DynamoDB (`akira-usage`) への記録と月次予算ゲートを行う。
 - そのため、**タスク定義の更新・再デプロイは不要**で、Secrets Managerの
   `DEEPSEEK_API_KEY` の値を書き換えるだけで翌回の起動から節約モードをON/OFF切替できる
   - 値を実際のAPIキー（`sk-...`）にする → 節約モードON（DeepSeek V4.1 Flashで安価に運用）
-  - 値を空文字列 `""` にする → 節約モードOFF（`claude-sonnet-5-5` で通常運用）
+  - 値を空文字列 `""` にする → 節約モードOFF（`claude-sonnet-5-6` で通常運用）
 
 ## ●AWSへのデプロイ手順
 

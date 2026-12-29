@@ -34,13 +34,16 @@ USD_JPY = float(os.getenv("USD_JPY", "160"))
 # 不明モデルは保守的に高め(DEFAULT)で見積もり、上振れを防ぐ
 # 2026-11-11 更新（各社公式料金ページで確認）:
 # - claude-fable-5-2: $8/$40（2026-11-09公開。Fable 5.1の$10/$50から20%値下げ）
-# - claude-sonnet-5-5: $2/$10（2026-09-28公開。Sonnet 5と同額・cache read $0.10）
+# - claude-sonnet-5-6: $2/$10（前世代 Sonnet 5.5 と同額・cache read $0.10。
+#   公式 pricing で 2026-12-29 再確認。5.5 は使わないので料金表からも外す）
 # - gpt-6.1-terra: $1/$5（2026-10-26公開。GPT-5.6 Terra / GPT-6.1 Solの半額）
 # - claude-sonnet-4-6 は退役済み、gemini-3.1-flash-image（Nano Banana 2）は
 #   2026-10-06 deprecated のため削除
 MODEL_PRICING_USD: dict[str, tuple[float, float]] = {
     "claude-fable-5-2": (8.0, 40.0),
-    "claude-sonnet-5-5": (2.0, 10.0),
+    # Sonnet 5.6 は 5.5 と同額（$2/$10・cache read $0.10）。未登録だと
+    # DEFAULT_PRICING_USD (10/50) で計上され、実費の5倍で記録される
+    "claude-sonnet-5-6": (2.0, 10.0),
     # 2026-09-05確認の現行料金。新しいモデルIDを料金テーブルに追加。
     "gpt-6-luna": (0.1, 0.5),
     "gpt-6.1-terra": (1.0, 5.0),
@@ -68,7 +71,7 @@ IMAGE_PRICE_USD = float(os.getenv("IMAGE_PRICE_USD", "0.05"))
 
 # --- モデルID ---
 AKIRA_MODEL_ID = os.getenv("AKIRA_MODEL_ID", "claude-fable-5-2")
-CLAUDE_MODEL_ID = os.getenv("CLAUDE_MODEL_ID", "claude-sonnet-5-5")
+CLAUDE_MODEL_ID = os.getenv("CLAUDE_MODEL_ID", "claude-sonnet-5-6")
 OPENAI_MODEL_ID = os.getenv("OPEN_AI_MODEL_ID", "gpt-6.1-terra")
 GEMINI_MODEL_ID = os.getenv("GEMINI_MODEL_ID", "gemini-3.8-flash")
 
